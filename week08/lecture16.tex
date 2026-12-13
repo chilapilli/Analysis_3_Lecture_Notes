@@ -1,0 +1,234 @@
+% ============================================================
+% Week 8, Lecture 16: Maximum Modulus, Overview of Chapter 3 and Review of Chapter 2
+% Source: handwritten_notes/Scans-Week8.pdf, pp. 8--14
+% Source: handwritten_notes/Scans-Week9.pdf, pp. 2--10
+% ============================================================
+\lecture{16}{8}{Maximum Modulus, Overview of Chapter 3 and Review of Chapter 2}
+
+\begin{recall*}[Argument principle]
+Suppose $\gamma$ is a contour and $f\colon\Omega\to\C$ analytic with $\operatorname{Int}\gamma\subseteq\Omega$, $\Omega$ open. Then
+\[ \#\text{zeroes of } f(z)\text{ inside }\operatorname{Int}\gamma\text{ (with multiplicity)}=n_0(f\circ\gamma). \]
+\end{recall*}
+
+\begin{remark*}
+For $w\in\C$, it follows that
+\[ n_w(f\circ\gamma)=\#\text{solutions to } f(z)=w\text{ inside }\operatorname{Int}(\gamma)\text{ (with multiplicity)}\quad(=\#\text{zeroes of } g(z)=f(z)-w). \]
+\end{remark*}
+
+\subsection{Maximum modulus principle}\label{sec:max-modulus}
+
+\begin{theorem}[Open mapping theorem]\label{n:84}\label{thm:open-mapping}
+Let $\Omega$ be a domain and $f\colon\Omega\to\C$ a non-constant analytic function. Then the image $f(\Omega)$ is open in $\C$.
+\end{theorem}
+\begin{proof}[Proof (sketch)]
+Let $w_0\in f(\Omega)$, say $f(z_0)=w_0$ for $z_0\in\Omega$. We'll prove $\disc{w_0}R\subseteq f(\Omega)$ for some $R>0$.
+
+\begin{minipage}{0.52\textwidth}
+Pick $r>0$ so that $\cdisc{z_0}r\subseteq\Omega$, and let $\gamma$ be a circular contour around $\disc{z_0}r$ (e.g.\
+$\gamma(t)=z_0+re^{it}$), with $r$ small enough that $f(z)\ne w_0$ on $\operatorname{Image}\gamma$ \addednote{(possible since the zeroes of
+$f-w_0$ are isolated, \cref{n:34})}. $f$ is analytic and non-constant on $\disc{z_0}r$ (by the principle of analytic continuation, \cref{n:34}),
+so by \cref{n:82}
+\[ n_{w_0}(f\circ\gamma)=\#\text{solutions to } f(z)=w_0\text{ in }\operatorname{Int}\gamma\ge1. \]
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick,midarrow=0.15] (0,0) circle (0.9);
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (0,0) {};
+  \draw (0,0) -- (30:0.9) node[midway,above,font=\scriptsize] {$r$};
+  \node[font=\scriptsize] at (-0.85,0.85) {$\gamma$};
+  \draw[->,thick] (1.3,0) -- node[above] {$f$} (2.3,0);
+  \begin{scope}[xshift=4.2cm]
+    \draw[thick,midarrow=0.3] plot[smooth cycle,tension=0.9] coordinates {(-1.5,0.2) (-0.7,1.2) (0.8,1.1) (1.5,0.1) (0.8,-1.1) (-0.8,-1.0)};
+    \draw[thick] (-1.15,0.65) circle (0.28);
+    \draw[thick] (1.1,-0.75) circle (0.25);
+    \fill[gray!25] (0,0) circle (0.5);
+    \draw[densely dashed] (0,0) circle (0.5);
+    \node[pt,label={[font=\scriptsize]below:$w_0$}] at (0,0) {};
+    \draw (0,0) -- (60:0.5); \node[font=\scriptsize] at (-0.1,0.3) {$R$};
+    \node[font=\scriptsize] at (1.75,0.8) {$f\circ\gamma$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+Now pick $0<R<\min_t|f\circ\gamma(t)-w_0|$ (as shown). Then ``visibly''
+\[ n_w(f\circ\gamma)=n_{w_0}(f\circ\gamma)\qquad\text{whenever } |w-w_0|<R. \]
+\addednote{The function $w\mapsto n_w(f\circ\gamma)=\frac1{2\pi i}\oint_{f\circ\gamma}\frac{\mathrm d\zeta}{\zeta-w}$ is continuous and integer-valued on the
+disc $\disc{w_0}R$, which does not meet $\operatorname{Image}(f\circ\gamma)$, hence constant there.}
+Hence, by \cref{n:82} (and the remark above), there is a solution to $f(z)=w$ for all $w$ with $|w-w_0|<R$, i.e.\ $\disc{w_0}R\subseteq f(\Omega)$.
+\end{proof}
+
+\begin{corollary}[Maximum modulus principle]\label{n:85}\label{cor:max-modulus}
+If $\Omega$ is a domain and $f\colon\Omega\to\C$ is non-constant analytic, then $|f(z)|$ has no local maximum in $\Omega$.
+\end{corollary}
+\begin{proof}
+Suppose $|f(z_0)|$ is maximal on the disc $D=\disc{z_0}r$ for some $r>0$ (i.e.\ it is a local maximum). Clearly
+$|f(z_0)|\ne0$, as $f\not\equiv0$.
+
+\begin{minipage}{0.62\textwidth}
+The open mapping theorem for $f\colon D\to\C$ (\cref{n:84}) $\implies$ the image $f(D)$ contains a disc around $f(z_0)$, of radius $R$, say. In particular
+$f(z_0)(1+\eps)\in f(D)$ for $\eps>0$ sufficiently small (picking $\eps<\frac R{|f(z_0)|}$). But then $f(z_1)=f(z_0)(1+\eps)$ has $|f(z_1)|>|f(z_0)|$,
+a contradiction.
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (0,0) {};
+  \draw[->,thick] (0.5,0) -- node[above] {$f$} (1.5,0);
+  \begin{scope}[xshift=2.0cm]
+    \node[pt,label={[font=\scriptsize]below:$0$}] at (0,-0.6) {};
+    \draw[densely dashed] (1.4,0.5) circle (0.55);
+    \node[pt] at (1.4,0.5) {};
+    \node[font=\scriptsize] at (1.4,1.25) {$f(z_0)$};
+    \draw[densely dotted] (0,-0.6) -- (1.85,0.9);
+    \node[pt] at (1.62,0.72) {};
+    \draw (1.4,0.5) -- ++(-30:0.55) node[right,font=\scriptsize] {$R$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+\begin{corollary}[Maximum modulus principle for harmonic functions]\label{n:86}\label{cor:max-harmonic}
+Let $\Omega\subseteq\R^2$ be a connected open set and $u\colon\Omega\to\R$ a non-constant harmonic function. Then $u$ has no local maximum on $\Omega$.
+\end{corollary}
+\begin{proof}[Proof (sketch)]
+Suppose $u$ has a maximum on an open disc $D$.
+
+\emph{Fact:} $u=\re(f)$ for a non-constant analytic function $f\colon D\to\C$ (identifying $D$ with the corresponding disc in $\C$ via
+$(x,y)\leftrightarrow x+iy$).
+
+Then $g(z)=e^{f(z)}$ is also analytic on $D$, and, writing $f(z)=u(x,y)+iv(x,y)$,
+\[ |g(z)|\text{ is a maximum on }D\iff|e^{f(z)}|=\abs{e^{u(x,y)+iv(x,y)}}=e^{u(x,y)}\text{ is a maximum on }D\iff u(x,y)\text{ is a maximum on }D. \]
+By the maximum modulus principle for $g(z)$ (\cref{n:85}), no such $z$ exists, i.e.\ $u$ has no maximum on $D$.
+\end{proof}
+
+\subsection*{Overview of Chapter 3}
+\addcontentsline{toc}{subsection}{\protect\numberline{}Overview of Chapter 3}
+
+\paragraph{Main concepts and examples.}
+\begin{itemize}
+  \item \emph{Laurent series} $\sum_{k=-\infty}^\infty a_k(z-z_0)^k$ (\cref{n:63}). Examples: Taylor series (analytic at $z_0$);
+  $\frac{\sin z}{z^3}=\frac1{z^2}-\frac1{3!}+\frac1{5!}z^2-\cdots$.
+  \item \emph{Isolated singularity} (\cref{n:65,n:66}). Examples: $\frac1z$ (simple pole), $\frac{\sin z}z$ (removable singularity), $e^{1/z}$ (essential singularity).
+  \item \emph{Winding number} $n_z(\gamma)$ (\cref{n:78}). Examples:
+  \begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \draw[thick,midarrow=0.1] (0,0) ellipse (1.2 and 0.6);
+    \node at (0,0) {$\times$}; \node[font=\scriptsize,right] at (0,0) {$z$};
+    \node[font=\scriptsize] at (0,-1.0) {$n_z(\gamma)=1$};
+    \begin{scope}[xshift=3.2cm]
+      \draw[thick,midarrow=0.1] (0,0) ellipse (1.2 and 0.6);
+      \draw[thick] (0,0) ellipse (0.45 and 0.28);
+      \node at (0,0) {$\times$};
+      \node[font=\scriptsize] at (0,-1.0) {$n_z(\gamma)=2$};
+    \end{scope}
+    \begin{scope}[xshift=6.4cm]
+      \draw[thick,midarrow=0.1] (0,0) ellipse (1.2 and 0.6);
+      \draw[thick] (0.2,-0.2) ellipse (0.45 and 0.28);
+      \node at (1.6,0.5) {$\times$}; \node[font=\scriptsize,right] at (1.6,0.5) {$z$};
+      \node[font=\scriptsize] at (0,-1.0) {$n_z(\gamma)=0$};
+    \end{scope}
+    \begin{scope}[xshift=10.2cm]
+      \draw[thick,midarrow=0.3] (0,0) .. controls (0.8,0.9) and (1.8,0.8) .. (1.8,0) .. controls (1.8,-0.8) and (0.8,-0.9) .. (0,0)
+        .. controls (-0.5,0.6) and (-1.2,0.5) .. (-1.2,0) .. controls (-1.2,-0.5) and (-0.5,-0.6) .. (0,0);
+      \node at (-0.7,0) {$\times$}; \node[font=\scriptsize,above] at (-0.7,0.05) {$z$};
+      \node[font=\scriptsize] at (0.3,-1.0) {$n_z(\gamma)=-1$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  \item \emph{Order of $f$ at $z_0$}, $\operatorname{ord}_{z_0}(f)$ (\cref{n:81}): $f(z)=\sum_{k=n}^\infty a_k(z-z_0)^k$ ($a_n\ne0$) $\implies$
+  $\operatorname{ord}_{z_0}(f)=n$. E.g.\ $\operatorname{ord}_0\big(\frac{\sin z}z\big)=0$, $\operatorname{ord}_0\big(\frac1{z^7}\big)=-7$, and
+  $\operatorname{ord}_w(p(z))=$ multiplicity of $w$ as a root of $p(z)$, for polynomials $p$.
+\end{itemize}
+
+\paragraph{Main theory.}
+\begin{itemize}
+  \item Analytic functions have Laurent series around isolated singularities (\cref{n:63}).
+  \item \emph{Residue Theorem} (\cref{n:69}): $\oint_\gamma f(z)\dd z=2\pi i\sum\Res_z(f)$ for a contour $\gamma$, summed over the singularities of $f$ in
+  $\operatorname{Int}(\gamma)$. \emph{Second version} (\cref{n:80}): $\oint_\gamma f(z)\dd z=2\pi i\sum\Res_z(f)\,n_z(\gamma)$, valid for closed paths.
+  \item \emph{Argument principle} (\cref{n:82}): for $f$ analytic (no singularities) and $\gamma$ a contour,
+  $\#\text{zeroes of } f\text{ in }\operatorname{Int}\gamma\text{ (with multiplicity)}=n_0(f\circ\gamma)$. More generally,
+  $\sum\operatorname{ord}_z(f)\,n_z(\gamma)=n_0(f\circ\gamma)$.
+\end{itemize}
+
+\paragraph{Applications.}
+\begin{itemize}
+  \item Computation of integrals, such as
+  \begin{itemize}
+    \item trigonometric integrals, e.g.\ $\int_0^{2\pi}\frac1{5-4\cos\theta}\dd\theta$;
+    \item improper integrals, e.g.\ $\int_{-\infty}^\infty\frac{\cos x}{x^4+5x^2+4}\dd x$, $\int_0^\infty\frac1{1+x^3}\dd x$, $\int_{-\infty}^\infty\frac{\sin x}x\dd x$.
+  \end{itemize}
+  \item Determining the number of zeroes/poles in regions, e.g.\ the number of roots of $z^4+z^3+5z^2+2z+4$ with $x,y\ge0$ ($z=x+iy$), or the
+  number of roots of $z^4+100z+13$ with $1<|z|<10$.
+  \item Theoretical results, e.g.
+  \begin{itemize}
+    \item the open mapping theorem (e.g.\ this trivialises observations like ``$f$ analytic with $\re(f)$ constant $\implies$ $f$ constant'');
+    \item the maximum modulus principle (also for harmonic functions).
+  \end{itemize}
+\end{itemize}
+
+\section*{Chapter 2 (continued)}\markright{Chapter 2 (continued)}
+\addcontentsline{toc}{section}{Chapter 2 (continued): Taylor, Laurent and Analytic Continuation}
+
+We now return to the end of \cref{ch:cauchy}, which was postponed so that we could use uniform convergence (\cref{sec:uniform}).
+Here we prove the results that were stated earlier without proof: Taylor's theorem (\cref{n:31}), Laurent's theorem (\cref{n:63})
+and the principle of analytic continuation (\cref{n:34}).
+
+\subsection*{Review of Chapter 2}
+\addcontentsline{toc}{subsection}{\protect\numberline{}Review of Chapter 2}
+
+\paragraph{Concepts and terminology.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\hline
+\textbf{Concept} & \textbf{Examples}\\
+\hline
+\emph{Path} $\gamma\colon[a,b]\to\C$ (\cref{n:43})
+&
+\begin{tikzpicture}[baseline=(b.base),scale=0.7]
+  \node (b) at (0,0) {};
+  \draw[thick,midarrow=0.55] (0,0) .. controls (0.4,0.9) and (1.1,0.2) .. (1.8,0.9);
+  \node[pt] at (0,0) {}; \node[pt] at (1.8,0.9) {};
+  \node[font=\scriptsize,below left] at (0,0) {$\gamma(a)$};
+  \node[font=\scriptsize,above] at (1.8,0.9) {$\gamma(b)$};
+  \draw[thick,midarrow=0.55] (2.6,0.4) -- (3.8,0.4);
+  \node[pt] at (2.6,0.4) {}; \node[pt] at (3.8,0.4) {};
+  \draw[thick,midarrow=0.2,midarrow=0.55,midarrow=0.87] (4.4,-0.1) -- (5.6,-0.1) -- (5.0,0.9) -- cycle;
+  \draw[thick,midarrow=0.1] (6.6,0.4) circle (0.5);
+  \draw[thick,midarrow=0.1] (8.0,0.4) circle (0.55);
+  \draw[thick] (8.05,0.3) circle (0.3);
+\end{tikzpicture}
+\\[2pt]
+\emph{Integral} $\displaystyle\int_\gamma f(z)\dd z$ (\cref{n:45})
+&
+$\displaystyle\int_\gamma f(z)\dd z=\int_a^bf(x)\dd x$ for $\gamma(t)=t$, $t\in[a,b]$;\par
+$\displaystyle\oint_\gamma\frac1z\dd z=2\pi i$ for $\gamma(t)=e^{it}$, $\gamma\colon[0,2\pi]\to\C$.
+\\[2pt]
+\emph{Star domain} (\cref{n:51})
+&
+\begin{tikzpicture}[baseline=(b.base),scale=0.6]
+  \node (b) at (0,0) {};
+  \draw[thick,fill=accent!8] (0,0.3) ellipse (1.1 and 0.6);
+  \node[font=\small] at (1.2,1.0) {\checkmark};
+  \begin{scope}[xshift=3.3cm,yshift=0.3cm]
+    \draw[thick,fill=accent!8] plot[domain=0:360,samples=90,smooth cycle] (\x+90:{0.75+0.28*cos(3*\x)});
+    \node[font=\small] at (1.0,0.8) {\checkmark};
+  \end{scope}
+  \begin{scope}[xshift=6.4cm,yshift=0.3cm]
+    \draw[thick,fill=accent!8] (35:0.9) arc[start angle=35,end angle=325,radius=0.9] -- (325:0.42)
+      arc[start angle=325,end angle=35,radius=0.42] -- cycle;
+    \node[font=\small] at (1.2,-0.8) {$\times$};
+  \end{scope}
+\end{tikzpicture}
+\\[2pt]
+\emph{Antiderivative} $F(z)$ of $f(z)$, i.e.\ $F$ analytic with $F'(z)=f(z)$ (\cref{n:49})
+&
+$f(z)=z^2$ has $F(z)=\frac{z^3}3$ (just as in $\R$!).\par
+$f(z)=\frac1z$ has \emph{no} antiderivative on $\C\setminus\set0$ (as $\log z$ is not analytic on $\C\setminus\set0$).
+\addednote{Directly: by \cref{n:50} an antiderivative would force $\oint_{|z|=1}\frac1z\dd z=0$, not $2\pi i$.}
+\\
+\hline
+\end{tabular}
+\end{center}

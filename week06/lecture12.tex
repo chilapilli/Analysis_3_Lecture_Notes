@@ -1,0 +1,217 @@
+% ============================================================
+% Week 6, Lecture 12: The Residue Theorem and Uniform Convergence
+% Source: handwritten_notes/Scans-Week6.pdf, pp. 10--16
+% Source: handwritten_notes/Scans-Week6.pdf, pp. 17--19
+% ============================================================
+\lecture{12}{6}{The Residue Theorem and Uniform Convergence}
+
+\subsection{Residue theorem}\label{sec:residue-theorem}
+
+\begin{recall*}
+For a path $\gamma\colon[a,b]\to\C$ we have defined $\int_\gamma f(z)\dd z=\int_a^bf(\gamma(t))\gamma'(t)\dd t$. When $\gamma$ is closed
+(i.e.\ $\gamma(a)=\gamma(b)$) we also write $\oint_\gamma f(z)\dd z=\int_\gamma f(z)\dd z$.
+\end{recall*}
+
+\begin{minipage}{0.7\textwidth}
+Cauchy's theorem (\cref{n:62}) $\implies$ $\oint_\gamma f(z)\dd z=0$ when $f(z)$ is analytic ``inside'' $\gamma$. When $f(z)$ is not
+analytic, other behaviour can happen, e.g.
+\[ \oint_\gamma\frac1z\dd z=2\pi i,\qquad\gamma\colon[0,2\pi]\to\C,\ \gamma(t)=Re^{it}\quad(\text{circular contour}). \]
+Curiously, $\oint_\gamma z^n\dd z=0$ for all $n\in\Z\setminus\set{-1}$, for this $\gamma$ (example after \cref{n:45}).
+\end{minipage}\hfill
+\begin{minipage}{0.27\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axis] (-1.5,0) -- (1.5,0);
+  \draw[axis] (0,-1.4) -- (0,1.4);
+  \draw[thick,midarrow=0.15] (0,0) circle (1);
+  \draw (0,0) -- (-50:1) node[midway,right,font=\scriptsize] {$R$};
+  \node[font=\scriptsize] at (1,1) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{lemma}\label{n:68}\label{lem:residue-circle}
+Let $\Omega\subseteq\C$ be open and $f\colon\Omega\setminus\set{z_0}\to\C$ analytic, with $\cdisc{z_0}R\subseteq\Omega$. Let
+$\gamma\colon[0,2\pi]\to\Omega$, $\gamma(t)=z_0+Re^{it}$, a circular contour. Then
+\[ \oint_\gamma f(z)\dd z=2\pi i\Res_{z_0}(f). \]
+\end{lemma}
+\begin{proof}
+Changing variables ($z'=z-z_0$) we may assume $z_0=0$. Laurent's theorem (\cref{n:63}) $\implies$ $f(z)=\sum_{n=-\infty}^\infty a_nz^n$
+(on a punctured disc containing $\operatorname{Image}\gamma$). Since $\oint_\gamma z^n\dd z=0$ for all $n\ne-1$,
+\[ \oint_\gamma f(z)\dd z\overset{(*)}{=}\oint_\gamma a_{-1}\frac1z\dd z=2\pi i\Res_{z_0}(f). \]
+$(*)$: provided we can swap $\oint\sum_n=\sum_n\oint$ (OK if $f(z)$ only has a pole, as then the principal part is a finite sum;
+in general this is justified by uniform convergence, \cref{n:73}).
+\end{proof}
+
+\begin{theorem}[Residue Theorem]\label{n:69}\label{thm:residue}
+Let $\Omega\subseteq\C$ be open, $\gamma\colon[a,b]\to\Omega$ a contour with interior $\operatorname{Int}\gamma\subseteq\Omega$, going
+anticlockwise. Suppose $f\colon\Omega\to\C$ is analytic except for finitely many isolated singularities, none of which lie on $\gamma$,
+say at $z_1,z_2,\dots,z_n$. Then
+\[ \oint_\gamma f(z)\dd z=2\pi i\sum_{z_j\in\operatorname{Int}\gamma}\Res_{z_j}(f). \]
+\end{theorem}
+\begin{proof}
+By induction on $n$. Cauchy (\cref{n:62}) $\implies$ true if $n=0$.
+
+\begin{minipage}{0.56\textwidth}
+General $n$: fix a singularity $z_1$ (in $\operatorname{Int}\gamma$; singularities outside $\gamma$ can be removed from $\Omega$). Draw a
+line through $z_1$, picking the slope so that it avoids $z_2,\dots,z_n$. Draw a small circle around $z_1$, so that its interior lies in
+$\operatorname{Int}\gamma$ and doesn't contain $z_2,\dots,z_n$. Consider three contours $\gamma_1,\gamma_2,\gamma_3$ as shown (the two
+halves of the region between $\gamma$ and the small circle, and the small circle $\gamma_3$), so that
+\end{minipage}\hfill
+\begin{minipage}{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick,midarrow=0.15,midarrow=0.65] (0,0) ellipse (2.2 and 1.4);
+  \draw[thick,midarrow=0.2] (0,0) circle (0.5);
+  \draw (0,0.5) -- (0,1.4);
+  \draw (0,-0.5) -- (0,-1.4);
+  \node[font=\scriptsize,anchor=east,inner sep=1pt] at (-0.12,0) {$z_1$};
+  \node at (0,0) {$\times$};
+  \foreach \p in {(-1.3,0.5),(1.2,-0.6),(1.5,0.6),(-0.9,-0.8)} \node at \p {$\times$};
+  \node[font=\scriptsize] at (-1.2,0) {$\gamma_1$};
+  \node[font=\scriptsize] at (1.15,0.05) {$\gamma_2$};
+  \node[font=\scriptsize] at (0.3,-0.75) {$\gamma_3$};
+  \node[font=\scriptsize] at (2.1,1.25) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\[ \oint_\gamma f(z)\dd z=\oint_{\gamma_1}f(z)\dd z+\oint_{\gamma_2}f(z)\dd z+\oint_{\gamma_3}f(z)\dd z
+   =2\pi i\sum_{z_j\in\operatorname{Int}\gamma_1}\Res_{z_j}(f)+2\pi i\sum_{z_j\in\operatorname{Int}\gamma_2}\Res_{z_j}(f)+2\pi i\Res_{z_1}(f) \]
+by the inductive hypothesis and \cref{n:68}.
+\end{proof}
+
+\begin{example*}
+\begin{minipage}{0.72\textwidth}
+What is $\oint_\gamma\frac1{\sin z}\dd z$ for $\gamma\colon[0,2\pi]\to\C$, $\gamma(t)=e^{it}$?
+
+The only singularity in $\operatorname{Int}\gamma$ is at $z=0$. We have
+\[ \sin z=\sum_{n=0}^\infty(-1)^n\frac{z^{2n+1}}{(2n+1)!}=z\,g(z),\qquad g(z)=\sum_{n=0}^\infty(-1)^n\frac{z^{2n}}{(2n+1)!}, \]
+\end{minipage}\hfill
+\begin{minipage}{0.25\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axis] (-1.4,0) -- (1.4,0); \draw[axis] (0,-1.3) -- (0,1.3);
+  \draw[thick,midarrow=0.15] (0,0) circle (1);
+  \node at (0,0) {$\times$};
+  \node[font=\scriptsize] at (1,1) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+
+with $g$ analytic at $z=0$ with $g(0)=1$. So
+\[ \frac1{\sin z}=\frac1zh(z),\qquad h(z)=\frac1{g(z)},\quad h(0)=\tfrac11=1. \]
+\Cref{n:67} $\implies$ $\frac1{\sin z}$ has a simple pole, residue $1$. The Residue Theorem $\implies$ $\oint_\gamma\frac1{\sin z}\dd z=2\pi i$.
+\end{example*}
+
+\begin{example*}[Trigonometric integrals]
+What is $\displaystyle I=\int_0^{2\pi}\frac1{5-4\cos\theta}\dd\theta$?
+
+Convert into a contour integral using
+\begin{itemize}
+  \item $\gamma(\theta)=e^{i\theta}$, $\gamma\colon[0,2\pi]\to\C$;
+  \item $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2=\frac12\big(z+\frac1z\big)$ when $z=e^{i\theta}$ (similarly for $\sin\theta=\frac1{2i}\big(z-\frac1z\big)$);
+  \item $\mathrm d\theta=\frac{\mathrm dz}{iz}$.
+\end{itemize}
+Thus consider
+\[ f(z)=\frac1{5-4\big(\frac12z+\frac12\frac1z\big)}\cdot\frac1{iz}. \]
+Then
+\[ \oint_\gamma f(z)\dd z=\int_0^{2\pi}f(e^{i\theta})\,ie^{i\theta}\dd\theta=\int_0^{2\pi}\frac1{5-4\cos\theta}\dd\theta. \]
+Now
+\[ f(z)=\frac{-i}{5z-2z^2-2}=\frac i{(2z-1)(z-2)}=\frac1{z-\frac12}\cdot\frac i{2(z-2)} \]
+has a simple pole at $z=\frac12$ with residue $\frac i{2(\frac12-2)}=-\frac i3$ (\cref{n:67}), and no other singularities inside $\operatorname{Int}\gamma$.
+Therefore
+\[ \int_0^{2\pi}\frac1{5-4\cos\theta}\dd\theta=\oint_\gamma f(z)\dd z=2\pi i\cdot\Big(-\frac i3\Big)=\frac{2\pi}3 \]
+by the Residue Theorem.
+\end{example*}
+
+\begin{example*}[Improper integrals]
+What is $\displaystyle\int_{-\infty}^\infty\frac{\cos x}{x^4+5x^2+4}\dd x$?
+
+\emph{Strategy:} $I=\int_{-\infty}^\infty f(x)\dd x=\lim_{R\to\infty}\int_{-R}^Rf(x)\dd x$, $I_R=\int_{-R}^Rf(x)\dd x$. Compute the latter using a
+contour, so that
+
+\begin{minipage}{0.55\textwidth}
+\begin{itemize}
+  \item $I_R=\int_{\gamma_1}f(z)\dd z$;
+  \item $J_R=\int_{\gamma_2}f(z)\dd z\to0$ as $R\to\infty$;
+  \item $\oint_{\gamma_1\cup\gamma_2}f(z)\dd z=2\pi i\sum\Res_{z_i}(f)$.
+\end{itemize}
+$\implies I=\lim_{R\to\infty}I_R=\lim_{R\to\infty}(I_R+J_R)=2\pi i\sum\Res_{z_i}(f)$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick,midarrow] (-2,0) -- (2,0);
+  \draw[thick,midarrow] (2,0) arc (0:180:2);
+  \node[font=\scriptsize,below] at (-2,0) {$-R$};
+  \node[font=\scriptsize,below] at (2,0) {$R$};
+  \node[font=\scriptsize,below] at (0,0) {$\gamma_1$};
+  \node[font=\scriptsize] at (-1.2,1.9) {$\gamma_2$};
+\end{tikzpicture}
+\end{minipage}
+
+We'll take
+\[ f(z)=\frac{e^{iz}}{z^4+5z^2+4}=\frac{e^{iz}}{(z^2+4)(z^2+1)},\qquad\text{so}\qquad\int_{-\infty}^\infty\frac{\cos x}{x^4+5x^2+4}\dd x=\re I, \]
+where $I=\lim_{R\to\infty}I_R$, $I_R=\int_{-R}^Rf(z)\dd z$. Let
+\[ I_R=\int_{\gamma_1}f(z)\dd z,\ \ \gamma_1\colon[-R,R]\to\C,\ \gamma_1(t)=t;\qquad J_R=\int_{\gamma_2}f(z)\dd z,\ \ \gamma_2\colon[0,\pi]\to\C,\ \gamma_2(t)=Re^{it}. \]
+For $z=x+iy$ with $y\ge0$, $|e^{iz}|=|e^{ix}e^{-y}|=e^{-y}\le1$. So, by the standard integral bound (\cref{n:48}), for $R>2$,
+\[ |J_R|\le L(\gamma_2)\cdot\max_{z\in\operatorname{Image}(\gamma_2)}|f(z)|=\pi R\cdot\max_{\substack{|z|=R\\ \im z\ge0}}\abs{\frac{e^{iz}}{(z^2+4)(z^2+1)}}
+   \le\pi R\frac1{|R^2-4|\cdot|R^2-1|}\to0\quad\text{as } R\to\infty. \]
+\emph{Residues?} $f(z)=\dfrac{e^{iz}}{(z+2i)(z-2i)(z+i)(z-i)}$ has simple poles at $i,2i$ in $\operatorname{Int}(\gamma_1\cup\gamma_2)$ (for $R>2$), with residues
+\[ \frac{e^{-1}}{2i\cdot3}=\frac1{6ei}\qquad\text{and}\qquad\frac{e^{-2}}{4i\cdot(-3)}=-\frac1{12e^2i}. \]
+Hence
+\[ I_R+J_R=2\pi i\Big(\frac1{6ei}-\frac1{12e^2i}\Big)=\frac\pi6\Big(\frac2e-\frac1{e^2}\Big), \]
+so
+\[ \int_{-\infty}^\infty\frac{\cos x}{x^4+5x^2+4}\dd x=\re\int_{-\infty}^\infty\frac{e^{iz}}{z^4+5z^2+4}\dd z=\re\Big(\lim_{R\to\infty}(I_R+J_R)\Big)=\frac\pi6\Big(\frac2e-\frac1{e^2}\Big). \]
+\end{example*}
+
+\subsection{Uniform convergence}\label{sec:uniform}
+
+In the proof of \cref{n:68} we interchanged $\sum$ and $\int$. Is this OK?
+
+\begin{definition}\label{n:70}\label{def:uniform}
+Let $f_n\colon\Omega\to\C$, $f\colon\Omega\to\C$. We say $f_n\to f$ \emph{uniformly} if
+\[ \forall\eps>0\ \exists N\in\N\ \forall n\ge N,\ \forall z\in\Omega:\quad|f(z)-f_n(z)|<\eps. \]
+(Key point: $f_n$ is close to $f$ \emph{simultaneously} at all points of $\Omega$.)
+\end{definition}
+
+\begin{lemma}\label{n:71}\label{lem:uniform-integral}
+Suppose $f_n\to f$ uniformly and the $f_n$ are continuous. Then
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is continuous;
+  \item $\int_\gamma f_n(z)\dd z\to\int_\gamma f(z)\dd z$ for every path $\gamma$ (i.e.\ $\int\lim_{n\to\infty}f_n=\lim_{n\to\infty}\int f_n$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Exercise / Analysis 2 (``$3\eps$ argument'').
+\addednote{$|f(z)-f(z_0)|\le|f(z)-f_n(z)|+|f_n(z)-f_n(z_0)|+|f_n(z_0)-f(z_0)|$; choose $n$ to make the outer terms $<\eps$
+for all $z$, then $z$ close to $z_0$ to make the middle one $<\eps$.}
+
+(ii) By the standard integral bound (\cref{n:48}),
+\[ \abs{\int_\gamma f(z)\dd z-\int_\gamma f_n(z)\dd z}\le\int_\gamma|f(z)-f_n(z)|\,|\mathrm dz|\le L(\gamma)\max_{z\in\operatorname{Image}(\gamma)}|f(z)-f_n(z)|\to0 \]
+as $n\to\infty$, by uniform convergence.
+\end{proof}
+
+\begin{proposition}\label{n:72}\label{prop:power-series-uniform}
+\begin{enumerate}[label=(\roman*)]
+  \item Suppose $f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k$ has radius of convergence $R$. Then
+  \[ f_n(z)=\sum_{k=0}^na_k(z-z_0)^k\to f(z)\quad\text{uniformly on }\disc{z_0}r\text{ for any } r<R. \]
+  \item Suppose $f(z)=\sum_{k=-\infty}^\infty a_k(z-z_0)^k$ converges on the annulus $A_{z_0,a,b}=\set{z : a<|z-z_0|<b}$. Then
+  \[ f_n(z)=\sum_{k=-n}^na_k(z-z_0)^k\to f(z)\quad\text{uniformly on any smaller annulus } A_{z_0,a',b'},\ a<a'<b'<b. \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Pick $w$ with $r<\rho<R$, $\rho=|w-z_0|$. Then $\sum a_k(w-z_0)^k$ converges $\implies$ $|a_k|\rho^k\le M$ for some $M$, for all $k$. If
+$|z-z_0|<r$, then
+\[ \abs{\sum_{k=N}^\infty a_k(z-z_0)^k}\le M\sum_{k=N}^\infty\Big(\frac r\rho\Big)^k=M\Big(\frac r\rho\Big)^N\Big(1-\frac r\rho\Big)^{-1}\to0 \]
+as $N\to\infty$, independently of $z$, i.e.\ the convergence is uniform on $\disc{z_0}r$.
+
+(ii) WLOG $z_0=0$. Apply (i) to $\sum_{k=0}^\infty a_kz^k$, and to $\sum_{k=-\infty}^{-1}a_kz^k$ using the substitution $z\to\frac1z$ for the
+latter.
+\end{proof}
+
+\begin{corollary}\label{n:73}\label{cor:termwise-integration}
+If $f(z)=\sum_{k=-\infty}^\infty a_kz^k$ converges on an annulus $\Omega$ (centred at $0$) and $\gamma\colon[a,b]\to\Omega$ is a path, then
+\[ \int_\gamma f(z)\dd z=\lim_{n\to\infty}\int_\gamma f_n(z)\dd z=\sum_{k=-\infty}^\infty a_k\int_\gamma z^k\dd z,\qquad f_n(z)=\sum_{k=-n}^na_kz^k. \]
+\end{corollary}
+\begin{proof}
+$\operatorname{Image}(\gamma)$ is closed and bounded (\cref{n:22}), so lies in a smaller annulus $A_{0,a',b'}$ as in \cref{n:72}(ii). Now apply
+\cref{n:72}(ii) and \cref{n:71}(ii).
+\end{proof}

@@ -1,0 +1,306 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}   % Palatino text and maths
+\usepackage{thmtools}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,patterns,intersections,positioning,3d,hobby}
+\definecolor{accent}{RGB}{30,62,110}
+\definecolor{accentlight}{RGB}{232,238,247}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+% ---------- Course information ----------
+\newcommand{\coursename}{Complex Analysis}
+\newcommand{\coursecode}{Analysis 3}
+\newcommand{\lecturer}{V.\ Dokchitser}
+
+% ---------- Compact page and heading layout ----------
+\setlength{\parindent}{1em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\setlist{itemsep=4pt plus 1pt,parsep=2pt,topsep=4pt plus 1pt,partopsep=0pt,leftmargin=2em}
+\setlist[2]{itemsep=2pt,topsep=2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!60}\textsc{\coursecode: \coursename}}
+\fancyhead[R]{\small\color{black!60}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{{\color{black!25}\hrule width\headwidth height\headrulewidth}}
+\setlength{\headheight}{14pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Chapters and sections ----------
+% The lecturer uses "Chapter n" with sections "\S m"; the \S-numbering runs
+% through the whole course. We use \section for chapters, \subsection for \S.
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\counterwithout{subsection}{section}
+\setcounter{secnumdepth}{2}
+
+\titleformat{\section}[display]
+  {\normalfont\color{accent}}
+  {\scshape\large Chapter \thesection}
+  {2pt}
+  {\LARGE\bfseries}
+  [{\color{accent}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{6pt}{14pt}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\color{accent}}{}{0pt}{\LARGE\bfseries}[{\color{accent}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries\color{accent}}
+  {\S\thesubsection}{0.6em}{}
+\titleformat{name=\subsection,numberless}
+  {\normalfont\Large\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{16pt plus 4pt minus 2pt}{6pt}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt plus 2pt}{0.6em}
+
+% chapters start on a new page; running header shows the current chapter
+\renewcommand{\sectionmark}[1]{\markright{Chapter \thesection\quad #1}}
+\newcommand{\sectionbreak}{\clearpage}
+
+\crefname{section}{Chapter}{Chapters}
+\crefname{subsection}{\S}{\S\S}
+\creflabelformat{subsection}{#2#1#3}
+
+% ---------- Lecture markers ----------
+% \lecture{<lecture number>}{<week>}{<title>} marks where each lecture starts in the
+% source files. It prints nothing, so the notes read as one continuous document.
+\newcommand{\lecture}[3]{}
+
+% ---------- Theorem environments ----------
+% All results share one counter, numbered consecutively through the course
+% exactly as in the lecturer's notes (Definition 1, Lemma 2, ..., Theorem 19, ...).
+% Every numbered result carries a label "n:<number>" so it can be cited as
+% \cref{n:15} (or by its descriptive label).
+\declaretheoremstyle[name=plainC,spaceabove=8pt plus 2pt,spacebelow=8pt plus 2pt,
+  headfont=\normalfont\bfseries\color{accent},bodyfont=\itshape,postheadspace=0.5em]{plainC}
+\declaretheoremstyle[name=defC,spaceabove=8pt plus 2pt,spacebelow=8pt plus 2pt,
+  headfont=\normalfont\bfseries\color{accent},bodyfont=\normalfont,postheadspace=0.5em]{defC}
+\declaretheoremstyle[name=remC,spaceabove=6pt plus 2pt,spacebelow=6pt plus 2pt,
+  headfont=\normalfont\itshape\color{accent!85!black},bodyfont=\normalfont,postheadspace=0.5em]{remC}
+\declaretheorem[style=plainC,name=Theorem]{theorem}
+\declaretheorem[style=plainC,name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[style=plainC,name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[style=plainC,name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[style=defC,name=Definition,sibling=theorem]{definition}
+\declaretheorem[style=defC,name=Example,sibling=theorem]{example}
+\declaretheorem[style=defC,name=Exercise,sibling=theorem]{exercise}
+\declaretheorem[style=defC,name=Definition,numbered=no]{definition*}
+\declaretheorem[style=defC,name=Example,numbered=no]{example*}
+\declaretheorem[style=defC,name=Examples,numbered=no]{examples*}
+\declaretheorem[style=defC,name=Notation,numbered=no]{notation*}
+\declaretheorem[style=remC,name=Remark,sibling=theorem]{remark}
+\declaretheorem[style=remC,name=Remark,numbered=no]{remark*}
+\declaretheorem[style=remC,name=Note,numbered=no]{note*}
+\declaretheorem[style=remC,name=Warning,numbered=no]{warning*}
+\declaretheorem[style=remC,name=Recall,numbered=no]{recall*}
+
+% (styles defined above)
+
+% Explanations added to the handwritten notes; typeset as ordinary text (unmarked).
+\newcommand{\addednote}[1]{#1}
+
+% ---------- Personal notes box ----------
+% Usage:  \begin{mynote} text, maths, lists, tikzpicture ... \end{mynote}
+%         \begin{mynote}[Subtitle] ... \end{mynote}   (title becomes "Note: Subtitle")
+\usepackage[most]{tcolorbox}
+% Red highlight box for maths (use inside math mode):
+%   \redbox{...}            plain red box
+%   \redbox[label]{...}     red box with a tiny "see note below" link (to \label{label}) under its bottom-right corner
+\newcommand{\redbox}[2][]{%
+  \begin{tikzpicture}[baseline=(rb.base)]
+    \node[draw=red!75!black,line width=0.8pt,inner sep=2pt] (rb) {$\displaystyle #2$};
+    \if\relax\detokenize{#1}\relax\else
+      \node[anchor=north east,inner sep=0.5pt,font=\fontsize{5.5}{6}\selectfont] at (rb.south east)
+        {\hyperref[#1]{\color{red!75!black}see note below}};
+    \fi
+  \end{tikzpicture}}
+%   \redboxtext{annotation}{...}  red box with your own tiny annotation under its bottom-right corner
+\newcommand{\redboxtext}[2]{%
+  \begin{tikzpicture}[baseline=(rb.base)]
+    \node[draw=red!75!black,line width=0.8pt,inner sep=2pt] (rb) {$\displaystyle #2$};
+    \node[overlay,anchor=north east,inner sep=0.5pt,font=\fontsize{5.5}{6}\selectfont\upshape,text=red!75!black] at (rb.south east) {#1};
+  \end{tikzpicture}}
+\NewTColorBox{mynote}{o}{%
+  enhanced, breakable,
+  arc=2.5mm, boxrule=0.6pt,
+  colframe=accent, colback=accent!4,
+  fontupper=\small,
+  left=7pt, right=7pt, top=10pt, bottom=6pt,
+  before skip=12pt plus 2pt, after skip=10pt plus 2pt,
+  title={\hypersetup{linkcolor=white}Note\IfValueT{#1}{: #1}},
+  before upper={\setlength{\parskip}{4pt plus 1pt}},
+  fonttitle=\small\bfseries, coltitle=white,
+  attach boxed title to top left={xshift=4mm,yshift=-2.6mm},
+  boxed title style={colback=accent, colframe=accent, arc=1.5mm, boxrule=0pt,
+                     left=4pt, right=4pt, top=1pt, bottom=1pt},
+}
+
+% ---------- Claims inside proofs ----------
+%   \begin{claim}{1} statement \end{claim}   ...   \claimdone
+\newenvironment{claim}[1]{\par\addvspace{6pt plus 2pt}\noindent{\color{accent}\bfseries Claim #1.}\ \itshape\ignorespaces}%
+  {\par\addvspace{3pt}}
+\newcommand{\claimproof}[1]{\noindent\textit{Proof of Claim #1.}\ }
+\newcommand{\claimdone}{\nobreak\hfill$\diamond$}
+% a claim proved inside another claim's proof: indented, with a thin rule on the left
+\NewTColorBox{subclaim}{}{%
+  enhanced, breakable, sharp corners, boxrule=0pt, leftrule=1.2pt,
+  colframe=accent!45, colback=white,
+  left=9pt, right=0pt, top=1pt, bottom=1pt,
+  before skip=6pt plus 2pt, after skip=6pt plus 2pt,
+  before upper={\setlength{\parskip}{4pt plus 1pt}\setlength{\parindent}{0pt}},
+}
+
+% ---------- Notation ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Chat}{\C\cup\{\infty\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inner}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\restr}[2]{#1\!\restriction_{#2}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\disc}[2]{D_{#1,#2}}
+\newcommand{\cdisc}[2]{\overline{D}_{#1,#2}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\id}{id}
+
+% ---------- TikZ styles ----------
+\tikzset{
+  axis/.style={-{Stealth[length=2mm]},thin},
+  pt/.style={circle,fill,inner sep=1.1pt},
+  opt/.style={circle,draw,fill=white,inner sep=1.1pt},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  midarrow/.default=0.55,
+  shade region/.style={pattern=north east lines,pattern color=black!45},
+  % label sitting on a hatched/shaded region: white backing so the text stays readable
+  bglab/.style={fill=white,inner sep=1.2pt,rounded corners=1pt},
+}
+
+\begin{document}
+
+% ===================== Title page =====================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[accent] (current page.north west) rectangle ([yshift=-7.2cm]current page.north east);
+  % decorative motif: roots of unity and Moebius circles
+  \begin{scope}[shift={([xshift=-4.2cm,yshift=-3.6cm]current page.north east)},white,opacity=0.55]
+    \draw[line width=0.6pt] (0,0) circle (2.2);
+    \draw[line width=0.4pt] (-2.9,0) -- (2.9,0);
+    \draw[line width=0.4pt] (0,-2.9) -- (0,2.9);
+    \foreach \k in {0,...,6} {
+      \draw[line width=0.3pt] (0,0) -- ({2.2*cos(360*\k/7)},{2.2*sin(360*\k/7)});
+      \fill ({2.2*cos(360*\k/7)},{2.2*sin(360*\k/7)}) circle (2.2pt);
+    }
+    \draw[line width=0.4pt] (1.1,0) circle (1.1);
+    \draw[line width=0.4pt] (1.65,0) circle (0.55);
+    \draw[line width=0.4pt] (0.733,0.489) circle (0.489);
+    \draw[line width=0.4pt] (1.424,0.776) circle (0.259);
+  \end{scope}
+  \node[anchor=south west,text=white,inner sep=0pt] at ([xshift=2.2cm,yshift=-4.6cm]current page.north west)
+    {\fontsize{40}{44}\selectfont\bfseries \coursename};
+  \node[anchor=north west,text=white!85!accent,inner sep=0pt] at ([xshift=2.25cm,yshift=-4.95cm]current page.north west)
+    {\Large\scshape \coursecode\enspace$\cdot$\enspace Lecture Notes};
+\end{tikzpicture}
+
+\vspace*{5.0cm}
+{\large Lectures by \textbf{\lecturer}}
+
+\vspace{0.4cm}
+{\color{accent}\rule{\linewidth}{0.6pt}}
+
+\vspace{0.2cm}
+\begingroup
+\hypersetup{linkcolor=black}
+\setlength{\parskip}{1.5pt plus 0.5pt}
+\setcounter{tocdepth}{2}
+\titleformat{name=\section,numberless}[block]{\normalfont\Large\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\renewcommand{\sectionbreak}{}
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\endgroup
+
+\vfill
+{\small
+\textbf{\color{accent}About these notes.}
+Hi! I'm Matthew Tsang, a fellow MATH0013 student, and I've typeset these notes from Professor Dokchitser's handwritten notes over the course of
+the term (with a fair bit of help from AI). I've taken a little liberty in adding some extra explanations here and there,
+but I've tried to keep everything as faithful as possible to the original lectures. There may be a few small errors
+scattered around, but I hope these notes are helpful! If you spot one, please email it to \href{mailto:chi.tsang.25@ucl.ac.uk}{\texttt{chi.tsang.25@ucl.ac.uk}}.\par}
+\vspace{0.2cm}
+{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{4pt}
+\noindent{\small\color{black!60}\coursecode\enspace$\cdot$\enspace Spring 2026}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagestyle{fancy}
+
+% ===================== Week 1 =====================
+\input{week01/lecture01}
+\input{week01/lecture02}
+
+% ===================== Week 2 =====================
+\input{week02/lecture03}
+\input{week02/lecture04}
+
+% ===================== Week 3 =====================
+\input{week03/lecture05}
+\input{week03/lecture06}
+
+% ===================== Week 4 =====================
+\input{week04/lecture07}
+\input{week04/lecture08}
+
+% ===================== Week 5 =====================
+\input{week05/lecture09}
+\input{week05/lecture10}
+
+% ===================== Week 6 =====================
+\input{week06/lecture11}
+\input{week06/lecture12}
+
+% ===================== Week 7 =====================
+\input{week07/lecture13}
+\input{week07/lecture14}
+
+% ===================== Week 8 =====================
+\input{week08/lecture15}
+\input{week08/lecture16}
+
+% ===================== Week 9 =====================
+\input{week09/lecture17}
+\input{week09/lecture18}
+
+\end{document}

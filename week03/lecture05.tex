@@ -1,0 +1,156 @@
+% ============================================================
+% Week 3, Lecture 5: The Cauchy--Riemann Equations and Harmonic Functions
+% Source: handwritten_notes/Scans-Week3.pdf, pp. 1--8
+% ============================================================
+\lecture{5}{3}{The Cauchy--Riemann Equations and Harmonic Functions}
+
+\subsection{Comparison to analysis on \texorpdfstring{$\R^2$}{R2}}\label{sec:comparison-R2}
+
+\begin{definition}\label{n:35}\label{def:partial-derivative}
+Let $u\colon\R^2\to\R$. For a point $(x_0,y_0)\in\R^2$, the \emph{partial derivative of $u$ with respect to $x$} is
+\[ u_x(x_0,y_0)=\frac{\partial u}{\partial x}(x_0,y_0)=\lim_{\substack{h\to0\\h\ne0}}\frac{u(x_0+h,y_0)-u(x_0,y_0)}{h}, \]
+if it exists; $u_y=\frac{\partial u}{\partial y}$ is defined similarly.
+\end{definition}
+
+\begin{note*}
+For fixed $y_0$, $\frac{\partial u}{\partial x}$ is just the usual derivative of $f(x)=u(x,y_0)$ with respect to $x$.
+\end{note*}
+
+\begin{example*}
+$u(x,y)=x^2+2xy+y^3$ has $\frac{\partial u}{\partial x}=2x+2y$ and $\frac{\partial u}{\partial y}=2x+3y^2$.
+\end{example*}
+
+\begin{remark*}
+$\frac{\partial u}{\partial x}$, $\frac{\partial u}{\partial y}$ can also be viewed as functions $\R^2\to\R$, so we can define the
+\emph{second partial derivatives}
+\[ u_{xx}=\frac{\partial^2u}{\partial x\partial x}=\frac{\partial}{\partial x}\Big(\frac{\partial u}{\partial x}\Big),\quad
+   u_{xy}=\frac{\partial^2u}{\partial x\partial y},\quad u_{yx}=\frac{\partial^2u}{\partial y\partial x},\quad
+   u_{yy}=\frac{\partial^2u}{\partial y\partial y}. \]
+\emph{Standard theorem:} if the latter are continuous then $\dfrac{\partial^2u}{\partial x\partial y}=\dfrac{\partial^2u}{\partial y\partial x}$.
+\end{remark*}
+
+\begin{theorem}\label{n:36}\label{thm:cauchy-riemann}
+Let $f\colon\Omega\to\C$ be an analytic function, $\Omega\subseteq\C$ open. For $z=x+iy\in\Omega$ ($x,y\in\R$) write
+\[ f(z)=u(x,y)+iv(x,y)\qquad\text{with } u(x,y)=\re f(z) \text{ and } v(x,y)=\im f(z). \]
+Then the partial derivatives $\frac{\partial u}{\partial x},\frac{\partial u}{\partial y},\frac{\partial v}{\partial x},\frac{\partial v}{\partial y}$ exist and
+\[ f'(z)=\frac{\partial u}{\partial x}(x,y)+i\frac{\partial v}{\partial x}(x,y)=\frac{\partial v}{\partial y}(x,y)-i\frac{\partial u}{\partial y}(x,y). \]
+In particular, the \emph{Cauchy--Riemann equations} hold:
+\[ \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}\qquad\text{and}\qquad\frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}. \]
+\end{theorem}
+\begin{proof}
+Taking $h\in\R$ in the definition of $f'(z)$,
+\begin{align*}
+  \frac{\partial u}{\partial x}(x,y)+i\frac{\partial v}{\partial x}(x,y)
+  &=\lim_{\substack{h\to0\\h\ne0}}\frac{u(x+h,y)-u(x,y)}{h}+i\lim_{\substack{h\to0\\h\ne0}}\frac{v(x+h,y)-v(x,y)}{h}\\
+  &=\lim_{\substack{h\to0\\h\ne0}}\frac{f(z+h)-f(z)}{h}=f'(z),
+\end{align*}
+(the limit on the second line exists as $f$ is differentiable, and then so do the limits of its real and imaginary
+parts, by \cref{n:9}). Taking $ih$ with $h\in\R$ instead,
+\begin{align*}
+  \frac{\partial v}{\partial y}(x,y)-i\frac{\partial u}{\partial y}(x,y)
+  &=\lim_{\substack{h\to0\\h\ne0}}\frac{v(x,y+h)-v(x,y)}{h}-i\lim_{\substack{h\to0\\h\ne0}}\frac{u(x,y+h)-u(x,y)}{h}\\
+  &=\lim_{\substack{h\to0\\h\ne0}}\frac{f(z+ih)-f(z)}{ih}=f'(z).
+\end{align*}
+Comparing real and imaginary parts gives the Cauchy--Riemann equations.
+\end{proof}
+
+\begin{example*}
+Let $f(z)=z^2$, so $f(x+iy)=(x+iy)^2=x^2-y^2+2ixy$. Here $u(x,y)=x^2-y^2$ and $v(x,y)=2xy$. Then
+\[ \frac{\partial u}{\partial x}=2x,\qquad\frac{\partial u}{\partial y}=-2y,\qquad\frac{\partial v}{\partial x}=2y,\qquad\frac{\partial v}{\partial y}=2x. \]
+The Cauchy--Riemann equations hold!
+\end{example*}
+
+\begin{remark*}
+As $f(z)$ analytic $\implies$ $f'(z)$, $f''(z)$ analytic (\cref{n:30,n:31}), the second partial derivatives of $u,v$ also
+exist and are continuous, so $\dfrac{\partial^2u}{\partial x\partial y}=\dfrac{\partial^2u}{\partial y\partial x}$ (and similarly for $v$).
+\end{remark*}
+
+\begin{theorem}\label{n:37}\label{thm:CR-converse}
+Let $f\colon\Omega\to\C$ ($\Omega\subseteq\C$ open) be given by
+\[ f(x+iy)=u(x,y)+iv(x,y),\qquad u=\re f,\ v=\im f,\ z=x+iy,\ x,y\in\R. \]
+Suppose $u(x,y)$, $v(x,y)$ have continuous partial derivatives that satisfy the Cauchy--Riemann equations. Then $f(z)$ is
+analytic.
+\end{theorem}
+\begin{proof}
+Omitted.
+\addednote{Sketch: continuity of the partials implies $u,v$ are (real) differentiable, i.e.\
+$u(x+h,y+k)=u+u_xh+u_yk+o(|h+ik|)$ and similarly for $v$. Using $u_x=v_y$, $u_y=-v_x$,
+$f(z+h+ik)-f(z)=(u_x+iv_x)(h+ik)+o(|h+ik|)$, so $f'(z)=u_x+iv_x$.}
+\end{proof}
+
+\begin{example*}
+Consider $f(z)=e^z=e^{x+iy}=e^x(\cos y+i\sin y)$. So $u=e^x\cos y$, $v=e^x\sin y$, and
+\[ \frac{\partial u}{\partial x}=e^x\cos y,\qquad\frac{\partial u}{\partial y}=-e^x\sin y,\qquad\frac{\partial v}{\partial x}=e^x\sin y,\qquad\frac{\partial v}{\partial y}=e^x\cos y \]
+are continuous and satisfy the Cauchy--Riemann equations. \Cref{n:37} $\implies$ $f(z)=e^z$ is analytic for all $z\in\C$.
+\end{example*}
+
+\begin{example*}
+Consider
+\[ f(z)=\begin{cases}\dfrac{z^5}{|z|^4} & z\ne0,\\[4pt] 0 & z=0.\end{cases} \]
+Note that $f(z)=z$ for all $z\in\R$ and for all $z\in i\R=\set{z=iy \mid y\in\R}$. In particular $u=\re f$ and $v=\im f$
+satisfy the Cauchy--Riemann equations at $z=0$, as these are exactly the same as for $g(z)=z$ (the partial derivatives at
+$0$ only see the values of $f$ on the real and imaginary axes).
+
+But $f(z)$ is \emph{not} differentiable at $z=0$: e.g.\ taking $h\in\R$ we get
+\[ \lim_{\substack{h\to0\\h\ne0}}\frac{f(0+h)-f(0)}{h}=\frac hh=1, \]
+while taking $h'=h(1+i)$ (with $h\in\R$) we get, since $(1+i)^5=-4(1+i)$ and $|1+i|^4=4$,
+\[ \lim_{\substack{h\to0\\h\ne0}}\frac{f(0+(1+i)h)-f(0)}{(1+i)h}=\frac{-4(1+i)h/4}{(1+i)h}=-1. \]
+(Its partial derivatives misbehave at $z=0$: they are not continuous there, so \cref{n:37} does not apply.)
+\end{example*}
+
+\begin{example*}
+Suppose $\Omega$ is a domain and $f\colon\Omega\to\C$ is analytic with $|f(z)|$ a non-zero constant on $\Omega$. What can
+we deduce about $f(z)$?
+
+Write $f(x+iy)=u(x,y)+iv(x,y)$, so $u^2+v^2=|f(z)|^2$ is constant. Hence
+\[ \frac{\partial u}{\partial x}\cdot2u+\frac{\partial v}{\partial x}\cdot2v=0\qquad\text{and}\qquad\frac{\partial u}{\partial y}\cdot2u+\frac{\partial v}{\partial y}\cdot2v=0. \]
+Cauchy--Riemann $\implies$ $\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}$ and $\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}$. Hence
+\[ \left.\begin{aligned}
+  \frac{\partial u}{\partial x}\cdot u-\frac{\partial u}{\partial y}\cdot v&=0\\
+  \frac{\partial u}{\partial y}\cdot u+\frac{\partial u}{\partial x}\cdot v&=0
+\end{aligned}\right\}
+\begin{array}{l}\times u\\[2pt] \times v\end{array}\ \text{and add}
+\implies u^2\frac{\partial u}{\partial x}+v^2\frac{\partial u}{\partial x}=0
+\implies |f(z)|^2\frac{\partial u}{\partial x}=0\implies\frac{\partial u}{\partial x}=0. \]
+Similarly $\frac{\partial u}{\partial y}=0$. Hence $f'(z)=\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}=\frac{\partial u}{\partial x}-i\frac{\partial u}{\partial y}=0$
+$\implies$ $f(z)$ is constant (\cref{n:27}).
+\end{example*}
+
+\begin{remark*}
+We will see later that $f(\Omega)$ is always an \emph{open} subset of $\C$ if $f$ is not constant (\cref{thm:open-mapping}), so
+$|f(z)|=c$ or $f(z)\in\R$ for all $z$ always forces $f(z)$ to be constant.
+\end{remark*}
+
+\begin{definition}\label{n:38}\label{def:laplace}
+Let $u\colon\R^2\to\R$ have continuous partial derivatives and second partial derivatives. The \emph{Laplace operator}
+$\nabla^2$ (also $\Delta$) is
+\[ \nabla^2u=\frac{\partial^2u}{\partial x\partial x}+\frac{\partial^2u}{\partial y\partial y}. \]
+The function $u$ is \emph{harmonic} if it satisfies the \emph{Laplace equation} $\nabla^2u=0$.
+\end{definition}
+
+\begin{lemma}\label{n:39}\label{lem:re-im-harmonic}
+Let $f\colon\Omega\to\C$ be an analytic function with $\Omega\subseteq\C$ open. Write $f(x+iy)=u(x,y)+iv(x,y)$. Then
+$u(x,y)$, $v(x,y)$ are harmonic (on the subset of $\R^2$ corresponding to $\Omega\subseteq\C$).
+\end{lemma}
+\begin{proof}
+Cauchy--Riemann $\implies$ $\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}$, $\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}$. Hence
+\[ \frac{\partial^2u}{\partial x\partial x}=\frac{\partial^2v}{\partial x\partial y},\qquad\frac{\partial^2u}{\partial y\partial y}=-\frac{\partial^2v}{\partial y\partial x}. \]
+Adding up,
+\[ \nabla^2u=\frac{\partial^2u}{\partial x\partial x}+\frac{\partial^2u}{\partial y\partial y}=\frac{\partial^2v}{\partial x\partial y}-\frac{\partial^2v}{\partial y\partial x}=0, \]
+as partial derivatives commute (the second partials are continuous, by the remark after \cref{n:36}). Similarly
+$\nabla^2v=0$.
+\end{proof}
+
+\begin{definition*}
+An ordered pair $u,v$ of harmonic functions are called \emph{harmonic conjugates} if $f(x+iy)=u(x,y)+iv(x,y)$ is analytic.
+Then $v$ is the \emph{harmonic conjugate} of $u$ (and $u$ is the harmonic conjugate of $-v$ (!), since $v-iu=-i(u+iv)$ is
+analytic).
+\end{definition*}
+
+\begin{example*}
+Consider $\cos(z)=\dfrac{e^{iz}+e^{-iz}}2$, which is analytic. Then
+\[ u(x,y)=\re\cos(z)=\re\frac{e^{ix-y}+e^{-ix+y}}2=\frac{e^{-y}\cos x+e^y\cos(-x)}2=\cos x\,\frac{e^y+e^{-y}}2=\cos x\cosh y. \]
+This must be harmonic! Check:
+\[ \frac{\partial^2}{\partial x\partial x}(\cos x\cosh y)+\frac{\partial^2}{\partial y\partial y}(\cos x\cosh y)=-\cos x\cosh y+\cos x\cosh y=0. \]
+We can sometimes find solutions to $\nabla^2u=0$ without integration, by considering an appropriate analytic function.
+\end{example*}

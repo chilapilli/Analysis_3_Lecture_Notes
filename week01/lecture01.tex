@@ -1,0 +1,365 @@
+% ============================================================
+% Week 1, Lecture 1: Complex Numbers, Sequences and Open Sets
+% Source: handwritten_notes/Scans-Week1.pdf, pp. 2--6
+% Source: handwritten_notes/Scans-Week1.pdf, pp. 6--8
+% Source: handwritten_notes/Scans-Week1.pdf, pp. 9--17
+% ============================================================
+\lecture{1}{1}{Complex Numbers, Sequences and Open Sets}
+
+\section{Analytic Functions}\label{ch:analytic}
+
+\subsection{Complex numbers (revision)}
+
+A \emph{complex number} $z$ is a formal expression of the form $z=x+iy$ where $x,y\in\R$ and $i$ is a
+fixed symbol. Its \emph{real part} is $\re(z)=x$ and its \emph{imaginary part} is $\im(z)=y$.
+Addition, subtraction and multiplication work like for polynomials, with $i^2=-1$: for
+$z_1=x_1+iy_1$, $z_2=x_2+iy_2$,
+\begin{align*}
+  z_1+z_2 &= (x_1+x_2)+i(y_1+y_2),\\
+  z_1z_2 &= (x_1+iy_1)(x_2+iy_2) = x_1x_2+ix_1y_2+ix_2y_1+i^2y_1y_2 = (x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1).
+\end{align*}
+The set of complex numbers $\C=\set{z=x+iy \mid x,y\in\R}$ is a \emph{field}, with inversion given by
+\[
+  \frac1z=\frac{1}{x+iy}=\frac{x-iy}{(x-iy)(x+iy)}=\frac{x-iy}{x^2+y^2}=\frac{x}{x^2+y^2}-i\frac{y}{x^2+y^2}
+  \qquad(\text{as } x^2+y^2\neq0 \text{ if } z\neq 0).
+\]
+
+\begin{definition}\label{n:1}\label{def:conj-modulus}
+For $z=x+iy$, its \emph{complex conjugate} is $\conj z=x-iy$, and its \emph{modulus} (or
+\emph{absolute value}) is $|z|=\sqrt{x^2+y^2}$.
+\end{definition}
+
+\begin{lemma}\label{n:2}\label{lem:conj-props}
+For $z,z_1,z_2\in\C$:
+\begin{multicols}{3}
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+  \item $\conj{\conj z}=z$;
+  \item $|z|^2=z\conj z$;
+  \item $\conj{z_1+z_2}=\conj{z_1}+\conj{z_2}$;
+  \item $\conj{z_1z_2}=\conj{z_1}\,\conj{z_2}$;
+  \item $\dfrac1z=\dfrac{\conj z}{|z|^2}$ \ (for $z\ne0$);
+  \item $\re(z)=\dfrac{z+\conj z}{2}$;
+  \item $\im(z)=\dfrac{z-\conj z}{2i}$;
+  \item $|\re(z)|\le|z|$;
+  \item $|\im(z)|\le|z|$.
+\end{enumerate}
+\end{multicols}
+\end{lemma}
+\begin{proof}
+Clear. (Each follows by writing $z=x+iy$ and expanding; e.g.\ for (viii),
+$|x|=\sqrt{x^2}\le\sqrt{x^2+y^2}$.)
+\end{proof}
+
+To visualise $\C$ we draw it as $\R^2$ (the \emph{Argand plane}) by identifying $z=x+iy$ with
+$(x,y)\in\R^2$.
+
+\begin{minipage}{0.64\textwidth}
+\begin{lemma}\label{n:3}\label{lem:argand-geometry}
+In the Argand plane:
+\begin{enumerate}[label=(\roman*)]
+  \item $z\mapsto\conj z$ is reflection in the $x$-axis;
+  \item $|z|$ is the distance from $z$ to $0$;
+  \item $|z-w|$ is the distance from $z$ to $w$;
+  \item $z\mapsto z+(x_0+iy_0)$, for $x_0,y_0\in\R$, shifts $z$ right by $x_0$ and up by $y_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Elementary.
+\end{proof}
+\end{minipage}\hfill
+\begin{minipage}{0.33\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axis] (-0.5,0) -- (3,0);
+  \draw[axis] (0,-1.6) -- (0,2);
+  \coordinate (z) at (1.5,1.2);
+  \coordinate (zb) at (1.5,-1.2);
+  \coordinate (w) at (2.7,0.6);
+  \draw (0,0) -- (z) node[midway,above left] {$|z|$};
+  \draw (z) -- (w) node[midway,above right] {$|z-w|$};
+  \draw[dashed] (z) -- (zb);
+  \node[pt,label=above:$z$] at (z) {};
+  \node[pt,label=right:$w$] at (w) {};
+  \node[pt,label=below:$\conj z$] at (zb) {};
+  \draw (1.5,0.08) -- (1.5,-0.08) node[below right] {$x$};
+  \draw (0.08,1.2) -- (-0.08,1.2) node[left] {$y$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}{0.64\textwidth}
+\begin{lemma}[Triangle inequality]\label{n:4}\label{lem:triangle}
+For $z,w\in\C$, \ $|z+w|\le|z|+|w|$.
+\end{lemma}
+\begin{proof}
+The distance from $0$ to $z$ is $|z|$; the distance from $z$ to $z+w$ is $|(z+w)-z|=|w|$; and the
+distance from $0$ to $z+w$ is $|z+w|$ (\cref{n:3}). So $|z+w|\le|z|+|w|$ by the classical triangle
+inequality in $\R^2$.
+\end{proof}
+\end{minipage}\hfill
+\begin{minipage}{0.33\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axis] (-0.3,0) -- (3.4,0);
+  \draw[axis] (0,-0.3) -- (0,2.4);
+  \coordinate (z) at (0.8,1.6);
+  \coordinate (w) at (2.0,0.5);
+  \coordinate (zw) at (2.8,2.1);
+  \draw (0,0) -- (z) -- (zw) -- (w) -- cycle;
+  \draw[thick] (0,0) -- (zw);
+  \node[pt,label=left:$z$] at (z) {};
+  \node[pt,label=right:$w$] at (w) {};
+  \node[pt,label=right:$z+w$] at (zw) {};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+Can we visualise multiplication? A complex number can be written in \emph{polar form}
+
+\begin{minipage}{0.64\textwidth}
+\[ z=r\cos\theta+ir\sin\theta, \qquad\text{where } r=|z|\]
+and $\theta=\arg z$ (the \emph{argument} of $z$) is the angle as shown.
+
+\noindent\emph{Note:} $\theta$ is only well-defined up to multiples of $2\pi$.
+\end{minipage}\hfill
+\begin{minipage}{0.33\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axis] (-0.3,0) -- (2.8,0);
+  \draw[axis] (0,-0.3) -- (0,2);
+  \coordinate (z) at (2,1.5);
+  \draw (0,0) -- (z) node[midway,above left] {$r$};
+  \draw[dashed] (z) -- (2,0);
+  \node[pt,label=above right:$z$] at (z) {};
+  \draw (0.6,0) arc (0:36.87:0.6);
+  \node at (0.85,0.25) {\small$\theta$};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (0,-0.1) -- (2,-0.1) node[midway,below=2pt] {\small$r\cos\theta$};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (2.1,0) -- (2.1,1.5) node[midway,right=2pt] {\small$r\sin\theta$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{definition}\label{n:5}\label{def:principal-arg}
+The \emph{principal argument} $\Arg z$ of $z\neq0$ is the unique $\theta\in(-\pi,\pi]$ with
+$z=r\cos\theta+ir\sin\theta$, $r=|z|$.
+\end{definition}
+
+\begin{theorem}\label{n:6}\label{thm:exp}
+The exponential function
+\[ e^z=\exp(z)=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots=\sum_{n=0}^\infty\frac{z^n}{n!} \]
+converges for all $z\in\C$ and satisfies
+\begin{enumerate}[label=(\roman*)]
+  \item $e^{i\theta}=\cos\theta+i\sin\theta$ for $\theta\in\R$ \quad(\emph{Euler's formula});
+  \item $e^{z_1}e^{z_2}=e^{z_1+z_2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We will discuss this next week: see the \hyperref[ex:exp]{example on the exponential function} in \cref{sec:power-series}.
+\end{proof}
+
+Thus we can write $z=re^{i\theta}$, and
+\[ \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}. \]
+
+\begin{minipage}{0.6\textwidth}
+If $z_1=r_1e^{i\theta_1}$ and $z_2=r_2e^{i\theta_2}$ then
+\[ z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)}, \]
+i.e.\ \emph{distances to $0$ multiply and arguments add}.
+\end{minipage}\hfill
+\begin{minipage}{0.37\textwidth}
+\centering
+\begin{tikzpicture}[scale=1,
+    tA/.style={accent,semithick}, tB/.style={orange!80!black,semithick},
+    lab/.style={font=\scriptsize,inner sep=1pt}]
+  \draw[axis] (-0.2,0) -- (2.8,0);
+  \draw[axis] (0,-0.2) -- (0,2.7);
+  \coordinate (z1)  at (25:1.3);
+  \coordinate (z2)  at (60-25:1.7);
+  \coordinate (z12) at (60:2.6);
+  \draw (0,0) -- (z1); \draw (0,0) -- (z2); \draw (0,0) -- (z12);
+  % arguments of z_1 and z_2
+  \draw[tA] (0.5,0) arc (0:25:0.5);  \node[lab,text=accent] at (12:0.68) {$\theta_1$};
+  \draw[tB] (0.85,0) arc (0:35:0.85); \node[lab,text=orange!80!black] at (11:1.03) {$\theta_2$};
+  % argument of z_1z_2 = theta_1 followed by theta_2
+  \draw[tA] (2.0,0) arc (0:25:2.0);   \node[lab,text=accent] at (12:2.2) {$\theta_1$};
+  \draw[tB] (25:2.0) arc (25:60:2.0); \node[lab,text=orange!80!black] at (44:2.2) {$\theta_2$};
+  \node[pt] at (z1) {};  \node[lab,right=1pt] at (z1) {$z_1$};
+  \node[pt] at (z2) {};  \node[lab,above left=0pt] at (z2) {$z_2$};
+  \node[pt] at (z12) {}; \node[lab,right=1pt] at (z12) {$z_1z_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{example*}
+What is $(1+i)^2$?
+
+\begin{minipage}{0.7\textwidth}
+\emph{Algebraically:} $(1+i)^2=1+2i+i^2=2i$.
+
+\emph{Geometrically:} $|1+i|=\sqrt2$ and $\arg(1+i)=\pi/4$, so
+$|(1+i)^2|=2$ and $\arg (1+i)^2=\pi/2$, hence $(1+i)^2=2i$.
+\end{minipage}\hfill
+\begin{minipage}{0.25\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \draw[axis] (-0.3,0) -- (1.8,0);
+  \draw[axis] (0,-0.3) -- (0,2.4);
+  \draw (0,0) -- (1,1);
+  \node[pt,label=right:$1+i$] at (1,1) {};
+  \node[pt,label=right:$2i$] at (0,2) {};
+  \draw (0.4,0) arc (0:45:0.4); \node at (0.75,0.22) {\tiny$\pi/4$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{example*}
+What are the solutions to $z^n=1$?
+
+\begin{minipage}{0.62\textwidth}
+\emph{Algebraically:} write $z=re^{i\theta}$. Then
+\[ 1=z^n=r^ne^{in\theta}\implies r=1\ \text{ and }\ e^{in\theta}=1\implies \theta=\frac{2\pi k}{n},\ k\in\Z. \]
+\emph{Geometrically:} $z$ must have distance $1$ to the origin, and its argument must satisfy
+$n\arg z=2\pi k$, $k\in\Z$. So $z=e^{2\pi i k/n}$.
+
+These solutions form the vertices of a regular $n$-gon.
+\end{minipage}\hfill
+\begin{minipage}{0.33\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[axis] (-1.4,0) -- (1.4,0);
+  \draw[axis] (0,-1.3) -- (0,1.3);
+  \draw[thin,gray] (0,0) circle (1);
+  \foreach \k in {0,...,6} { \node[pt] at ({cos(360*\k/7)},{sin(360*\k/7)}) {}; }
+  \draw[gray] (0,0) -- ({cos(360/7)},{sin(360/7)});
+  \draw[gray] (0,0) -- ({cos(720/7)},{sin(720/7)});
+  \draw[gray] (0,0) -- ({cos(1080/7)},{sin(1080/7)});
+  \node[right] at ({cos(360/7)},{sin(360/7)}) {\small$z$};
+  \node[above] at ({cos(720/7)},{sin(720/7)}) {\small$z^2$};
+  \node[above left] at ({cos(1080/7)},{sin(1080/7)}) {\small$z^3$};
+  \node[above right] at (1,0) {\small$1$};
+  \draw (0.3,0) arc (0:51.4:0.3);
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{corollary}[de Moivre's Theorem]\label{n:7}\label{cor:de-moivre}
+For $n\in\N$ and $\theta\in\R$,
+\[ \cos n\theta+i\sin n\theta=(\cos\theta+i\sin\theta)^n. \]
+\end{corollary}
+\begin{proof}
+By \cref{n:6}, $\text{LHS}=e^{i(n\theta)}=\big(e^{i\theta}\big)^n=\text{RHS}$.
+\end{proof}
+
+\begin{definition}\label{n:8}\label{def:convergence}
+Let $z_n\in\C$ for $n\in\N$. Then $z_n$ \emph{converges} to $z\in\C$ if $|z_n-z|\to0$ as $n\to\infty$.
+We write ``$z_n\to z$ as $n\to\infty$'', and $z=\lim_{n\to\infty}z_n$.
+
+The sequence $z_n$ is a \emph{Cauchy sequence} if
+\[ \forall\eps>0\ \exists N\in\N\ \forall n,m>N:\quad |z_n-z_m|<\eps. \]
+\end{definition}
+
+\begin{lemma}\label{n:9}\label{lem:convergence-real-imag}
+Let $z_n\in\C$ with $z_n=x_n+iy_n$, $x_n,y_n\in\R$.
+\begin{enumerate}[label=(\roman*)]
+  \item $z_n\to z$ for $z=x+iy$ ($x,y\in\R$) $\iff$ $x_n\to x$ and $y_n\to y$ as $n\to\infty$.
+  \item $z_n\to z$ for some $z\in\C$ $\iff$ $z_n$ is a Cauchy sequence.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Basic exercise in analysis, using the triangle inequality.
+\addednote{For (i): $|x_n-x|,|y_n-y|\le|z_n-z|$ by \cref{n:2}(viii),(ix), and
+$|z_n-z|\le|x_n-x|+|y_n-y|$ by \cref{n:4}. For (ii) apply the same inequalities to $z_n-z_m$: $z_n$ is
+Cauchy iff $x_n$ and $y_n$ are, and then use completeness of $\R$ and (i).}
+\end{proof}
+
+\begin{lemma}\label{n:10}\label{lem:limit-algebra}
+Let $z_n,z_n'\in\C$ for $n\in\N$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\lambda\in\C$ and $z_n\to z$ then $\lambda z_n\to\lambda z$ as $n\to\infty$.
+  \item If $z_n\to z$ and $z_n'\to z'$ then $z_n+z_n'\to z+z'$ and $z_nz_n'\to zz'$.
+  \item If $z_n\to z\neq0$ then $\dfrac1{z_n}\to\dfrac1z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Write $z_n=x_n+iy_n$, $\lambda=a+ib$, $z=x+iy$. Then
+\[ \lambda z_n=ax_n+iay_n+ibx_n-by_n \longrightarrow ax+iay+ibx-by=\lambda z, \]
+by real analysis applied to the real and imaginary parts, and \cref{n:9}.
+
+(ii), (iii) Similar.
+\end{proof}
+
+\begin{lemma}[Bolzano--Weierstrass]\label{n:11}\label{lem:bolzano-weierstrass}
+If $|z_n|<M$ for all $n\ge1$, then $(z_n)$ has a convergent subsequence.
+\end{lemma}
+\begin{proof}
+Write $z_n=x_n+iy_n$. As $x_n,y_n$ are bounded (by \cref{n:2}(viii),(ix)), Bolzano--Weierstrass over
+$\R$ gives a subsequence $n_j$ such that $x_{n_j}\to x$ as $j\to\infty$. Applying Bolzano--Weierstrass
+again (over $\R$) to $(y_{n_j})_j$ gives a further subsequence $n_{j_k}$ such that $y_{n_{j_k}}\to y$.
+Since a subsequence of a convergent sequence converges to the same limit, also $x_{n_{j_k}}\to x$.
+Now $z_{n_{j_k}}\to x+iy$ by \cref{n:9}.
+\end{proof}
+
+\begin{definition}\label{n:12}\label{def:open-closed}
+\begin{enumerate}[label=(\roman*)]
+  \item A set $\Omega\subseteq\C$ is \emph{open} if for all $z\in\Omega$ there exists $\eps>0$ such that
+  $\disc z\eps\subseteq\Omega$, where
+  \[ \disc z\eps=\set{w\in\C \mid |z-w|<\eps} \]
+  is the (open) \emph{disc of radius $\eps$ centred at $z$}.
+  \item $\Omega$ is \emph{closed} if $\C\setminus\Omega$ is open.
+
+  (Equivalently: whenever $z_n\to z$ with $z_n\in\Omega$ for all $n$, we also have $z\in\Omega$; i.e.\
+  $\Omega$ contains all its limit points. Proof as in real analysis; see \cref{n:13}.)
+\end{enumerate}
+\end{definition}
+
+\begin{notation*}\label{not:discs}
+Throughout these notes, $\disc zr=\set{w\in\C \mid |w-z|<r}$ is the open disc and $\cdisc zr=\set{w\in\C \mid |w-z|\le r}$ the closed
+disc of radius $r$ centred at $z$. We use this notation without redefining it each time.
+\end{notation*}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] plot[smooth cycle,tension=0.8] coordinates {(-2,0.2) (-1.2,1.1) (0.5,0.8) (1.8,1.3) (2.3,0.2) (1.2,-0.9) (-0.6,-0.6) (-1.7,-0.9)};
+  \node at (-1.2,0.1) {$\Omega$};
+  \draw[shade region] (1.1,0.3) circle (0.45);
+  \node[pt] at (1.1,0.3) {};
+  \node[font=\small,bglab] at (1.1,0.05) {$z$};
+  \draw[->] (1.1,0.3) -- ++(40:0.45);
+  \node[font=\small,inner sep=1pt] at ($(1.1,0.3)+(40:0.62)$) {$\eps$};
+\end{tikzpicture}
+\end{center}
+
+\begin{recall*}
+$z_n\to z$ in $\C$ if $|z_n-z|\to0$ as $n\to\infty$ (a sequence in $\R$). This is equivalent to
+$x_n\to x$ and $y_n\to y$, for $z_n=x_n+iy_n$, $z=x+iy$ (\cref{n:9}). Also recall the definition of
+open and closed sets (\cref{n:12}).
+\end{recall*}
+
+\begin{example*}\mbox{}\par\nobreak
+\begin{minipage}[t]{0.6\textwidth}
+The open disc $\Omega=\disc01$ is open.
+
+Indeed, if $z\in\disc01$ then $|z|=1-\eps<1$ for some $\eps>0$. Pick $0<\delta<\eps$. If
+$w\in\disc z\delta$ then
+\begin{align*}
+  |w|&\le|z-w|+|z| &&(\text{triangle inequality, \cref{n:4}})\\
+     &<\delta+1-\eps<1.
+\end{align*}
+So $w\in\disc01$, and hence $\disc z\delta\subseteq\disc01$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\centering\vspace{-2mm}
+\begin{tikzpicture}[scale=1.5,baseline=(current bounding box.north)]
+  \draw[axis] (-1.3,0) -- (1.3,0);
+  \draw[axis] (0,-1.2) -- (0,1.25);
+  \draw[thick,dashed] (0,0) circle (1);
+  \coordinate (z) at (0.35,0.45);
+  \draw[shade region] (z) circle (0.22);
+  \draw (0,0) -- (z);
+  \draw[orange!85!black,semithick] (z) -- ({cos(52.1)},{sin(52.1)})
+    node[pos=0.8,below right=0pt,font=\scriptsize,text=orange!85!black] {$\eps$};
+  \draw[accent,-{Stealth[length=1.3mm]}] (z) -- ++(-20:0.22) node[right=-1pt,font=\scriptsize] {$\delta$};
+  \node[pt] at (z) {};
+  \node[font=\scriptsize,inner sep=1pt] at ($(z)+(130:0.33)$) {$z$};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \node[below right,font=\small] at (1,0) {$1$};
+  \node at (1.2,0.9) {$\disc01=\Omega$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}

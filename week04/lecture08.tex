@@ -1,0 +1,326 @@
+% ============================================================
+% Week 4, Lecture 8: Star Domains and Cauchy's Theorem
+% Source: handwritten_notes/Scans-Week4.pdf, pp. 13--17
+% Source: handwritten_notes/Scans-Week4.pdf, pp. 18--21
+% ============================================================
+\lecture{8}{4}{Star Domains and Cauchy's Theorem}
+
+\begin{recall*}
+$F$ is an antiderivative of $f$ if $F'(z)=f(z)$ (\cref{n:49}).
+\emph{Fundamental Theorem of Calculus} (\cref{n:50}): if $f$ has antiderivative $F$, then
+\[ \int_\gamma f(z)\dd z=F(\gamma(b))-F(\gamma(a)),\qquad\gamma\colon[a,b]\to\C. \]
+\end{recall*}
+
+\begin{example*}
+\begin{itemize}
+  \item $\int_\gamma\frac1z\dd z=2\pi i\ne0$, where $\gamma(t)=e^{it}$, $\gamma\colon[0,2\pi]\to\C$. So $\frac1z$ has no
+  antiderivative on $\C\setminus\set0$.
+  \item If $p(z)$ is a polynomial, then it has its usual antiderivative (as $\frac{z^{n+1}}{n+1}$ is an antiderivative of $z^n$).
+  In particular $\int_\gamma p(z)\dd z=0$ for every closed path $\gamma$.
+\end{itemize}
+\end{example*}
+
+\begin{definition}\label{n:51}\label{def:star-domain}
+A domain $\Omega\subseteq\C$ is \emph{convex} if for all $w,w'\in\Omega$ the straight line segment from $w$ to $w'$ is
+contained in $\Omega$.
+
+A domain $\Omega\subseteq\C$ is a \emph{star domain} if there exists $c\in\Omega$ (a \emph{centre}) such that for all
+$z\in\Omega$ the straight line segment from $c$ to $z$ is contained in $\Omega$.
+
+Clearly convex $\implies$ star domain.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  % convex
+  \fill[pattern=north east lines,pattern color=black!40] (0,0) ellipse (1.3 and 0.75);
+  \draw[thick] (0,0) ellipse (1.3 and 0.75);
+  \draw (-0.6,0.2) -- (0.7,-0.3);
+  \node[pt] at (-0.6,0.2) {}; \node[pt] at (0.7,-0.3) {};
+  \node[font=\small] at (0,-1.2) {convex};
+  % star (pac-man)
+  \begin{scope}[xshift=4cm]
+    \fill[pattern=north east lines,pattern color=black!40] (0,0) -- (-30:0.95) arc (-30:300:0.95) -- cycle;
+    \draw[thick] (0,0) -- (-30:0.95) arc (-30:300:0.95) -- cycle;
+    \node[pt,label={[font=\scriptsize]left:$c$}] at (-0.25,0) {};
+    \node[font=\small] at (0,-1.4) {star domain};
+  \end{scope}
+  % star shape
+  \begin{scope}[xshift=7.6cm]
+    \fill[pattern=north east lines,pattern color=black!40] (90:1) -- (126:0.4) -- (162:1) -- (198:0.4) -- (234:1) -- (270:0.4) -- (306:1) -- (342:0.4) -- (18:1) -- (54:0.4) -- cycle;
+    \draw[thick] (90:1) -- (126:0.4) -- (162:1) -- (198:0.4) -- (234:1) -- (270:0.4) -- (306:1) -- (342:0.4) -- (18:1) -- (54:0.4) -- cycle;
+    \node[pt,label={[font=\scriptsize]left:$c$}] at (0,0) {};
+    \draw (0,0) -- (18:0.85) node[pt,label={[font=\scriptsize]right:$z$}] {};
+    \node[font=\small] at (0,-1.4) {star domain};
+  \end{scope}
+  % annulus
+  \begin{scope}[xshift=11.2cm]
+    \fill[pattern=north east lines,pattern color=black!40,even odd rule] (0,0) ellipse (1.3 and 0.9) (0,0) ellipse (0.55 and 0.3);
+    \draw[thick] (0,0) ellipse (1.3 and 0.9);
+    \draw[thick] (0,0) ellipse (0.55 and 0.3);
+    \node[font=\small] at (0,-1.4) {not a star domain};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[Antiderivative Theorem]\label{n:52}\label{thm:antiderivative}
+Let $\Omega\subseteq\C$ be a star domain with centre $c$. Suppose $f\colon\Omega\to\C$ is continuous and
+$\int_\gamma f(w)\dd w=0$ for all triangular contours $\gamma$ in $\Omega$. Then
+\[ F(z)=\int_{\gamma_{c,z}}f(w)\dd w \]
+is an antiderivative for $f$, where $\gamma_{c,z}$ is a straight line path from $c$ to $z$.
+\end{theorem}
+\begin{proof}\mbox{}\par\nobreak
+\begin{minipage}[t]{0.7\textwidth}
+Let $z\in\Omega$, and pick $\delta>0$ so that $\disc z\delta\subseteq\Omega$. If $|h|<\delta$, then the line
+segment from $z$ to $z+h$ lies in $\Omega$. So the depicted triangular contour $\gamma$ (from $c$ to $z$, to $z+h$,
+back to $c$) lies in $\Omega$ (each point of the segment $[z,z+h]$ can be joined to $c$ inside $\Omega$, and the whole
+triangle is the union of these segments), and $\int_\gamma f(w)\dd w=0$ by hypothesis, i.e.
+\[ F(z)+\int_{\gamma_{z,z+h}}f(w)\dd w-F(z+h)=0, \]
+where $\gamma_{z,z+h}$ is the straight path from $z$ to $z+h$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=1,baseline=(current bounding box.north)]
+  \coordinate (c) at (0,0);
+  \coordinate (z) at (0.1,1.8);
+  \coordinate (zh) at (1.1,1.2);
+  \draw[thick,midarrow] (c) -- (z);
+  \draw[thick,midarrow] (z) -- (zh);
+  \draw[thick,midarrow] (zh) -- (c);
+  \node[pt,label={[font=\scriptsize]below:$c$}] at (c) {};
+  \node[pt,label={[font=\scriptsize]above:$z$}] at (z) {};
+  \node[pt,label={[font=\scriptsize]right:$z+h$}] at (zh) {};
+  \node[font=\scriptsize] at (-0.2,0.9) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+
+Hence, since $\int_{\gamma_{z,z+h}}f(z)\dd w=hf(z)$,
+\[ \abs{\frac{F(z+h)-F(z)}h-f(z)}=\abs{\frac1h\int_{\gamma_{z,z+h}}\big(f(w)-f(z)\big)\dd w}
+   \overset{\text{\cref{n:48}}}{\le}\frac1{|h|}\,|h|\max_{w\in\gamma_{z,z+h}}|f(w)-f(z)|\longrightarrow0 \]
+as $h\to0$, by continuity of $f$. So $F'(z)=f(z)$.
+\end{proof}
+
+\begin{theorem}[Cauchy's Theorem for triangles]\label{n:53}\label{thm:cauchy-triangles}
+Let $\Omega\subseteq\C$ be a domain and $T$ a triangle lying entirely in $\Omega$ (i.e.\ $\Omega$ contains the edges of $T$ \emph{and its interior}). If $f\colon\Omega\to\C$ is analytic, then
+\[ \int_\gamma f(z)\dd z=0, \]
+where $\gamma$ is a contour that follows the three edges of $T$.
+\end{theorem}
+\begin{proof}
+Next lecture (see \cpageref{proof:cauchy-triangles}).
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] plot[smooth cycle,tension=0.7] coordinates {(-2,0.2) (-1,1.2) (1,1.0) (2.2,0.4) (1.6,-0.9) (-0.6,-1.0)};
+  \node at (2.2,1.0) {$\Omega$};
+  \fill[pattern=north east lines,pattern color=black!40] (-0.5,-0.4) -- (0.9,-0.3) -- (0.3,0.7) -- cycle;
+  \draw[thick,midarrow] (-0.5,-0.4) -- (0.9,-0.3);
+  \draw[thick,midarrow] (0.9,-0.3) -- (0.3,0.7);
+  \draw[thick,midarrow] (0.3,0.7) -- (-0.5,-0.4);
+  \node[font=\small,bglab] at (0.25,0) {$T$};
+  \node[font=\small] at (-0.35,0.35) {$\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\begin{corollary}[Cauchy's Theorem for star domains]\label{n:54}\label{cor:cauchy-star}
+Let $\Omega\subseteq\C$ be a star domain and $f\colon\Omega\to\C$ analytic. Then for all closed paths
+$\gamma\colon[a,b]\to\Omega$,
+\[ \int_\gamma f(z)\dd z=0. \]
+\end{corollary}
+\begin{proof}
+\begin{itemize}
+  \item \Cref{n:53} $\implies$ $\int f(z)\dd z=0$ on triangular contours.
+  \item \Cref{n:52} $\implies$ $f(z)$ has an antiderivative $F(z)$.
+  \item \Cref{n:50} $\implies$ $\int_\gamma f(z)\dd z=0$ on all closed paths $\gamma$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}\label{n:55}\label{cor:star-antiderivative}
+Let $\Omega\subseteq\C$ be a star domain and $f\colon\Omega\to\C$ analytic. Then $f$ has an antiderivative
+$F\colon\Omega\to\C$, defined by
+\[ F(z)=\int_{\gamma_{c,z}}f(w)\dd w, \]
+where $\gamma_{c,z}$ is a straight line path from a centre $c$ of $\Omega$ to $z$.
+\end{corollary}
+\begin{proof}
+By \cref{n:53,n:52}.
+\end{proof}
+
+\begin{recall*}[\Cref{n:53}, Cauchy's Theorem for triangles]
+Let $\Omega\subseteq\C$ be a domain and $T$ a triangle lying entirely in $\Omega$ (including its interior). If $f\colon\Omega\to\C$ is analytic then
+$\int_\gamma f(z)\dd z=0$, where $\gamma$ is a contour that follows the three edges of $T$.
+\end{recall*}
+
+\phantomsection\label{proof:cauchy-triangles}
+\begin{proof}[Proof of \cref{n:53}]
+Let $I=\abs{\int_\gamma f(z)\dd z}$ and $L=L(\gamma)$ the length of $\gamma$.
+
+\begin{minipage}{0.62\textwidth}
+Set $T_1=T$, $\gamma_1=\gamma$. Split $T$ into four equal triangles $T^1,T^2,T^3,T^4$ as shown (by joining the midpoints of
+the edges), and let $\gamma^1,\gamma^2,\gamma^3,\gamma^4$ be the contours around their boundaries, with directions compatible
+with $\gamma$. So
+\[ \int_\gamma f(z)\dd z=\int_{\gamma^1}f(z)\dd z+\int_{\gamma^2}f(z)\dd z+\int_{\gamma^3}f(z)\dd z+\int_{\gamma^4}f(z)\dd z \]
+by \cref{n:46} (the integrals over the interior edges cancel, as each is traversed once in each direction).
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2,0.3);
+  \coordinate (C) at (1.2,2);
+  \coordinate (AB) at ($(A)!0.5!(B)$);
+  \coordinate (BC) at ($(B)!0.5!(C)$);
+  \coordinate (CA) at ($(C)!0.5!(A)$);
+  \draw[thick,midarrow] (A) -- (B);
+  \draw[thick,midarrow] (B) -- (C);
+  \draw[thick,midarrow] (C) -- (A);
+  \draw (AB) -- (BC) -- (CA) -- cycle;
+  \draw[midarrow,thin] (BC) -- (CA);
+  \draw[midarrow,thin] (CA) -- (AB);
+  \draw[midarrow,thin] (AB) -- (BC);
+  \node[font=\scriptsize] at ($(C)!0.5!($(CA)!0.5!(BC)$)$) {$T^1$};
+  \node[font=\scriptsize] at ($(A)!0.45!($(CA)!0.5!(AB)$)$) {$T^2$};
+  \node[font=\scriptsize] at ($(B)!0.45!($(AB)!0.5!(BC)$)$) {$T^3$};
+  \node[font=\scriptsize] at ($1/3*(AB)+1/3*(BC)+1/3*(CA)$) {$T^4$};
+\end{tikzpicture}
+\end{minipage}
+
+By the triangle inequality, $\abs{\int_{\gamma^j}f(z)\dd z}\ge I/4$ for some $j$. Let $T_2=T^j$, $\gamma_2=\gamma^j$ for this $j$,
+so $\abs{\int_{\gamma_2}f(z)\dd z}\ge I/4$ and $L(\gamma_2)=L/2$.
+
+Repeat to get $T_1\supseteq T_2\supseteq T_3\supseteq\cdots$ with
+\[ \abs{\int_{\gamma_n}f(z)\dd z}\ge\frac I{4^n},\qquad L(\gamma_n)=\frac L{2^n}. \]
+\addednote{Strictly, $\ge I/4^{n-1}$ and $L/2^{n-1}$ with $T_1=T$; the shift of index does not affect the argument.}
+
+The barycentres $a_n$ of the triangles $T_n$ form a Cauchy sequence (as $a_m\in T_n$ for $m\ge n$ and
+$\diam T_n\le L(\gamma_n)\to0$), so converge, say $a_n\to a$, with $a\in T_n$ for all $n$ (as $T_n$ is closed and $a_m\in T_n$
+for $m\ge n$; \cref{n:13}).
+
+\begin{minipage}{0.7\textwidth}
+$f$ is complex differentiable at $a$, so for all $\eps>0$ there exists $\delta>0$ such that for all $z\ne a$ with $|z-a|<\delta$
+we have
+\[ \abs{\frac{f(z)-f(a)}{z-a}-f'(a)}<\eps. \tag{$*$} \]
+For $n$ sufficiently large, $T_n$ is contained in the disc centred at $a$ of radius $\delta$.
+\end{minipage}\hfill
+\begin{minipage}{0.27\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[densely dashed] (0,0) circle (1);
+  \draw[->] (0,0) -- (-10:1) node[pos=0.7,above,font=\scriptsize] {$\delta$};
+  \draw[thick,midarrow] (-0.45,-0.3) -- (0.35,-0.15);
+  \draw[thick,midarrow] (0.35,-0.15) -- (-0.1,0.5);
+  \draw[thick,midarrow] (-0.1,0.5) -- (-0.45,-0.3);
+  \node[pt,label={[font=\scriptsize,inner sep=0.5pt]above:$a$}] at (-0.05,0) {};
+  \node[font=\scriptsize] at (-0.55,0.3) {$\gamma_n$};
+  \node[font=\scriptsize] at (0.45,-0.45) {$T_n$};
+\end{tikzpicture}
+\end{minipage}
+
+For such $n$,
+\begin{align*}
+  \int_{\gamma_n}f(z)\dd z&=\int_{\gamma_n}\big(f(z)+\alpha+\beta z\big)\dd z
+  &&\text{by the FTC (\cref{n:50}) for constants }\alpha,\beta\in\C\\[-4pt]
+  &&&\text{(as }\alpha,\beta z\text{ have antiderivatives)}\\
+  &=\int_{\gamma_n}\big(f(z)-f(a)-(z-a)f'(a)\big)\dd z &&(\alpha=-f(a)+af'(a),\ \beta=-f'(a)).
+\end{align*}
+So
+\begin{align*}
+  \frac I{4^n}\le\abs{\int_{\gamma_n}f(z)\dd z}&=\abs{\int_{\gamma_n}\big(f(z)-f(a)-(z-a)f'(a)\big)\dd z}\\
+  &\overset{(*)}{\le}\eps\,L(\gamma_n)\max_{z\in\operatorname{Image}(\gamma_n)}|z-a| &&(\text{\cref{n:48}})\\
+  &\le\eps\,L(\gamma_n)^2=\eps\frac{L^2}{4^n},
+\end{align*}
+(using that $|z-a|\le L(\gamma_n)$ for $z,a\in T_n$). Therefore $I\le\eps L^2$. But $\eps>0$ is arbitrary. So $I=0$.
+\end{proof}
+
+\begin{example*}\mbox{}\par\nobreak
+\begin{minipage}{0.68\textwidth}
+Let $f(z)=\frac1z$ and let $\gamma$ be a closed path along the square with vertices at $1,i,-1,-i$, going counterclockwise.
+What is $\int_\gamma f(z)\dd z$?
+
+Inscribe the square into a circle (radius $1$, centre $0$) and consider one of the edges. The contour
+$\gamma_1\cup(-\beta_1)$, as shown, lies inside a star domain $\Omega$ where $f(z)=\frac1z$ is analytic. So, by Cauchy for
+star domains (\cref{n:54}),
+\[ \int_{\gamma_1\cup(-\beta_1)}f(z)\dd z=0,\qquad\text{so}\qquad\int_{\gamma_1}\frac1z\dd z=\int_{\beta_1}\frac1z\dd z. \]
+Repeat for all four edges to deduce
+\[ \int_\gamma\frac1z\dd z=\int_\beta\frac1z\dd z,\qquad\text{where }\beta\colon[0,2\pi]\to\C,\ \beta(t)=e^{it}. \]
+So $\int_\gamma\frac1z\dd z=2\pi i$.
+\end{minipage}\hfill
+\begin{minipage}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thin,gray] (-1.3,0) -- (1.3,0); \draw[thin,gray] (0,-1.3) -- (0,1.3);
+  \draw (0,0) circle (1);
+  \draw[thick,midarrow] (1,0) -- (0,1);
+  \draw[thick,midarrow] (0,1) -- (-1,0);
+  \draw[thick,midarrow] (-1,0) -- (0,-1);
+  \draw[thick,midarrow] (0,-1) -- (1,0);
+  \node[font=\scriptsize,above right=1pt] at (1,0) {$1$};
+  \node[font=\scriptsize,above right=1pt] at (0,1) {$i$};
+  \node[font=\scriptsize,above left=1pt] at (-1,0) {$-1$};
+  \node[font=\scriptsize,below right=1pt] at (0,-1) {$-i$};
+  \node[pt] at (0,0) {};
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{tikzpicture}[scale=1.1,rotate=0]
+  % zoom on one edge with star domain
+  \draw[rotate=45] (0.15,-0.75) rectangle (1.15,0.75);
+  \node[font=\scriptsize] at (1.25,1.15) {$\Omega$};
+  \coordinate (one) at (1,0);
+  \coordinate (i) at (0,1);
+  \draw[thick,midarrow] (one) -- (i) node[midway,below left,font=\scriptsize] {$\gamma_1$};
+  \draw[thick,midarrow] (one) arc (0:90:1);
+  \node[font=\scriptsize] at (0.88,0.88) {$\beta_1$};
+  \node[pt,label={[font=\scriptsize]below:$1$}] at (one) {};
+  \node[pt,label={[font=\scriptsize]left:$i$}] at (i) {};
+  \node[pt,label={[font=\scriptsize]below left:$0$}] at (0,0) {};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{lemma}[Keyhole Lemma]\label{n:56}\label{lem:annulus}
+Let $\Omega\supseteq\overline D\setminus D'$ be a domain, where $\overline D$ is a closed disc and $D'$ is an open disc with
+$D'\subseteq\overline D$. Let $\gamma_1$ be a contour along the circumference of $\overline D$, and $\gamma_2$ a contour along the
+circumference of $D'$, both going counterclockwise. Then for any $f\colon\Omega\to\C$ analytic,
+\[ \int_{\gamma_1}f(z)\dd z=\int_{\gamma_2}f(z)\dd z. \]
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \draw[thick,midarrow=0.12] (0,0) circle (1.6);
+  \node[font=\small] at (1.35,1.25) {$\gamma_1$};
+  \node[font=\small] at (0.9,-0.7) {$\overline D$};
+  \draw[thick,midarrow=0.12] (-0.35,0.25) circle (0.45);
+  \node[font=\scriptsize] at (-0.35,0.25) {$D'$};
+  \node[font=\scriptsize] at (0.25,0.75) {$\gamma_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}\mbox{}\par\nobreak
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \def\R{1.6}
+  \coordinate (c) at (0.35,0.1);
+  \def\r{0.38}
+  \begin{scope}
+    \clip (0,0) circle (\R);
+    \foreach \a in {0,30,...,330} {
+      \draw ($(c)+(\a:\r)$) -- ($(c)+(\a:3.5)$);
+    }
+    % highlight one sector
+    \fill[pattern=north east lines,pattern color=black!40] ($(c)+(120:\r)$) -- ($(c)+(120:3.5)$) -- ($(c)+(150:3.5)$) -- ($(c)+(150:\r)$) -- cycle;
+  \end{scope}
+  \fill[white] (c) circle (\r);
+  \draw[thick,midarrow=0.4] (0,0) circle (\R);
+  \draw[thick,midarrow=0.6] (c) circle (\r);
+  \node[pt] at (c) {};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.52\textwidth}
+Subdivide $\Omega$ using rays from the centre of $D'$ as shown. Each obtained sector (bounded by two rays, an arc of
+$\partial D'$ and an arc of $\partial\overline D$) lies in a star domain contained in $\Omega$ (provided the angles between the rays
+are small). Apply \cref{n:54} (Cauchy) to the circumference of each sector, traversed counterclockwise, and add all of these
+up: the integrals along the rays cancel in pairs, giving
+\[ \int_{\gamma_1}f(z)\dd z+\int_{-\gamma_2}f(z)\dd z=0 \implies\int_{\gamma_1}f(z)\dd z=\int_{\gamma_2}f(z)\dd z. \qedhere \]
+\end{minipage}
+\end{proof}

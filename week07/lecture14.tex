@@ -1,0 +1,215 @@
+% ============================================================
+% Week 7, Lecture 14: Winding Numbers
+% Source: handwritten_notes/Scans-Week7.pdf, pp. 9--16
+% ============================================================
+\lecture{14}{7}{Winding Numbers}
+
+\subsection{Winding numbers}\label{sec:winding}
+
+Consider $f\colon\C\to\C$ analytic except for isolated singularities, and $\gamma\colon[a,b]\to\C$ a closed path that is \emph{not} simple,
+e.g.\ as shown, with singularities at $z_1,z_2,z_3$. Can we have a ``residue theorem'' for $\oint_\gamma f(z)\dd z$?
+
+We can write $\gamma$ as a ``sum'' of contours:
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  % gamma: one continuous closed curve, with a loop inside the heart (around z_2) and a loop below the tip (around z_3)
+  \draw[thick,midarrow=0.1,midarrow=0.72,use Hobby shortcut,closed=true]
+    (0,-1.25) .. (1.25,-0.25) .. (1.9,0.85) .. (1.45,1.65) .. (0.6,1.62) .. (0,1.15)
+    .. (-0.55,1.62) .. (-0.95,1.68) .. (-1.3,1.35) .. (-1.12,0.92) .. (-0.68,1.05) .. (-0.7,1.5) .. (-1.2,1.82)
+    .. (-1.75,1.55) .. (-1.95,0.85) .. (-1.3,-0.25)
+    .. (-0.25,-1.15) .. (0.3,-1.7) .. (0,-2.1) .. (-0.3,-1.7);
+  \node at (0.7,0.3) {$\times$}; \node[font=\scriptsize,right] at (0.7,0.3) {$z_1$};
+  \node at (-1.0,1.28) {$\times$}; \node[font=\scriptsize] at (-0.35,0.95) {$z_2$};
+  \node at (0,-1.75) {$\times$}; \node[font=\scriptsize,right] at (0.32,-1.85) {$z_3$};
+  \node[font=\small] at (2.1,1.7) {$\gamma$};
+  % = plain heart
+  \node at (3.0,0) {$=$};
+  \begin{scope}[xshift=6cm]
+    \draw[thick,midarrow=0.1,use Hobby shortcut,closed=true]
+      (0,-1.6) .. (1.25,-0.25) .. (1.9,0.85) .. (1.45,1.65) .. (0.6,1.62) .. (0,1.15)
+      .. (-0.6,1.62) .. (-1.45,1.65) .. (-1.9,0.85) .. (-1.25,-0.25);
+    \node at (0.7,0.3) {$\times$}; \node at (-1.0,1.28) {$\times$};
+  \end{scope}
+  % + loop around z_2
+  \node at (8.6,0) {$+$};
+  \begin{scope}[xshift=9.8cm]
+    \draw[thick,midarrow=0.3] (0,0.6) circle (0.45);
+    \node at (0,0.6) {$\times$}; \node[font=\scriptsize,below] at (0,0.1) {$z_2$};
+  \end{scope}
+  % - loop around z_3
+  \node at (11.0,0) {$-$};
+  \begin{scope}[xshift=12.2cm]
+    \draw[thick,midarrow=0.3] (0,-0.6) circle (0.45);
+    \node at (0,-0.6) {$\times$}; \node[font=\scriptsize,below] at (0,-1.1) {$z_3$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+so
+\[ \frac1{2\pi i}\oint_\gamma f(z)\dd z=\Res_{z_1}(f)+2\Res_{z_2}(f)-\Res_{z_3}(f). \]
+In general, we expect
+\[ \oint_\gamma f(z)\dd z=2\pi i\sum_jn_{z_j}(\gamma)\Res_{z_j}(f), \]
+where $n_{z_j}(\gamma)$ is the number of times that $\gamma$ ``winds around'' the singularity $z_j$ (anticlockwise). Let's formalise $n_{z_j}(\gamma)$.
+
+\begin{lemma}\label{n:75}\label{lem:dissection}
+Let $\gamma\colon[a,b]\to\C\setminus\set{z_0}$ be a path.
+\begin{enumerate}[label=(\roman*)]
+  \item There exists $r>0$ such that $|\gamma(t)-z_0|>r$ for all $t\in[a,b]$.
+  \item For any $r$ as in (i) there exists a dissection $a=a_1<a_2<\dots<a_n=b$ such that
+  $|\gamma(a_j+t)-\gamma(a_j)|\le r$ for all $a_j\le a_j+t\le a_{j+1}$.
+\end{enumerate}
+\end{lemma}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (0,0) {};
+  \draw[thick] (-2.4,1.2) .. controls (-1.2,2.2) and (0.5,2.0) .. (1.4,1.3) .. controls (2.2,0.6) and (1.8,-0.8) .. (0.6,-1.4) .. controls (-0.4,-1.9) and (-1.8,-1.2) .. (-2.0,-0.6);
+  \foreach \p/\l in {(-2.4,1.2)/{\gamma(a_1)},(-0.6,1.95)/{\gamma(a_2)},(1.4,1.3)/{\gamma(a_3)},(1.75,-0.3)/{},(0.6,-1.4)/{},(-2.0,-0.6)/{\gamma(b)}}
+    { \node[pt] at \p {}; }
+  \node[font=\scriptsize,above] at (-2.4,1.2) {$\gamma(a)$};
+  \node[font=\scriptsize,above] at (-0.6,1.95) {$\gamma(a_2)$};
+  \node[font=\scriptsize,above right] at (1.4,1.3) {$\gamma(a_3)$};
+  \node[font=\scriptsize,left] at (-2.0,-0.6) {$\gamma(b)$};
+  \draw[densely dashed,gray] (-0.6,1.95) circle (1.0);
+  \draw[densely dashed,gray] (0,0) circle (0.9);
+  \draw[->,gray] (0,0) -- (200:0.9) node[midway,above,font=\scriptsize] {$r$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+(i) $[a,b]$ closed, bounded $\implies$ $\gamma([a,b])$ is closed and bounded (\cref{n:22}) $\implies$ $\C\setminus\gamma([a,b])$ is open
+$\implies$ $\disc{z_0}r\subseteq\C\setminus\gamma([a,b])$ for some $r>0$ (and we can shrink $r$ to get a strict inequality).
+
+(ii) Inductively construct $a_j$ as follows: given $a_j$, the map $m\colon t\mapsto|\gamma(a_j+t)-\gamma(a_j)|$ is continuous,
+$m\colon[0,b-a_j]\to\R$. So either $0\le m(t)\le r$ for all $t$ (then set $a_{j+1}=b$), or there is a smallest $t=t_0$ with $m(t_0)=r$ (then
+set $a_{j+1}=a_j+t_0$).
+
+This sequence will terminate: the length $L(\gamma)$ is finite, $L(\gamma)=\sum_jL(\gamma_j)$ where $\gamma_j$ is $\gamma$ on $[a_j,a_{j+1}]$, and
+\[ L(\gamma_j)=\int_{a_j}^{a_{j+1}}|\gamma'(t)|\dd t\ge\abs{\int_{a_j}^{a_{j+1}}\gamma'(t)\dd t}=|\gamma(a_{j+1})-\gamma(a_j)|=r \]
+for every step except the last, so there are at most $L(\gamma)/r+1$ steps.
+\end{proof}
+
+\begin{lemma}\label{n:76}\label{lem:local-log}
+Let $z_0\ne0$ and $0<r\le|z_0|$.
+\begin{enumerate}[label=(\roman*)]
+  \item There exists a continuous branch of $\log$ on $\disc{z_0}r$, i.e.\ $L\colon\disc{z_0}r\to\C$ continuous with $e^{L(z)}=z$.
+  \item There exists a continuous branch of $\arg$ on $\disc{z_0}r$, i.e.\ $\Theta\colon\disc{z_0}r\to\R$ continuous such that
+  $z=r_z\cdot e^{i\Theta(z)}$ for some $r_z>0$.
+  \item $L$ and $\Theta$ are unique up to adding an integer multiple of $2\pi i$ and $2\pi$, respectively.
+\end{enumerate}
+\end{lemma}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \node[pt,label={[font=\scriptsize]below:$0$}] at (-1.6,-0.6) {};
+  \draw (0.4,0.3) circle (1.3);
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (0.4,0.3) {};
+  \draw (0.4,0.3) -- ++(40:1.3) node[midway,above left,font=\scriptsize] {$r$};
+  \node[pt,label={[font=\scriptsize]above:$z$}] at (-0.2,1.0) {};
+  \draw[densely dashed] (0.4,0.3) -- (-0.2,1.0);
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Pick $\lambda\in\C$ such that $e^\lambda=z_0$.
+
+(i) Let $L(z)=\lambda+\int_\gamma\frac1w\dd w$, $\gamma$ the straight line path from $z_0$ to $z$. By the antiderivative theorem (\cref{n:52}),
+$L(z)$ is analytic ($\implies$ continuous) and $L'(z)=\frac1z$. Consider $g(z)=ze^{-L(z)}$:
+\[ g'(z)=e^{-L(z)}\big(1-zL'(z)\big)=0\quad\forall z\overset{\text{\cref{n:27}}}{\implies}g(z)=\text{constant}=g(z_0)=1 \]
+$\implies$ $e^{L(z)}=z$ for all $z\in\disc{z_0}r$, as required.
+
+(ii) $\Theta(z)=\im L(z)$.
+
+(iii) If $L_1,L_2$ satisfy (i) then $\frac{L_1(z)-L_2(z)}{2\pi i}$ is continuous and integer-valued $\implies$ constant (e.g.\ it is differentiable with
+derivative $0$; or use connectedness). Treat $\Theta$ similarly.
+\end{proof}
+
+\begin{proposition}\label{n:77}\label{prop:continuous-log-along-path}
+Suppose $\gamma\colon[a,b]\to\C\setminus\set0$ is a path. Then there is a continuous function $L\colon[a,b]\to\C$ such that $L(t)$ is a value of
+$\log\gamma(t)$ for all $t\in[a,b]$; and $L$ is unique up to adding an integer multiple of $2\pi i$.
+
+Taking $\Theta(t)=\im L(t)$ gives a continuous function $\Theta$ which gives the argument of $\gamma(t)$; and $\Theta$ is unique up to multiples of
+$2\pi$. (Thus $\gamma(t)=r_te^{i\Theta(t)}$, some $r_t>0$.)
+\end{proposition}
+\begin{proof}
+Pick a dissection $a=a_1<a_2<\dots<a_n=b$ as in \cref{n:75}. Use \cref{n:76} to recursively define $L$ on $[a_1,a_2]$, $[a_2,a_3]$ etc.\
+(on $[a_j,a_{j+1}]$ use the branch $L_j$ of \cref{n:76} on $\disc{\gamma(a_j)}r$, normalised so that it agrees with the previous one at $a_j$),
+to obtain $L\colon[a,b]\to\C$ with $L(t)$ a continuous value of $\log\gamma(t)$. For $\Theta$ take $\Theta(t)=\im L(t)$.
+
+Uniqueness: if $L_1,L_2$ are two such, then $\frac{L_1(t)-L_2(t)}{2\pi i}$ is a continuous function on $[a,b]$ with values in $\Z$, hence constant.
+Similarly for $\Theta$.
+\end{proof}
+
+\begin{definition}\label{n:78}\label{def:winding-number}
+Let $\gamma\colon[a,b]\to\C\setminus\set0$ be a closed path. The \emph{winding number} $n_0(\gamma)$ of $\gamma$ about $0$ is
+\[ n_0(\gamma)=\frac{\Theta(b)-\Theta(a)}{2\pi} \]
+for any choice of $\Theta$ as in \cref{n:77}. (Equivalently $\frac{L(b)-L(a)}{2\pi i}$.)
+
+For $\gamma\colon[a,b]\to\C\setminus\set{z_0}$ a closed path, we define $n_{z_0}(\gamma)=n_0(\gamma-z_0)$, the \emph{winding number of $\gamma$ about $z_0$}
+(here $\gamma-z_0$ is the path $t\mapsto\gamma(t)-z_0$).
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \node[pt,label={[font=\scriptsize]below left:$0$}] at (0,0) {};
+  \draw[thick,midarrow=0.1] plot[smooth cycle,tension=0.8] coordinates {(-1.6,0.9) (-0.4,1.6) (1.2,1.7) (2.4,0.6) (1.6,-1.0) (0,-1.4) (-1.2,-0.5)};
+  \node[pt,label={[font=\scriptsize]above:$\gamma(t)$}] at (1.2,1.7) {};
+  \draw (0,0) -- (1.2,1.7);
+  \draw[densely dashed] (0,0) -- (1.2,0);
+  \draw (0.45,0) arc (0:54.8:0.45); \node[font=\scriptsize] at (0.75,0.35) {$\Theta(t)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}\label{n:79}\label{prop:winding-integral}
+If $\gamma\colon[a,b]\to\C\setminus\set{z_0}$ is a closed path, then
+\[ n_{z_0}(\gamma)=\frac1{2\pi i}\oint_\gamma\frac{\mathrm dz}{z-z_0}. \]
+\end{proposition}
+\begin{proof}
+Considering $\gamma-z_0$ instead of $\gamma$, we may assume $z_0=0$. Pick a dissection $a=a_1<a_2<\dots<a_n=b$ as in the proof of \cref{n:77}.
+Let $\gamma_j$ be $\gamma$ restricted to $[a_j,a_{j+1}]$, and $L$ as in \cref{n:77}. Then
+\begin{align*}
+  \oint_\gamma\frac{\mathrm dz}z&=\sum_{j=1}^{n-1}\int_{\gamma_j}\frac{\mathrm dz}z=\sum_{j=1}^{n-1}\int_{\gamma_j}L_j'(z)\dd z
+  &&(\text{with } L_j(z)\text{ defined on }\disc{\gamma(a_j)}r\text{ as in the proof of \cref{n:76}})\\
+  &=\sum_{j=1}^{n-1}\Big(L_j(\gamma(a_{j+1}))-L_j(\gamma(a_j))\Big) &&(\text{Fundamental Theorem of Calculus, \cref{n:50}})\\
+  &=L(b)-L(a) &&(\text{as } L(t)=L_j(\gamma(t))\text{ by construction in \cref{n:77}})\\
+  &=2\pi i\,n_0(\gamma). &&\qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark*}
+One sometimes uses $\frac1{2\pi i}\oint_\gamma\frac{\mathrm dz}{z-z_0}$ as the \emph{definition} of $n_{z_0}(\gamma)$.
+\end{remark*}
+
+\begin{example*}
+\begin{minipage}[t]{0.68\textwidth}
+Consider $\gamma\colon[0,6\pi]\to\C$, $\gamma(t)=e^{it}$. What is $n_0(\gamma)$? If we write $\gamma=\gamma_0\cup\gamma_1\cup\gamma_2$ with
+$\gamma_j\colon[2\pi j,2\pi(j+1)]\to\C$, $\gamma_j(t)=e^{it}$, then
+\[ n_0(\gamma)=\frac1{2\pi i}\oint_\gamma\frac{\mathrm dz}z=\frac1{2\pi i}(2\pi i+2\pi i+2\pi i)=3. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.north)]
+  \draw[thick,midarrow=0.1] (0,0) circle (0.9);
+  \draw[thick,midarrow=0.35] (0.05,0.03) circle (1.0);
+  \draw[thick,midarrow=0.6] (0.1,0.06) circle (1.1);
+  \node[font=\scriptsize] at (1.05,1.05) {$\gamma$};
+  \node[pt,label={[font=\scriptsize]below:$0$}] at (0,0) {};
+\end{tikzpicture}
+\end{minipage}
+
+Using the definition instead, we need $\Theta\colon[0,6\pi]\to\R$ continuous with $\Theta(t)$ a value of $\arg(\gamma(t))$. We can take $\Theta(t)=t$, giving
+\[ n_0(\gamma)=\frac{\Theta(6\pi)-\Theta(0)}{2\pi}=3. \]
+\emph{Note:} \Cref{n:77} $\implies$ such $\Theta$ always exists and is well-defined up to adding multiples of $2\pi$, which does not change $n_0(\gamma)$.
+\end{example*}
+
+\begin{theorem}[Residue theorem, version 2]\label{n:80}\label{thm:residue-v2}
+Let $\Omega$ be a star domain, $f\colon\Omega\to\C$ analytic except at finitely many isolated singularities $z_1,\dots,z_n\in\Omega$. Let
+$\gamma\colon[a,b]\to\Omega$ be a closed path such that $\gamma(t)\ne z_j$ for all $t\in[a,b]$ and $1\le j\le n$. Then
+\[ \oint_\gamma f(z)\dd z=2\pi i\sum_{j=1}^n\Res_{z_j}(f)\cdot n_{z_j}(\gamma). \]
+\end{theorem}
+\begin{proof}
+Let $g_j(z)$ be the principal part of $f(z)$ at $z_j$, so $g_j(z)$ is analytic on $\C\setminus\set{z_j}$ and $f(z)-g_j(z)$ has a removable
+singularity at $z_j$ (see the remark after \cref{n:64}). So $f(z)-(g_1(z)+g_2(z)+\dots+g_n(z))$ extends to an analytic function on all of $\Omega$, and
+\[ \oint_\gamma\Big(f(z)-\big(g_1(z)+g_2(z)+\dots+g_n(z)\big)\Big)\dd z=0\qquad\text{by Cauchy's Theorem (\cref{n:54})}. \]
+For a given $j$, writing $g_j(z)=\sum_{k=-\infty}^{-1}a_k(z-z_j)^k$, which converges on $\C\setminus\set{z_j}$,
+\begin{align*}
+  \oint_\gamma g_j(z)\dd z&=\oint_\gamma\sum_{k=-\infty}^{-1}a_k(z-z_j)^k\dd z=\sum_{k=-\infty}^{-1}a_k\oint_\gamma(z-z_j)^k\dd z &&(\text{\cref{n:73}})\\
+  &=a_{-1}\oint_\gamma(z-z_j)^{-1}\dd z &&\Big(\text{FTC with }(z-z_j)^n=\tfrac1{n+1}\tfrac{\mathrm d}{\mathrm dz}(z-z_j)^{n+1},\ n\ne-1\Big)\\
+  &=2\pi i\,a_{-1}\,n_{z_j}(\gamma)=2\pi i\Res_{z_j}(f)\,n_{z_j}(\gamma) &&(\text{\cref{n:79}}).
+\end{align*}
+Summing over $j$ gives the result.
+\end{proof}

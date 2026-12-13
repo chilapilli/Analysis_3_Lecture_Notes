@@ -1,0 +1,225 @@
+% ============================================================
+% Week 8, Lecture 15: Zeroes, Poles, the Argument Principle and Rouch\'e's Theorem
+% Source: handwritten_notes/Scans-Week8.pdf, pp. 1--3
+% Source: handwritten_notes/Scans-Week8.pdf, pp. 4--7
+% ============================================================
+\lecture{15}{8}{Zeroes, Poles, the Argument Principle and Rouch\'e's Theorem}
+
+\begin{recall*}
+For $\gamma\colon[a,b]\to\C$ a closed path with $\gamma(t)\ne0$ for all $t\in[a,b]$, we define $n_0(\gamma)$ (\cref{n:78}) as follows: pick
+$\Theta\colon[a,b]\to\R$ \emph{continuous} such that $\Theta(t)$ is a value for the argument of $\gamma(t)$, i.e.\
+$\Theta(t)=\Arg\gamma(t)+2\pi k_t$ for some $k_t\in\Z$. Then
+\[ n_0(\gamma)=\frac{\Theta(b)-\Theta(a)}{2\pi}. \]
+\end{recall*}
+
+\begin{example*}
+\begin{minipage}[t]{0.56\textwidth}
+Take $\gamma\colon[a,b]\to\C$ as shown, and take $a<c<b$ as shown. Let $\Arg\colon\C\setminus\set0\to(-\pi,\pi]$ be the (principal) argument;
+$\Arg\colon\C\setminus B\to(-\pi,\pi)$ is continuous, $B=\set{z\in\R : z\le0}$. We'll define
+\[ \Theta(t)=\Arg\gamma(t)\qquad\text{for } a\le t\le c. \]
+Let $\Arg_2\colon\C\setminus B'\to(0,2\pi)$ be another continuous branch of the argument, with $B'=\set{z\in\R : z\ge0}$, so we can define
+\[ \Theta(t)=\Arg_2(\gamma(t))\qquad\text{for } c\le t\le b. \]
+(These agree at $t=c$.) Then $\Theta\colon[a,b]\to\R$ is continuous, with $\Theta(a)=-\frac\pi2$, $\Theta(c)=\frac\pi2$, $\Theta(b)=\frac{3\pi}2$
+$\implies$
+\[ n_0(\gamma)=\frac{\frac{3\pi}2-(-\frac\pi2)}{2\pi}=1. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.north)]
+  \draw[decorate,decoration={zigzag,amplitude=1pt,segment length=3pt}] (-2.4,0) -- (0,0);
+  \draw[densely dashed] (0,0) -- (2.6,0);
+  \node[font=\scriptsize] at (-2.2,0.25) {$B$};
+  \node[font=\scriptsize] at (2.45,0.25) {$B'$};
+  \node[pt,label={[font=\scriptsize]below left:$0$}] at (0,0) {};
+  \draw[thick,midarrow=0.15,midarrow=0.6]
+    (0,-0.9) .. controls (1.2,-0.9) and (1.9,-0.4) .. (1.9,0.3)
+    -- (1.6,1.2) -- (1.35,0.55) -- (1.05,1.5) -- (0.8,0.7) -- (0.45,1.6) -- (0.2,0.8) -- (0,1.3)
+    .. controls (-0.6,1.4) and (-1.8,1.0) .. (-1.8,0.1)
+    .. controls (-1.8,-0.7) and (-1.0,-0.9) .. (0,-0.9);
+  \node[pt] at (0,1.3) {};
+  \node[font=\scriptsize,above left=1pt] at (0,1.3) {$\gamma(c)$, $\Theta(c)=\frac\pi2$};
+  \node[pt] at (0,-0.9) {};
+  \node[font=\scriptsize,below] at (0,-0.9) {$\gamma(a)=\gamma(b)$};
+  \node[font=\scriptsize] at (0,-1.55) {$\Theta(a)=-\frac\pi2$,\ \ $\Theta(b)=\frac{3\pi}2$};
+  \node[font=\scriptsize] at (2.15,-0.6) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\subsection{Zeroes and poles}\label{sec:zeroes-poles}
+
+\begin{definition}\label{n:81}\label{def:order}
+Let $f\colon D^*_{z_0,r}\to\C$ be a non-zero analytic function on a punctured disc $D^*_{z_0,r}=\set{z : |z-z_0|<r,\ z\ne z_0}$ that does not have an
+essential singularity at $z_0$. By Laurent's theorem (\cref{n:63}, \cref{n:66})
+\[ f(z)=\sum_{k=n}^\infty a_k(z-z_0)^k\qquad\text{with } a_n\ne0. \]
+The \emph{order of $f$ at $z_0$} is $n$: \ $\operatorname{ord}_{z_0}(f)=n$.
+\end{definition}
+
+\begin{remark*}
+\begin{enumerate}[label=\arabic*)]
+  \item $f(z)=(z-z_0)^nh(z)$, where $h(z)$ has a removable singularity and its analytic continuation to $\disc{z_0}r$ has $h(z_0)\ne0$.
+  \item When $f(z)$ has a pole at $z_0$, the order of the pole is $-n$.
+  \item When $f(z)$ is analytic at $z_0$ and $f(z_0)=0$, we also call $n$ the \emph{order of the zero} of $f$ at $z_0$.
+  \item Such functions are called \emph{meromorphic} (we will not use this).
+  \item If $f(z)$ is a polynomial, its order at $z_0$ is the multiplicity of $z_0$ as a root of $f(z)$, since $f(z)=(z-z_0)^nh(z)$ with $h(z_0)\ne0$.
+\end{enumerate}
+\end{remark*}
+
+\begin{theorem}[Argument Principle]\label{n:82}\label{thm:argument-principle}
+Let $\Omega$ be a star domain and $f\colon\Omega\to\C$ analytic except for finitely many poles. Suppose that $f$ only has finitely many zeroes and
+poles in $\Omega$, say at $z_1,\dots,z_N$. Then for a closed path $\gamma$ with $z_1,\dots,z_N\ne\gamma(t)$ for all $t$,
+\[ \sum_{j=1}^N\operatorname{ord}_{z_j}(f)\cdot n_{z_j}(\gamma)=\frac1{2\pi i}\oint_\gamma\frac{f'(z)}{f(z)}\dd z=n_0(f\circ\gamma). \]
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick,midarrow=0.85] plot[smooth cycle,tension=0.8] coordinates {(-2.2,0.4) (-1.2,1.2) (0.6,1.1) (2.0,0.6) (1.8,-0.6) (0,-0.9) (-1.6,-0.6)};
+  \node at (-0.8,0.3) {$\times$}; \node[font=\scriptsize,below] at (-0.8,0.3) {$z_3$};
+  \node at (0.3,0.4) {$\times$}; \node[font=\scriptsize,below] at (0.3,0.4) {$z_2$};
+  \node at (1.1,-0.2) {$\times$}; \node[font=\scriptsize,below] at (1.1,-0.2) {$z_1$};
+  \node[font=\scriptsize] at (2.2,1.0) {$\gamma$};
+  \draw[->,thick] (2.7,0) -- node[above] {$f$} (3.8,0);
+  \begin{scope}[xshift=6cm]
+    \draw[thick,midarrow=0.3] plot[smooth cycle,tension=0.9] coordinates {(-1.6,0.2) (-0.6,1.2) (0.9,1.0) (1.5,-0.1) (0.6,-1.0) (-0.9,-0.9)};
+    \draw[thick] (0.2,0.1) circle (0.4);
+    \draw[thick] (-0.9,0.6) circle (0.25);
+    \node[pt,label={[font=\scriptsize,inner sep=1pt]right:$0$}] at (0.1,0) {};
+    \node[font=\scriptsize] at (1.75,1.05) {$f\circ\gamma$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+$f'(z)/f(z)$ has isolated singularities at $z_1,\dots,z_N$ and no other singularities. Writing $f(z)=(z-z_j)^{m_j}h(z)$ near $z_j$ with
+$m_j=\operatorname{ord}_{z_j}f$, $h(z_j)\ne0$, we get $f'(z)=m_j(z-z_j)^{m_j-1}h(z)+(z-z_j)^{m_j}h'(z)$, so
+\[ \frac{f'(z)}{f(z)}=m_j\frac1{z-z_j}+\frac{h'(z)}{h(z)}. \]
+As $h'(z)/h(z)$ is analytic at $z_j$, $f'(z)/f(z)$ has a simple pole with residue $m_j$. By the residue theorem (\cref{n:80}),
+\[ \oint_\gamma\frac{f'(z)}{f(z)}\dd z=2\pi i\sum_{j=1}^Nm_j\cdot n_{z_j}(\gamma)\qquad(\implies\text{first equality}). \]
+Now $\eta=f\circ\gamma\colon[a,b]\to\C$ is a (closed) path with $\eta(t)\ne0$ for all $t$. \Cref{n:79} $\implies$
+\[ 2\pi i\,n_0(\eta)=\oint_\eta\frac{\mathrm dz}z=\int_a^b\frac{\eta'(t)}{\eta(t)}\dd t=\int_a^b\frac{f'(\gamma(t))\gamma'(t)}{f(\gamma(t))}\dd t=\oint_\gamma\frac{f'(z)}{f(z)}\dd z. \qedhere \]
+\end{proof}
+
+\begin{recall*}[Argument Principle, \cref{n:82}]
+$\displaystyle\sum_j\operatorname{ord}_{z_j}(f)\,n_{z_j}(\gamma)=\frac1{2\pi i}\oint_\gamma\frac{f'(z)}{f(z)}\dd z=n_0(f\circ\gamma)$.
+\end{recall*}
+
+\begin{example*}
+\begin{minipage}[t]{0.68\textwidth}
+Let $f(z)=z^3$, $\gamma\colon[0,2\pi]\to\C$, $\gamma(t)=e^{it}$.
+\begin{enumerate}[label=\arabic*)]
+  \item $f(z)$ has no singularities, and $f(z)=0\iff z=0$, where its order is $\operatorname{ord}_0(f)=3$. Also $n_0(\gamma)=1$, so
+  $\sum_j\operatorname{ord}_{z_j}(f)\,n_{z_j}(\gamma)=3$.
+  \item $f'(z)=3z^2$, so $\frac{f'(z)}{f(z)}=3\cdot\frac1z$, and so $\frac1{2\pi i}\oint_\gamma\frac{f'(z)}{f(z)}\dd z=3$.
+  \item $f\circ\gamma(t)=f(e^{it})=e^{3it}$ and $n_0(f\circ\gamma)=3$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.7,baseline=(current bounding box.north)]
+  \draw[thin,gray] (-1.4,0) -- (1.4,0); \draw[thin,gray] (0,-1.3) -- (0,1.3);
+  \draw[thick,midarrow=0.15] (0,0) circle (1);
+  \node[font=\scriptsize] at (1.05,1.0) {$\gamma$};
+  \draw[->,thick] (1.6,-1.0) to[bend left] node[right,font=\scriptsize] {$f$} (1.6,-2.4);
+  \begin{scope}[yshift=-3.6cm]
+    \draw[thin,gray] (-1.5,0) -- (1.5,0); \draw[thin,gray] (0,-1.3) -- (0,1.3);
+    \draw[thick,midarrow=0.1] (0,0) ellipse (1 and 0.9);
+    \draw[thick] (0.03,0.02) ellipse (1.08 and 0.97);
+    \draw[thick] (0.06,0.04) ellipse (1.16 and 1.04);
+    \node[pt,label={[font=\scriptsize]below left:$0$}] at (0,0) {};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{example*}
+Let $f(z)=z^4+z^3+5z^2+2z+4$. How many roots does $f(z)$ have in the first quadrant, i.e.\ with $x,y\ge0$ for $z=x+iy$?
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[pattern=north east lines,pattern color=black!30] (0,0) -- (2.4,0) arc (0:90:2.4) -- cycle;
+  \draw[thick,midarrow] (0,0) -- (2.4,0);
+  \draw[thick,midarrow] (2.4,0) arc (0:90:2.4);
+  \draw[thick,midarrow] (0,2.4) -- (0,0);
+  \node[font=\scriptsize,below left] at (0,0) {$0$};
+  \node[font=\scriptsize,below] at (2.4,0) {$R$};
+  \node[font=\scriptsize,left] at (0,2.4) {$iR$};
+  \node[font=\scriptsize,below] at (1.2,0) {$\gamma_1$};
+  \node[font=\scriptsize] at (2.0,1.9) {$\gamma_2$};
+  \node[font=\scriptsize,left] at (0,1.2) {$\gamma_3$};
+  \draw[->,thick] (3.0,1.2) -- node[above] {$f$} (4.2,1.2);
+  \begin{scope}[xshift=7.2cm,yshift=1.2cm]
+    \draw[thin,gray] (-2.4,0) -- (2.6,0); \draw[thin,gray] (0,-1.9) -- (0,1.9);
+    % f(gamma_1): along positive real axis from 4 to f(R)
+    \draw[thick,midarrow] (0.5,0) -- (2.2,0);
+    \node[font=\scriptsize,below] at (0.5,0) {$4$};
+    \node[font=\scriptsize,right=1pt,bglab] at (2.2,0) {$f(R)$};
+    % f(gamma_2): big loop once around 0, schematic
+    \draw[thick,midarrow=0.5] (2.2,0) .. controls (2.4,1.6) and (-2.2,2.0) .. (-2.2,0) .. controls (-2.2,-1.8) and (1.5,-1.9) .. (1.9,-0.5);
+    \node[font=\scriptsize,anchor=north west,inner sep=1pt] at (1.95,-0.55) {$f(iR)$};
+    % f(gamma_3): from f(iR) back to 4 through 4th,3rd,2nd,1st quadrants near origin
+    \draw[thick,midarrow=0.55] (1.9,-0.5) .. controls (0.6,-0.9) and (-0.5,-0.6) .. (-0.6,0) .. controls (-0.6,0.5) and (0.2,0.6) .. (0.5,0);
+    \node[font=\scriptsize] at (-1.2,1.55) {$f\circ\gamma_2$};
+    \node[font=\scriptsize] at (-0.25,-0.85) {$f\circ\gamma_3$};
+    \node[pt,label={[font=\scriptsize,inner sep=1pt]above right:$0$}] at (0,0) {};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Take $\gamma=\gamma_1\cup\gamma_2\cup\gamma_3$:
+\[ \gamma_1\colon[0,R]\to\C,\ \gamma_1(t)=t;\qquad\gamma_2\colon[0,\tfrac\pi2]\to\C,\ \gamma_2(t)=Re^{it};\qquad\gamma_3\colon[0,R]\to\C,\ \gamma_3(t)=iR-it. \]
+\begin{itemize}
+  \item $f$ is increasing and real on $[0,R]$, so $f\circ\gamma_1$ starts at $f\circ\gamma_1(0)=f(0)=4$ and moves right.
+  \item For $R$ large (say $R>1000$), $|f(z)-z^4|<\frac1{100}|z^4|$, so a continuous $\Theta\colon[0,\frac\pi2]\to\R$ with $\Theta(t)=\arg f\circ\gamma_2(t)+2\pi k_t$
+  and $\Theta(0)=0$ will have
+  \[ \Theta(t)=4t+E_t\qquad\text{with }-\tfrac\pi{10}<E_t<\tfrac\pi{10}; \]
+  in particular $|\Theta(\frac\pi2)-2\pi|<\frac\pi{10}$.
+  \item $f(is)=s^4-is^3-5s^2+2is+4=(s^2-1)(s^2-4)+is(-s^2+2)$. So $f(iR)$ ($R$ large) has $\re(f(iR))>0$, $\im(f(iR))<0$; and as $s$ decreases
+  from $R$ to $0$, $f(is)$ crosses the imaginary axis at $s=2,1$ and the real axis at $s=\sqrt2$.
+  \addednote{So $f(is)$ passes through the 4th, 3rd, 2nd and 1st quadrants in turn (at $s=2$: $-4i$; at $s=\sqrt2$: $-2$; at $s=1$: $i$), and its
+  argument decreases continuously by $2\pi$ back to the value at $f(0)=4$: the loop made along $\gamma_2$ is undone along $\gamma_3$.}
+\end{itemize}
+Therefore $n_0(f\circ\gamma)=0$ $\implies$ $f(z)$ has no roots in $\operatorname{Int}\gamma$, and hence (taking $R\to\infty$) no roots in the first quadrant
+(there are none on the positive real axis, as $f(x)\ge4$ there, nor on the imaginary axis, by the formula for $f(is)$).
+\end{example*}
+
+\begin{theorem}[Rouch\'e's theorem]\label{n:83}\label{thm:rouche}
+Let $\Omega$ be a star domain and $\gamma\colon[a,b]\to\Omega$ a closed path. Let $f,g\colon\Omega\to\C$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+  \item $f,g$ are analytic except for finitely many poles, none of which lie on $\operatorname{Image}(\gamma)$;
+  \item $f$ and $f+g$ have finitely many zeroes in $\Omega$, none of which lie on $\operatorname{Image}(\gamma)$;
+  \item $|g(z)|<|f(z)|$ for $z\in\operatorname{Image}(\gamma)$.
+\end{enumerate}
+Then
+\[ \sum_{\substack{\text{zeroes \& poles}\\ z\text{ of }f+g}}\operatorname{ord}_z(f+g)\,n_z(\gamma)=\sum_{\substack{\text{zeroes \& poles}\\ z\text{ of }f}}\operatorname{ord}_z(f)\,n_z(\gamma). \]
+In particular, if $f$ and $g$ are analytic and $\gamma$ is a contour, then the number of zeroes of $f+g$ in $\operatorname{Int}\gamma$ is the same as that of $f$
+(counting multiplicities).
+\end{theorem}
+\begin{proof}
+By definition of $\operatorname{ord}$, $\operatorname{ord}_z(f+g)=\operatorname{ord}_z(f)+\operatorname{ord}_z\big(\frac{f+g}f\big)$ for all $z$. Hence, putting
+$h(z)=1+\frac{g(z)}{f(z)}=\frac{f+g}f$,
+\[ \sum\operatorname{ord}_z(f+g)\,n_z(\gamma)=\sum\operatorname{ord}_z(f)\,n_z(\gamma)+\sum\operatorname{ord}_z(h)\,n_z(\gamma). \]
+But $\abs{\frac{g(z)}{f(z)}}<1$ on $\operatorname{Image}\gamma$, so $\re(h(\gamma(t)))>0$ for all $t$, so $h\circ\gamma$ never crosses the negative real axis and
+$n_0(h\circ\gamma)=0$ (we can take $\Theta(t)=\Arg(h\circ\gamma(t))$, which is continuous). And
+\[ \sum\operatorname{ord}_z(h)\,n_z(\gamma)=n_0(h\circ\gamma)=0\qquad\text{by \cref{n:82}}\qquad(\implies\text{formula}). \]
+For the final part, $f$ and $f+g$ have no poles, and $n_z(\gamma)=1$ for all $z\in\operatorname{Int}\gamma$ (and $0$ for $z$ outside) $\implies$ result.
+\end{proof}
+
+\begin{example*}
+\begin{minipage}[t]{0.66\textwidth}
+How many roots does $z^4+100z+13$ have in the annulus $1<|z|<10$?
+
+Consider $\gamma_1\colon[0,2\pi]\to\C$, $\gamma_1(t)=10e^{it}$. If $|z|=10$ then $|z^4|=10000>|100z+13|$. Rouch\'e's theorem $\implies$
+\[ \#\text{roots of } z^4+100z+13\text{ with }|z|<10=\#\text{roots of } z^4\text{ with }|z|<10=4. \]
+Consider $\gamma_2\colon[0,2\pi]\to\C$, $\gamma_2(t)=e^{it}$. If $|z|=1$ then $|100z|=100>|z^4+13|$. Rouch\'e's theorem $\implies$
+\[ \#\text{roots of } z^4+100z+13\text{ with }|z|<1=\#\text{roots of } 100z\text{ with }|z|<1=1. \]
+Therefore $z^4+100z+13$ has $3$ roots with $1<|z|<10$ (none with $|z|=1$ or $|z|=10$, by the inequalities above).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.north)]
+  \fill[pattern=north east lines,pattern color=black!30,even odd rule] (0,0) circle (1.6) (0,0) circle (0.3);
+  \draw[thick,midarrow=0.15] (0,0) circle (1.6);
+  \draw[thick,midarrow=0.15] (0,0) circle (0.3);
+  \node[font=\scriptsize] at (1.4,1.3) {$\gamma_1$};
+  \node[font=\scriptsize,bglab] at (0.5,0.42) {$\gamma_2$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}

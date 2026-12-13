@@ -1,0 +1,316 @@
+% ============================================================
+% Week 1, Lecture 2: Closed Sets, the Riemann Sphere and M\"obius Maps
+% Source: handwritten_notes/Scans-Week1.pdf, pp. 9--17
+% ============================================================
+\lecture{2}{1}{Closed Sets, the Riemann Sphere and M\"obius Maps}
+
+\begin{lemma}\label{n:13}\label{lem:closed-limit-points}
+$\Omega$ is closed $\iff$ whenever $z_n\to z$ with $z_n\in\Omega$ for all $n$, then $z\in\Omega$.
+\end{lemma}
+
+\begin{examples*}
+\begin{itemize}
+  \item The interval $[0,1]=\set{z\in\R \mid 0\le z\le1}$ is closed: if $z_n\in\R$ with $0\le z_n\le1$ and
+  $z_n\to z$, then $z\in\R$ (its imaginary part is $\lim\im z_n=0$ by \cref{n:9}) and $0\le z\le1$.
+  \item The closed disc $\cdisc01$ is closed.
+
+  \begin{minipage}{0.62\textwidth}
+  Indeed, suppose $z_n\in\cdisc01$ and $z_n\to z$. Write $z_n=x_n+iy_n$ and $z=x+iy$, so $x_n\to x$ and
+  $y_n\to y$ (\cref{n:9}). Then
+  \[ 1\ge|z_n|=\sqrt{x_n^2+y_n^2}\longrightarrow\sqrt{x^2+y^2}=|z|, \]
+  as the function $t\mapsto\sqrt t$ is continuous on $\R_{\ge0}$. Thus $|z|\le1$, i.e.\ $z\in\cdisc01$.
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.1]
+    \draw[axis] (-1.3,0) -- (1.3,0);
+    \draw[axis] (0,-1.2) -- (0,1.2);
+    \draw[thick] (0,0) circle (1);
+    \foreach \t/\r in {150/0.4,110/0.5,80/0.6,60/0.72,48/0.82,42/0.9,38/0.95,36/0.98}
+      \node[circle,fill,inner sep=0.6pt] at ({\r*cos(\t)},{\r*sin(\t)}) {};
+    \node[pt,label={[font=\small]right:$z$}] at ({cos(35)},{sin(35)}) {};
+  \end{tikzpicture}
+  \end{minipage}
+\end{itemize}
+\end{examples*}
+
+\begin{proof}[Proof of \cref{n:13}]
+\noindent($\Rightarrow$) Suppose $\C\setminus\Omega$ is open, $z_n\in\Omega$ with $z_n\to z$, but
+$z\notin\Omega$, i.e.\ $z\in\C\setminus\Omega$. As $\C\setminus\Omega$ is open, $\disc z\eps\subseteq\C\setminus\Omega$
+for some $\eps>0$. But then $|z_n-z|<\eps$ for some $n$ forces $z_n\in\C\setminus\Omega$, a contradiction.
+
+\begin{minipage}{0.78\textwidth}
+\noindent($\Leftarrow$) Suppose $\Omega$ contains its limit points, but $\C\setminus\Omega$ is not open. Then
+there is $z\in\C\setminus\Omega$ such that $\disc z{1/n}\not\subseteq\C\setminus\Omega$ for all $n$. Pick
+$z_n\in\Omega\cap\disc z{1/n}$. Then $|z_n-z|<1/n$, so $z_n\to z$ as $n\to\infty$, so $z\in\Omega$ by
+hypothesis, a contradiction.
+\end{minipage}\hfill
+\begin{minipage}{0.2\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] plot[smooth cycle] coordinates {(-1,0) (-0.3,0.6) (0.8,0.4) (0.6,-0.5) (-0.5,-0.5)};
+  \node at (-0.2,0) {$\Omega$};
+  \node[pt,label={[font=\scriptsize]right:$z$}] at (1.6,0.1) {};
+  \draw[densely dashed] (1.6,0.1) circle (0.95);
+  \node[font=\scriptsize] at (1.6,-1.1) {$\C\setminus\Omega$};
+\end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+\subsection{M\"obius maps and the Riemann sphere}\label{sec:mobius}
+
+The \emph{Riemann sphere} (or \emph{extended complex plane}) is $\Chat$.
+
+\begin{warning*}
+This is not a ring (or field): expressions such as $\infty-\infty$ or $0\cdot\infty$ are not defined.
+\end{warning*}
+
+We say that $z_n\to\infty$ on the Riemann sphere if $|z_n|\to\infty$ as $n\to\infty$ (for $z_n\in\C$).
+
+\begin{example*}\mbox{}\par\nobreak
+\begin{minipage}{0.65\textwidth}
+\begin{enumerate}[label=(\roman*)]
+  \item $z_n=ne^{in\theta}\to\infty$ in $\Chat$, as $|z_n|=n\to\infty$ (for $\theta\in\R$).
+  \item If $z_n\to0$ (with $z_n\ne0$) then $\dfrac1{z_n}\to\infty$ in $\Chat$, as $\dfrac1{|z_n|}\to\infty$ in $\R$.
+  \item $z_n=(-1)^nn\to\infty$ in $\Chat$, but \emph{not} in $\R$!
+\end{enumerate}
+(Warning: one \emph{must} specify $\Chat$ if using it.)
+\end{minipage}\hfill
+\begin{minipage}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.42]
+  \draw[axis] (-4,0) -- (4,0);
+  \draw[axis] (0,-3.6) -- (0,3.6);
+  \foreach \n in {1,...,18} {
+    \node[circle,fill,inner sep=0.55pt] at ({0.19*\n*cos(\n*1.1 r)},{0.19*\n*sin(\n*1.1 r)}) {};
+  }
+  \node[font=\scriptsize] at (2.6,3.2) {$ne^{in\theta}$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{remark*}[Stereographic projection]
+Consider the unit sphere $S$ in $\R^3$, and let $\C$ be the equatorial plane $\set{(x,y,0)}$. Let
+$N=(0,0,1)$ be the north pole.
+
+Let $\phi\colon\C\to S$ be the \emph{stereographic projection}: the line through $z$ and $N$ meets $S$ at one
+other point, $\phi(z)$. Then $\phi$ is a bijection $\C\to S\setminus\set N$. As $|z|$ gets large,
+$\phi(z)$ gets close to $N$. We can identify $\Chat$ with $S$ by also mapping $\phi(\infty)=N$. (Then
+$\phi$ is continuous: convergence in $\Chat$ corresponds to convergence on $S$.)
+\addednote{Explicitly, $\phi(x+iy)=\dfrac{(2x,\,2y,\,x^2+y^2-1)}{x^2+y^2+1}$.}
+\end{remark*}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  % plane
+  \draw (-3.2,-0.55) -- (1.9,-0.55) -- (3.2,0.55) -- (-1.9,0.55) -- cycle;
+  \node at (2.75,0.35) {$\C$};
+  % sphere
+  \draw[thick] (0,0) circle (1);
+  \draw (-1,0) arc (180:360:1 and 0.3);
+  \draw[dashed] (1,0) arc (0:180:1 and 0.3);
+  \coordinate (N) at (0,1);
+  \node[pt,label=above:$N$] at (N) {};
+  % point z on plane and its image
+  \coordinate (z) at (-2.2,-0.25);
+  \node[pt,label=below:$z$] at (z) {};
+  % phi(z): point on the line N--z at parameter t solving |p|=1; approximate visually
+  \coordinate (phiz) at ($(N)!0.27!(z)$);
+  \draw (z) -- (phiz);
+  \draw[densely dotted] (phiz) -- (N);
+  \node[pt,label={[font=\small]right:$\phi(z)$}] at (phiz) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}\label{n:14}\label{def:mobius}
+A \emph{M\"obius map} (or \emph{linear fractional transformation}) is a function of the form
+\[ f(z)=\frac{az+b}{cz+d},\qquad a,b,c,d\in\C,\quad ad-bc\ne0. \]
+We view it as a function $\Chat\to\Chat$ by setting $f(-d/c)=\infty$ and $f(\infty)=a/c$
+(if $c=0$: $f(\infty)=\infty$).
+\end{definition}
+
+\begin{theorem}\label{n:15}\label{thm:mobius-group}
+M\"obius maps form a group under composition.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Closure.} If $f(z)=\dfrac{az+b}{cz+d}$, $g(z)=\dfrac{Az+B}{Cz+D}$, then
+  \[ f\circ g(z)=f\!\left(\frac{Az+B}{Cz+D}\right)=\frac{a\frac{Az+B}{Cz+D}+b}{c\frac{Az+B}{Cz+D}+d}
+     =\frac{(aA+bC)z+(aB+bD)}{(cA+dC)z+(cB+dD)}, \]
+  a M\"obius map. (Its determinant is $(ad-bc)(AD-BC)\neq0$.)
+  \item \emph{Associativity:} composition of functions is associative.
+  \item \emph{Identity:} $f(z)=z=\dfrac{1z+0}{0z+1}$.
+  \item \emph{Inverses:} $f(z)=\dfrac{az+b}{cz+d}$ has inverse $\dfrac{dz-b}{-cz+a}$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}\label{n:16}\label{cor:mobius-bijection}
+M\"obius maps are bijections $\Chat\to\Chat$.
+\end{corollary}
+\begin{proof}
+They have inverses.
+\end{proof}
+
+\begin{corollary}\label{n:17}\label{cor:GL2-mobius}
+Consider the map
+\[ \Phi\colon M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\longmapsto f_M(z)=\frac{az+b}{cz+d} \]
+from $\GL_2(\C)=\set{2\times2 \text{ invertible matrices over }\C}$ to the group of M\"obius maps. Then
+$\Phi$ is a surjective homomorphism.
+\end{corollary}
+\begin{proof}
+$ad-bc\ne0$ $\Rightarrow$ the map is well-defined. Surjective: clear. Homomorphism: i.e.\
+$f_{MN}(z)=f_M\circ f_N(z)$ and $f_{M^{-1}}(z)=f_M^{-1}(z)$, by the proof of \cref{n:15}~(1),~(4).
+\end{proof}
+
+\begin{mynote}[$\Phi$ is almost an isomorphism]
+$\Phi$ is a surjective homomorphism, but it is \emph{not injective}: scaling a matrix by any $\lambda\ne0$ does not change the map, since
+the $\lambda$'s cancel:
+\[ \Phi\begin{pmatrix}\lambda a&\lambda b\\\lambda c&\lambda d\end{pmatrix}=\frac{\lambda az+\lambda b}{\lambda cz+\lambda d}
+   =\frac{az+b}{cz+d}=\Phi\begin{pmatrix}a&b\\c&d\end{pmatrix}. \]
+In particular every scalar matrix is sent to the identity map:
+$\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}\mapsto\dfrac{\lambda z+0}{0z+\lambda}=z$, so the kernel is
+\[ \ker\Phi=\set{\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix} \,\middle|\, \lambda\in\C\setminus\set0}. \]
+An isomorphism must have trivial kernel (only the identity matrix $I$ maps to the identity), so $\Phi$ is not an isomorphism.
+\end{mynote}
+
+\begin{example*}
+Let $f(z)=\dfrac{z+1}{z+i}$ and $g(z)=\dfrac1{z+2}$. What is $f\circ g(z)$?
+\[ \begin{pmatrix}1&1\\1&i\end{pmatrix}\begin{pmatrix}0&1\\1&2\end{pmatrix}=\begin{pmatrix}1&3\\i&1+2i\end{pmatrix},
+   \qquad\text{so}\qquad f\circ g(z)=\frac{z+3}{iz+(1+2i)}. \]
+\end{example*}
+
+\begin{theorem}\label{n:18}\label{thm:three-points}
+If $z_1,z_2,z_3$ and $w_1,w_2,w_3$ are two triples of distinct points in $\Chat$, then there is a unique
+M\"obius map $f(z)$ with $f(z_j)=w_j$ for $j=1,2,3$.
+\end{theorem}
+\begin{proof}
+\emph{Existence.} First suppose $w_1=\infty$, $w_2=0$, $w_3=1$. Then take
+\[ f(z)=\frac{z-z_2}{z-z_1}\cdot\left(\frac{z_3-z_1}{z_3-z_2}\right)\quad\text{if } z_1,z_2,z_3\in\C; \]
+if $z_1=\infty$, $f(z)=\dfrac{z-z_2}{z_3-z_2}$; if $z_2=\infty$, $f(z)=\dfrac{z_3-z_1}{z-z_1}$; if $z_3=\infty$,
+$f(z)=\dfrac{z-z_2}{z-z_1}$.
+
+\begin{minipage}{0.62\textwidth}
+For general $w_1,w_2,w_3$, take $f_1(z)$ as above and $f_2(z)$ taking $w_1,w_2,w_3$ to $\infty,0,1$. Then
+$f(z)=f_2^{-1}\circ f_1(z)$ works.
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \node[pt,label={[font=\scriptsize]left:$z_1$}] (z1) at (0,1) {};
+  \node[pt,label={[font=\scriptsize]left:$z_2$}] (z2) at (-0.2,0.2) {};
+  \node[pt,label={[font=\scriptsize]below:$z_3$}] (z3) at (0.4,-0.3) {};
+  \node[font=\scriptsize] (inf) at (2,1) {$\infty$};
+  \node[font=\scriptsize] (zero) at (2,0.4) {$0$};
+  \node[font=\scriptsize] (one) at (2,-0.2) {$1$};
+  \node[pt,label={[font=\scriptsize]right:$w_1$}] (w1) at (4,1.1) {};
+  \node[pt,label={[font=\scriptsize]right:$w_2$}] (w2) at (4.2,0.3) {};
+  \node[pt,label={[font=\scriptsize]right:$w_3$}] (w3) at (3.8,-0.4) {};
+  \draw[->,shorten <=2pt] (z1) -- (inf); \draw[->,shorten <=2pt] (z2) -- (zero); \draw[->,shorten <=2pt] (z3) -- (one);
+  \draw[->,shorten <=2pt] (w1) -- (inf); \draw[->,shorten <=2pt] (w2) -- (zero); \draw[->,shorten <=2pt] (w3) -- (one);
+  \node[font=\scriptsize] at (1,1.35) {$f_1$};
+  \node[font=\scriptsize] at (3,1.4) {$f_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\emph{Uniqueness.} First suppose $z_1=w_1=\infty$, $z_2=w_2=0$, $z_3=w_3=1$. If $f(z)=\dfrac{az+b}{cz+d}$ has
+$f(z_j)=w_j$, then $f(\infty)=\infty$ gives $c=0$, $f(0)=0$ gives $b=0$, and $f(1)=1$ gives $a=d$, so $f(z)=z$.
+
+Now if $f_1(z_j)=w_j$ and $f_2(z_j)=w_j$ for $j=1,2,3$, take $f_3$ with $f_3(z_1)=\infty$, $f_3(z_2)=0$, $f_3(z_3)=1$,
+and let $f=f_3\circ f_2^{-1}\circ f_1\circ f_3^{-1}$. Then $f(\infty)=\infty$, $f(0)=0$, $f(1)=1$, so $f$ is the
+identity by the above. Hence
+\[ f_3f_2^{-1}f_1f_3^{-1}=\id \implies f_2^{-1}f_1=f_3^{-1}f_3=\id\implies f_2=f_1. \qedhere\]
+\end{proof}
+
+\begin{theorem}\label{n:19}\label{thm:mobius-circles}
+Let $f(z)$ be a M\"obius map. The image of a line under $f$ is either a line or a circle. The image of a
+circle under $f$ is either a line or a circle.
+\end{theorem}
+\begin{note*}
+Here a ``line'' includes $\infty$.
+\end{note*}
+\begin{proof}[Sketch of proof]
+\begin{itemize}
+  \item Check that the general equation for a circle/line is
+  \[ Az\conj z+\conj Bz+B\conj z+C=0,\qquad A,C\in\R,\ B\in\C,\ |B|^2>AC. \]
+  ($A=0$ gives a line; $A\ne0$ gives the circle with centre $-B/A$ and radius $\sqrt{|B|^2-AC}/|A|$.)
+  \item Check that $w=f(z)$ satisfies a similar equation. \addednote{It suffices to check this for the
+  generators $z\mapsto az$, $z\mapsto z+b$ and $z\mapsto 1/z$, since every M\"obius map is a composition of
+  these: if $c\ne0$, $\frac{az+b}{cz+d}=\frac ac-\frac{ad-bc}{c}\cdot\frac{1}{cz+d}$. For $w=1/z$, substitute
+  $z=1/w$ and multiply by $w\conj w$: $A+\conj B\conj w+Bw+Cw\conj w=0$, which is of the same form.}
+\end{itemize}
+\end{proof}
+
+\begin{example*}
+\begin{enumerate}[label=\arabic*)]
+  \item What is the image of $\R$ under $f(z)=\dfrac{z-i}{z+i}$?
+
+  It is a line/circle containing $f(\infty)=1$, $f(0)=-1$, $f(1)=-i$. So it is the unit circle $S$.
+  Also $f(i)=0$, so the upper half-plane maps to the interior of $S$.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9]
+    \fill[pattern=north east lines,pattern color=black!40] (-2.2,0) rectangle (2.2,1.3);
+    \draw[thick] (-2.2,0) -- (2.2,0) node[right] {$\R$};
+    \node[pt,label={[font=\small]left:$i$}] at (0,0.8) {};
+    \draw[->,thick] (2.8,0.4) to[bend left] node[above] {$f$} (4.2,0.4);
+    \begin{scope}[xshift=6cm]
+      \fill[pattern=north east lines,pattern color=black!40] (0,0) circle (1);
+      \draw[thick] (0,0) circle (1);
+      \draw[axis] (-1.4,0) -- (1.4,0);
+      \draw[axis] (0,-1.3) -- (0,1.3);
+      \node[pt,label={[font=\small]above right:$0$}] at (0,0) {};
+      \node[font=\small,below left] at (-1,0) {$-1$};
+      \node[font=\small,below right] at (1,0) {$1$};
+      \node[font=\small,below right] at (0,-1) {$-i$};
+      \node at (1.3,0.9) {$S$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+
+  \item $f(z)=\dfrac{2z}{z+1}$ maps the lines $L_1=\set{\re z=0}$, $L_2=\set{\re z=1}$ and the circles $C_1,C_2,C_3,\ldots$
+  of radius $\tfrac12$ stacked between them (left) to the circles on the right (each in the same colour).
+  \addednote{$f(0)=0$, $f(\infty)=2$, $f(i)=1+i$, so $f(L_1)$ is the circle $|w-1|=1$;
+  $f(1)=1$, $f(\infty)=2$, $f(1+i)=\tfrac{6+2i}{5}$, so $f(L_2)$ is the circle $|w-\tfrac32|=\tfrac12$.
+  Since $C_1,C_2$ are tangent to $L_1,L_2$ and to each other, their images are circles tangent to
+  $f(L_1)$, $f(L_2)$ and each other (M\"obius maps are bijections, so tangency is preserved).}
+
+  \begin{center}
+  \begin{tikzpicture}[
+      cA/.style={accent,semithick}, cB/.style={orange!85!black,semithick},
+      cC/.style={green!45!black,semithick,densely dashed}, lB/.style={teal!80!black,thick},
+      lab/.style={font=\scriptsize,inner sep=1pt}, lead/.style={black!45,very thin}]
+    % ---- left: the strip between L_1 and L_2 with stacked circles ----
+    \begin{scope}[scale=1.2]
+      \draw[axis] (-0.5,0) -- (1.7,0);
+      \draw[thick] (0,-0.3) -- (0,3.25) node[above,lab] {$L_1$};
+      \draw[lB] (1,-0.3) -- (1,3.25) node[above,lab,text=teal!80!black] {$L_2$};
+      \draw[cA] (0.5,0.5) circle (0.5); \node[lab,text=accent] at (0.5,0.5) {$C_1$};
+      \draw[cB] (0.5,1.5) circle (0.5); \node[lab,text=orange!85!black] at (0.5,1.5) {$C_2$};
+      \draw[cC] (0.5,2.5) circle (0.5); \node[lab,text=green!45!black] at (0.5,2.5) {$C_3$};
+      \node[below left,font=\small] at (0,0) {$0$};
+      \node[below right,font=\small] at (1,0) {$1$};
+    \end{scope}
+    \draw[->,thick] (2.3,2.0) to[bend left] node[above] {$f$} (3.3,2.0);
+    % ---- right: the images ----
+    \begin{scope}[xshift=4.1cm,yshift=1.9cm,scale=1.9]
+      \draw[axis] (-0.25,0) -- (2.35,0);
+      \draw[thick] (1,0) circle (1);
+      \draw[lB] (1.5,0) circle (0.5);
+      \draw[cA] (0.6667,0.4444) circle (0.4444);
+      \draw[cB] (1.2941,0.7059) circle (0.2353);
+      \draw[cC] (1.6364,0.6061) circle (0.1212);
+      \node[lab] at (0.08,0.95) {$f(L_1)$};
+      \node[lab,text=teal!80!black] at (1.5,-0.25) {$f(L_2)$};
+      \node[lab,text=accent] at (0.6667,0.4444) {$f(C_1)$};
+      \node[lab,text=orange!85!black] (fc2) at (1.12,1.22) {$f(C_2)$};
+      \draw[lead] (fc2.south) -- (1.25,0.93);
+      \node[lab,text=green!45!black] (fc3) at (2.02,1.0) {$f(C_3)$};
+      \draw[lead] (fc3.south west) -- (1.71,0.70);
+      \node[pt] at (0,0) {}; \node[pt] at (2,0) {};
+      \node[below left,font=\small] at (0,0) {$0$};
+      \node[below right,font=\small] at (2,0) {$2$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\end{example*}

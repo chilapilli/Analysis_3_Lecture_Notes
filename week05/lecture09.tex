@@ -1,0 +1,252 @@
+% ============================================================
+% Week 5, Lecture 9: Cauchy's Integral Formula and Liouville's Theorem
+% Source: handwritten_notes/Scans-Week5.pdf, pp. 1--9
+% ============================================================
+\lecture{9}{5}{Cauchy's Integral Formula and Liouville's Theorem}
+
+\begin{recall*}
+\begin{itemize}
+  \item \emph{Fundamental Theorem of Calculus} (\cref{n:50}): $F$ an antiderivative of $f$ $\implies$
+  $\int_\gamma f(z)\dd z=F(\gamma(b))-F(\gamma(a))$.
+  \item \emph{Antiderivative Theorem} (\cref{n:52}): $\int_\gamma f(z)\dd z=0$ for all triangular $\gamma$ $\implies$ there exists an
+  antiderivative $F$ (on a star domain).
+  \item \emph{Cauchy} (\cref{n:54}): $f$ analytic on a star domain $\implies$ $\int_\gamma f(z)\dd z=0$ for all closed $\gamma$.
+\end{itemize}
+\end{recall*}
+
+\begin{notation*}
+\begin{minipage}[t]{0.68\textwidth}
+When $\gamma$ is a contour ($=$ simple, closed path) we often write
+\[ \oint_\gamma f(z)\dd z=\int_\gamma f(z)\dd z. \]
+We often don't indicate the precise parametrisation of $\gamma$, or the start/end point; these don't matter by
+\cref{n:46}~(iv), (v). (E.g.\ $\int_{\gamma_1}+\int_{\gamma_2}=\int_{\gamma_2}+\int_{\gamma_1}$ if $\gamma_1,\gamma_2$ are the two halves of
+a contour.) The \emph{direction} matters.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.north)]
+  \draw[thick,midarrow=0.5] (1.5,0.5) .. controls (1.0,1.2) and (-1.0,1.2) .. (-1.5,0.2);
+  \draw[thick,midarrow=0.5] (-1.5,0.2) .. controls (-1.2,-0.8) and (1.2,-0.8) .. (1.5,0.5);
+  \node[pt] at (1.5,0.5) {}; \node[pt] at (-1.5,0.2) {};
+  \node[font=\scriptsize] at (0,1.32) {$\gamma_1$};
+  \node[font=\scriptsize] at (0,-0.85) {$\gamma_2$};
+\end{tikzpicture}
+\end{minipage}
+\end{notation*}
+
+\begin{example*}
+Suppose $f(z)=z^n+a_nz^{n-1}+\dots+a_2z+a_1$ is a polynomial. Take $\gamma$ a circular contour around $0$ going
+anticlockwise, e.g.\ $\gamma(t)=e^{it}$, $\gamma\colon[0,2\pi]\to\C$.
+\begin{itemize}
+  \item $\oint_\gamma f(z)\dd z=0$ (Cauchy; \cref{n:54}).
+  \item $\displaystyle\oint_\gamma\frac1z f(z)\dd z=\oint_\gamma\big(z^{n-1}+a_nz^{n-2}+\dots+a_2\big)\dd z+\oint_\gamma\frac{a_1}z\dd z=0+a_1\cdot2\pi i$
+  (see the example after \cref{n:45}). So
+  \[ f(0)=a_1=\frac1{2\pi i}\oint_\gamma\frac{f(z)}z\dd z. \]
+  \item Similarly $\displaystyle\oint_\gamma\frac{f(z)}{z^k}\dd z=a_k\cdot2\pi i$ (same example), so
+  \[ \frac1{(k-1)!}f^{(k-1)}(0)=a_k=\frac1{2\pi i}\oint_\gamma\frac{f(z)}{z^k}\dd z. \]
+\end{itemize}
+Taylor series (not yet proved) $\implies$ the same should work for all functions that are analytic at $z=0$.
+\end{example*}
+
+\begin{theorem}[Cauchy's Integral Formula]\label{n:57}\label{thm:CIF}
+Let $\Omega\subseteq\C$ be open and $f\colon\Omega\to\C$ analytic. Let $z_0\in\Omega$, $r>0$ with
+$\cdisc{z_0}r\subseteq\Omega$. Then for all $z\in\disc{z_0}r$,
+\[ f(z)=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{w-z}\dd w,\qquad\gamma\colon[0,2\pi]\to\C,\ \gamma(t)=z_0+re^{it}. \]
+\end{theorem}
+\begin{proof}
+\begin{minipage}[t]{0.66\textwidth}
+Fix $z$. Suppose $\eps>0$. Pick $r'>0$ so that $\cdisc z{r'}\subseteq\disc{z_0}r$, and for all
+$w\in\cdisc z{r'}$ we have $|f(w)-f(z)|<\eps$ ($f$ is continuous). Let $\tilde\gamma\colon[0,2\pi]\to\C$ be
+$\tilde\gamma(t)=z+r'e^{it}$.
+
+By \cref{n:56}, as $g(w)=\frac{f(w)}{w-z}$ is analytic on $\Omega\setminus\set z$,
+\[ \oint_\gamma\frac{f(w)}{w-z}\dd w=\oint_{\tilde\gamma}\frac{f(w)}{w-z}\dd w. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.north)]
+  \draw[thick,midarrow=0.15] (0,0) circle (1.5);
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (0,0) {};
+  \draw (0,0) -- (-140:1.5) node[midway,above left,font=\scriptsize] {$r$};
+  \draw[thick,midarrow=0.2] (0.55,0.45) circle (0.45);
+  \node[pt,label={[font=\scriptsize]below:$z$}] at (0.55,0.45) {};
+  \draw (0.55,0.45) -- ++(30:0.45) node[right=1.5pt,font=\scriptsize] {$r'$};
+  \node[font=\scriptsize] at (-0.08,0.9) {$\tilde\gamma$};
+  \node[font=\scriptsize] at (1.3,1.2) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+
+Now
+\[ \oint_{\tilde\gamma}\frac{f(w)}{w-z}\dd w=\oint_{\tilde\gamma}\frac{f(w)-f(z)}{w-z}\dd w+f(z)\oint_{\tilde\gamma}\frac1{w-z}\dd w
+   =\oint_{\tilde\gamma}\frac{f(w)-f(z)}{w-z}\dd w+2\pi i\,f(z). \]
+And
+\[ \abs{\oint_{\tilde\gamma}\frac{f(w)-f(z)}{w-z}\dd w}\overset{\text{\cref{n:48}}}{\le}2\pi r'\max_{w\in\operatorname{Image}(\tilde\gamma)}\abs{\frac{f(w)-f(z)}{w-z}}
+   <2\pi r'\frac{\eps}{r'}=2\pi\eps. \]
+As $\eps>0$ is arbitrary, $\oint_\gamma\frac{f(w)}{w-z}\dd w=2\pi i\,f(z)$.
+\end{proof}
+
+\begin{example*}
+\begin{minipage}[t]{0.68\textwidth}
+What is $\displaystyle\oint_\gamma\frac1{z^2+9}\dd z$, \ $\gamma\colon[0,2\pi]\to\C$, $\gamma(t)=Re^{it}$, $R>3$?
+
+Write
+\[ \frac1{z^2+9}=\frac1{6i}\cdot\frac1{z-3i}-\frac1{6i}\cdot\frac1{z+3i}. \]
+So
+\[ \oint_\gamma\frac1{z^2+9}\dd z=\frac1{6i}\oint_\gamma\frac1{z-3i}\dd z-\frac1{6i}\oint_\gamma\frac1{z+3i}\dd z
+   \overset{\text{\cref{n:57}}}{=}2\pi i\cdot\frac1{6i}(1-1)=0. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.38,baseline=(current bounding box.north)]
+  \draw[axis] (-5,0) -- (5,0);
+  \draw[axis] (0,-5) -- (0,5);
+  \draw[thick,midarrow=0.12] (0,0) circle (4.2);
+  \node[pt,label={[font=\scriptsize]right:$3i$}] at (0,3) {};
+  \node[pt,label={[font=\scriptsize]right:$-3i$}] at (0,-3) {};
+  \node[font=\scriptsize] at (3.6,3.6) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{theorem}[Cauchy's Integral Formula for derivatives]\label{n:58}\label{thm:CIF-derivatives}
+Let $\Omega\subseteq\C$ be open and $f\colon\Omega\to\C$ analytic.
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is infinitely differentiable.
+  \item If $\cdisc{z_0}r\subseteq\Omega$, then for all $z\in\disc{z_0}r$,
+  \[ f^{(n)}(z)=\frac{n!}{2\pi i}\oint_\gamma\frac{f(w)}{(w-z)^{n+1}}\dd w,\qquad\text{where }\gamma\colon[0,2\pi]\to\C,\ \gamma(t)=z_0+re^{it}. \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $F_n(z)=\oint_\gamma\frac{f(w)}{(w-z)^n}\dd w$. We'll prove $F_n'(z)=nF_{n+1}(z)$ on $\disc{z_0}r$, from which (ii) and (i)
+will follow by induction and the $n=0$ case of (ii) (\cref{n:57}).
+
+Now
+\[ \frac{F_n(z+h)-F_n(z)}h-nF_{n+1}(z)=\oint_\gamma f(w)\left(\frac1{(w-z-h)^nh}-\frac1{(w-z)^nh}-\frac n{(w-z)^{n+1}}\right)\dd w. \]
+Set $X=\frac1{w-z-h}$, $Y=\frac1{w-z}$. Then $X-Y=\frac h{(w-z)(w-z-h)}=hXY$, and
+\[ X^m-Y^m=(X-Y)(X^{m-1}+X^{m-2}Y+\dots+Y^{m-1})=hXY(X^{m-1}+\dots+Y^{m-1}). \tag{$*$} \]
+So
+\[ \frac1{(w-z-h)^nh}-\frac1{(w-z)^nh}-\frac n{(w-z)^{n+1}}=XY(X^{n-1}+\dots+Y^{n-1})-nY^{n+1}=Y\sum_{m=1}^n(X^m-Y^m)Y^{n-m}. \tag{$**$} \]
+
+\begin{minipage}[t]{0.7\textwidth}
+Set $2\delta=r-|z-z_0|$. If $|h|<\delta$ then, for $w$ on $\gamma$, $|w-z|\ge2\delta$ and $|w-z-h|\ge\delta$. So
+$|X|,|Y|\le\frac1\delta$, and $|X^m-Y^m|\le|h|\,m\,\frac1{\delta^{m+1}}$ by $(*)$. Therefore, by \cref{n:48} and $(**)$,
+\[ \abs{\frac{F_n(z+h)-F_n(z)}h-nF_{n+1}(z)}\le2\pi r\max_{w\in\operatorname{Image}(\gamma)}|f(w)|\cdot|h|\cdot\frac{n^2}{\delta^{n+2}}\longrightarrow0 \]
+as $h\to0$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.north)]
+  \draw[thick] (0,0) circle (1.5);
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (0,0) {};
+  \draw (0,0) -- (-30:1.5) node[midway,below,font=\scriptsize] {$r$};
+  \node[pt,label={[font=\scriptsize]below:$z$}] at (-0.3,0.6) {};
+  \draw[densely dashed] (-0.3,0.6) circle (0.42);
+  \node[font=\scriptsize] at (0.35,0.9) {$2\delta$};
+  \node[font=\scriptsize] at (1.3,1.2) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+\begin{example*}
+\begin{minipage}[t]{0.68\textwidth}
+What is $\displaystyle\oint_\gamma\frac{\cos z}{z^2(z-1)}\dd z$, \ $\gamma\colon[0,2\pi]\to\C$, $\gamma(t)=\frac12e^{it}$?
+
+\Cref{n:58} with ``$z=0$'', $n=1$ and $f(z)=\frac{\cos z}{z-1}$ (analytic on $\disc0{1}$) gives
+\[ \oint_\gamma\frac{\cos z}{z^2(z-1)}\dd z=2\pi i\,f'(0)=2\pi i\left[-\frac{\sin z}{z-1}-\frac{\cos z}{(z-1)^2}\right]_{z=0}=-2\pi i. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=1.1,baseline=(current bounding box.north)]
+  \draw[axis] (-1,0) -- (1.5,0);
+  \draw[axis] (0,-0.9) -- (0,0.9);
+  \draw[thick,midarrow=0.15] (0,0) circle (0.5);
+  \node[pt,label={[font=\scriptsize]below left:$0$}] at (0,0) {};
+  \node[pt,label={[font=\scriptsize]below:$1$}] at (1,0) {};
+  \node[font=\scriptsize] at (0.55,0.55) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{example*}
+Evaluate $\displaystyle\int_{-\infty}^\infty\frac{\cos x}{1+x^2}\dd x$.
+
+As $\cos x=\re e^{ix}$,
+\[ \int_{-\infty}^\infty\frac{\cos x}{1+x^2}\dd x=\re I,\qquad I=\int_{-\infty}^\infty\frac{e^{ix}}{1+x^2}\dd x. \]
+By definition $I=\lim_{R\to\infty}I_R$, where $I_R=\int_{-R}^R\frac{e^{ix}}{1+x^2}\dd x$. Consider
+\[ \gamma_R^1\colon[-R,R]\to\C,\ \gamma_R^1(t)=t,\qquad\text{and}\qquad\gamma_R^2\colon[0,\pi]\to\C,\ \gamma_R^2(t)=Re^{it}. \]
+
+\begin{minipage}[t]{0.58\textwidth}
+Note:
+\begin{itemize}
+  \item $I_R=\displaystyle\int_{\gamma_R^1}\frac{e^{iz}}{1+z^2}\dd z\to I$ as $R\to\infty$.
+  \item For $R>1$, on $\gamma_R^2$ we have $|e^{iz}|=e^{-\im z}\le1$ and $|1+z^2|\ge R^2-1$, so
+  \[ \abs{\int_{\gamma_R^2}\frac{e^{iz}}{1+z^2}\dd z}\le\pi R\cdot\frac1{R^2-1} \]
+  (standard integral bound, \cref{n:48}). So $\int_{\gamma_R^2}\frac{e^{iz}}{1+z^2}\dd z\to0$ as $R\to\infty$.
+\end{itemize}
+Hence
+\[ I=\lim_{R\to\infty}\oint_{\gamma_R^1\cup\gamma_R^2}\frac{e^{iz}}{1+z^2}\dd z. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.north)]
+  \def\R{2.6}
+  \fill[pattern=north east lines,pattern color=black!25] (-\R,0) -- (\R,0) arc (0:180:\R) -- cycle;
+  \fill[white] (0,1) circle (0.5);
+  \draw[thick,midarrow=0.5] (-\R,0) -- (\R,0);
+  \draw[thick,midarrow=0.5] (\R,0) arc (0:180:\R);
+  \draw[densely dashed] (0,1.5) -- (0,\R);
+  \draw[densely dashed] (0,0.5) -- (0,0);
+  \draw[densely dashed] (-0.5,1) -- ({-sqrt(\R*\R-1)},1);
+  \draw[densely dashed] (0.5,1) -- ({sqrt(\R*\R-1)},1);
+  \draw[thick,midarrow=0.3] (0,1) circle (0.5);
+  \node[pt,label={[font=\scriptsize]right:$i$}] at (0,1) {};
+  \node[font=\scriptsize,below] at (-\R,0) {$-R$};
+  \node[font=\scriptsize,below] at (\R,0) {$R$};
+  \node[font=\scriptsize,below] at (0.9,0) {$\gamma_R^1$};
+  \node[font=\scriptsize] at (2.3,2.0) {$\gamma_R^2$};
+  \node[font=\scriptsize,bglab] at (0.6,0.42) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+
+Applying Cauchy's Theorem (\cref{n:54}) to the four star domains indicated (cut out by the dashed lines, with the small
+disc around $i$ removed; the integrals along the dashed lines cancel, as in the proof of \cref{n:56}) gives
+\[ \oint_{\gamma_R^1\cup\gamma_R^2}\frac{e^{iz}}{1+z^2}\dd z=\oint_\gamma\frac{e^{iz}}{1+z^2}\dd z,\qquad\gamma\colon[0,2\pi]\to\C,\ \gamma(t)=i+\tfrac12e^{it}, \]
+and by \cref{n:57} applied to $f(z)=\frac{e^{iz}}{z+i}$,
+\[ \oint_\gamma\frac{e^{iz}}{1+z^2}\dd z=\oint_\gamma\frac{e^{iz}/(z+i)}{z-i}\dd z=2\pi i\left[\frac{e^{iz}}{z+i}\right]_{z=i}=\frac{e^{-1}}{2i}2\pi i=\frac\pi e. \]
+Hence
+\[ \int_{-\infty}^\infty\frac{\cos x}{1+x^2}\dd x=\re\lim_{R\to\infty}\int_{-R}^R\frac{e^{ix}}{1+x^2}\dd x=\re\lim_{R\to\infty}\oint_{\gamma_R^1\cup\gamma_R^2}\frac{e^{iz}}{1+z^2}\dd z=\frac\pi e. \]
+\end{example*}
+
+\begin{theorem}[Liouville's Theorem]\label{n:59}\label{thm:liouville}
+If $f$ is entire and bounded then $f$ is constant.
+\end{theorem}
+\begin{proof}
+\begin{minipage}[t]{0.68\textwidth}
+Suppose $|f(w)|\le M$ for all $w\in\C$. Let $z\in\C$. For $R>2|z|$, let $\gamma\colon[0,2\pi]\to\C$, $\gamma(t)=Re^{it}$.
+\Cref{n:57} $\implies$
+\begin{align*}
+  |f(z)-f(0)|&=\abs{\frac1{2\pi i}\oint_\gamma\Big(\frac{f(w)}{w-z}-\frac{f(w)}w\Big)\dd w}
+  =\abs{\frac1{2\pi i}\oint_\gamma f(w)\frac z{(w-z)w}\dd w}\\
+  &\le\frac1{2\pi}\,2\pi R\,M\,\frac{|z|}{R\cdot R/2}\qquad(\text{\cref{n:48}; } |w-z|\ge R/2)\\
+  &=2M|z|/R\longrightarrow0\quad\text{as } R\to\infty.
+\end{align*}
+Hence $f(z)=f(0)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[scale=0.7,baseline=(current bounding box.north)]
+  \draw[axis] (-2.2,0) -- (2.4,0);
+  \draw[axis] (0,-2.2) -- (0,2.4);
+  \draw[thick,midarrow=0.1] (0,0) circle (2);
+  \draw (0,0) -- (15:2) node[right,font=\scriptsize] {$R$};
+  \node[pt,label={[font=\scriptsize]above:$z$}] at (0.5,0.8) {};
+  \node[font=\scriptsize] at (1.7,1.7) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+\begin{remark*}
+Working on the Riemann sphere, ``$f$ bounded on $\C$'' means that $f(\frac1z)$ is bounded near $z=0$ $\implies$ it has a
+removable singularity there (\cref{n:32}). Thus ``$f$ bounded as $|z|\to\infty$'' means ``$f$ is analytic at infinity'', and
+Liouville $\implies$ the only analytic functions on $\Chat$ are constants.
+\end{remark*}

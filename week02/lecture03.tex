@@ -1,0 +1,338 @@
+% ============================================================
+% Week 2, Lecture 3: Continuity, Domains, Branch Cuts and Analytic Functions
+% Source: handwritten_notes/Scans-Week2.pdf, pp. 1--4, 8
+% Source: handwritten_notes/Scans-Week2.pdf, pp. 5--7, 9--10
+% ============================================================
+\lecture{3}{2}{Continuity, Domains, Branch Cuts and Analytic Functions}
+
+\subsection{Continuous and analytic functions}\label{sec:continuous-analytic}
+
+\begin{minipage}{0.72\textwidth}
+\begin{definition}\label{n:20}\label{def:continuous}
+Let $\Omega\subseteq\C$ and $f\colon\Omega\to\C$. We write
+\[ \lim_{z\to z_0}f(z)=w\qquad(z_0\in\Omega) \]
+if for every sequence $z_n\to z_0$ in $\Omega$ we have $\lim_{n\to\infty}f(z_n)=w$.
+
+We say $f$ is \emph{continuous at $z_0$} if this limit exists (and then necessarily $w=f(z_0)$, taking the
+constant sequence $z_n=z_0$). We say $f$ is \emph{continuous on $\Omega$} if $f$ is continuous at all
+$z_0\in\Omega$.
+\end{definition}
+\end{minipage}\hfill
+\begin{minipage}{0.25\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] plot[smooth cycle,tension=0.7] coordinates {(-1.6,0.3) (-0.6,1.0) (0.8,0.7) (1.6,1.1) (1.4,-0.4) (0.2,-0.7) (-1.2,-0.5)};
+  \node at (0.95,0.5) {$\Omega$};
+  \foreach \r/\a in {0.9/30,0.6/40,0.4/50,0.25/60,0.15/70} \node[circle,fill,inner sep=0.5pt] at ($(-0.2,-0.1)+(\a:\r)$) {};
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (-0.2,-0.1) {};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{lemma}\label{n:21}\label{lem:continuity-algebra}
+Let $f\colon\Omega\to\C$.
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is continuous at $z_0$ $\iff$ $\re f$ and $\im f$ are continuous at $z_0$.
+  \item If $f,g$ are continuous at $z_0$, then $f+g$ is, $fg$ (product) is, and $\frac1f$ is continuous at
+  $z_0$ (if $f(z_0)\ne0$, for $\frac1f$).
+  \item If $g\colon\Omega'\to\Omega$ is continuous and $f\colon\Omega\to\C$ is continuous, then $f\circ g$ is continuous.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Easy, by \cref{n:9}. (ii), (iii) As in real analysis (using \cref{n:10}).
+\end{proof}
+
+\begin{example*}\mbox{}\par\nobreak
+\begin{minipage}{0.62\textwidth}
+$f(z)=z$, $z^n$ ($n\in\N$), $\conj z$, polynomials are all continuous.
+
+$f(z)=\Arg(z)$ is \emph{not} continuous on $\C\setminus\set0$: it is discontinuous on
+$\set{z\in\R \mid z<0}$. Approaching a point of the negative real axis from above, $f(z)\to\pi$; from below,
+$f(z)\to-\pi$.
+\end{minipage}\hfill
+\begin{minipage}{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[axis] (-1.6,0) -- (1.6,0);
+  \draw[axis] (0,-1.2) -- (0,1.3);
+  \draw[very thick] (-1.6,0) -- (0,0);
+  \draw (0,0) -- (40:1.2) node[pt,label={[font=\scriptsize]right:$z=re^{i\theta}$}] {};
+  \draw (0.4,0) arc (0:40:0.4); \node[font=\scriptsize] at (0.55,0.2) {$\theta$};
+  \draw[->] (-0.9,0.9) -- (-0.9,0.1); \node[font=\scriptsize,left] at (-0.9,0.6) {$f(z)\to\pi$};
+  \draw[->] (-0.9,-0.9) -- (-0.9,-0.1); \node[font=\scriptsize,left] at (-0.9,-0.6) {$f(z)\to-\pi$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{lemma}\label{n:22}\label{lem:compact-image}
+Suppose $\Omega\subseteq\C$ is closed and bounded (\emph{bounded}: $\exists M\in\R$ such that $|z|\le M$
+$\forall z\in\Omega$). If $f\colon\Omega\to\C$ is continuous then $f(\Omega)$ is closed and bounded.
+\end{lemma}
+\begin{proof}
+Same as in real analysis. If $f(\Omega)$ is unbounded, pick $z_n\in\Omega$ with $|f(z_n)|\to\infty$.
+Bolzano--Weierstrass (\cref{n:11}) $\implies$ there is a convergent subsequence $z_{n_j}\to z$, and
+$z\in\Omega$ as $\Omega$ is closed (\cref{n:13}). But $f(z_{n_j})\to f(z)$ by continuity, while
+$|f(z_{n_j})|\to\infty$. Contradiction.
+
+Similarly, if $w$ is a limit point of $f(\Omega)$, pick $z_n\in\Omega$ with $f(z_n)\to w$. Bolzano--Weierstrass
+$\implies$ some $z_{n_j}\to z$ converges, with $z\in\Omega$. Continuity $\implies$ $f(z_{n_j})\to f(z)=w$
+$\implies$ $w\in f(\Omega)$ $\implies$ $f(\Omega)$ is closed.
+\end{proof}
+
+\begin{example*}
+\begin{itemize}
+  \item $f(z)=z$ on $\Omega=\C$ is unbounded (i.e.\ $f(\Omega)$ is unbounded). This is OK, as $\Omega$ is
+  unbounded.
+  \item $f(z)=\frac1z$ on $\Omega=\disc01\setminus\set0=\set{z \mid |z|<1,\ z\ne0}$. Here $f(\Omega)$ is
+  unbounded. This is OK as $\Omega$ is not closed ($0$ is a limit point of $\Omega$ but doesn't lie in
+  $\Omega$).
+\end{itemize}
+\end{example*}
+
+\begin{definition}\label{n:23}\label{def:connected}
+An open set $\Omega\subseteq\C$ is \emph{connected} (or \emph{polygonally connected}) if for any
+$z,z'\in\Omega$ there is a polygonal path in $\Omega$ joining them, i.e.\ there exist
+$z=z_1,z_2,z_3,\dots,z_n=z'\in\Omega$ such that the line segments
+\[ [z_j,z_{j+1}]=\set{z=(1-\alpha)z_j+\alpha z_{j+1} \mid \alpha\in[0,1]} \]
+all lie inside $\Omega$.
+
+A connected open subset of $\C$ is called a \emph{domain}.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] plot[smooth cycle,tension=0.7] coordinates {(-3,0.6) (-2.2,1.4) (-0.5,1.0) (1,1.3) (2.6,1.4) (3.2,0.6) (2.2,0.2) (0.6,-0.6) (-1.2,-0.9) (-2.6,-0.5)};
+  \node at (3.45,1.45) {$\Omega$};
+  \coordinate (a) at (-2.3,0.7);
+  \coordinate (b) at (-1.4,-0.4);
+  \coordinate (c) at (0.3,-0.3);
+  \coordinate (d) at (2.6,0.9);
+  \draw (a) -- (b) -- (c) -- (d);
+  \node[pt,label={[font=\scriptsize]above:$z=z_1$}] at (a) {};
+  \node[pt,label={[font=\scriptsize]below:$z_2$}] at (b) {};
+  \node[pt,label={[font=\scriptsize]below:$z_3$}] at (c) {};
+  \node[pt,label={[font=\scriptsize]below:$z_n=z'$}] at (d) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{example*}[Square root]
+Consider ``$f(z)=\sqrt z$'' in $\C$. This is multivalued, so let us take
+\[ f(re^{i\theta})=\sqrt r\,e^{i\theta/2}\qquad\text{for } -\pi<\theta\le\pi. \]
+It satisfies $f(z)^2=(\sqrt re^{i\theta/2})^2=re^{i\theta}=z$, so is ``a square root of $z$''.
+
+\begin{minipage}{0.55\textwidth}
+It is continuous except on
+\[ B=\set{z\in\R \mid z\le0}, \]
+where the value jumps from $i\sqrt r$ to $-i\sqrt r$.
+
+$f(z)$ is a \emph{branch} of $\sqrt z$ on $\C\setminus B$, and $B$ is a \emph{branch cut}. The function
+$g(z)=-f(z)$ is another branch.
+\end{minipage}\hfill
+\begin{minipage}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[axis] (-1.7,0) -- (1.7,0);
+  \draw[axis] (0,-1.3) -- (0,1.3);
+  \draw[decorate,decoration={zigzag,amplitude=1pt,segment length=3pt},thick] (-1.7,0) -- (0,0);
+  \draw[densely dashed,gray] (0,0) circle (1.1);
+  \node[font=\scriptsize] at (1.4,1.0) {$f(z)=\sqrt r e^{i\theta/2}$};
+  \node[pt] at (1.1,0) {};
+  \node[font=\scriptsize,above right] at (1.1,0) {$f(z)=\sqrt r$};
+  \draw[->] (-0.85,0.65) -- (-0.85,0.12); \node[font=\scriptsize,left] at (-0.9,0.5) {$f(z)\to i\sqrt r$};
+  \draw[->] (-0.85,-0.65) -- (-0.85,-0.12); \node[font=\scriptsize,left] at (-0.9,-0.5) {$f(z)\to-i\sqrt r$};
+  \node at (1.5,-1.1) {$\C$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+In general, a \emph{branch cut} $B$ is a curve (or union of curves) such that $\C\setminus B$ is
+connected and there is a continuous function (a \emph{branch}) on $\C\setminus B$ with the desired property.
+
+\paragraph{What does the graph of $w=\sqrt z$ look like?}
+\begin{itemize}
+  \item A surface for $f(z)=\sqrt re^{i\theta/2}$ that has a gap across $B$;
+  \item a second one for $g(z)=-\sqrt re^{i\theta/2}$, with a similar gap.
+\end{itemize}
+These join up over $B$: crossing $B$ on one sheet takes you onto the other sheet. In the picture, each sheet is a copy of
+$\C$ with the cut $B$ in red, and the black arc goes once anticlockwise around $0$. The arc cannot cross $B$ within its own sheet;
+instead it continues on the other sheet (dashed). Going round $0$ twice brings you back to where you started.
+
+\tikzset{
+  sheet/.pic={
+    \fill[accent!7] (-2.7,-0.7) -- (2.0,-0.7) -- (2.9,0.7) -- (-1.8,0.7) -- cycle;
+    \draw[black!55] (-2.7,-0.7) -- (2.0,-0.7) -- (2.9,0.7) -- (-1.8,0.7) -- cycle;
+    \draw[line width=1.6pt,red!70!black] (-2.25,0) -- (0,0);
+    \node[pt,inner sep=0.9pt] at (0,0) {};
+    \draw[thick,-{Stealth[length=2mm]}] plot[domain=-165:165,samples=70] ({1.3*cos(\x)},{0.45*sin(\x)});
+  }}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \pic at (0,2.3) {sheet};
+  \pic at (0,0) {sheet};
+  \node[anchor=west,font=\small] at (3.0,2.3) {$w=f(z)=\sqrt r\,e^{i\theta/2}$};
+  \node[anchor=west,font=\small] at (3.0,0) {$w=g(z)=-\sqrt r\,e^{i\theta/2}$};
+  \foreach \y in {0,2.3} {
+    \node[font=\scriptsize,red!70!black,above] at (-1.9,\y) {$B$};
+    \node[font=\scriptsize,below right] at (0,\y) {$0$};
+  }
+  \draw[dashed,thick,accent,-{Stealth[length=2mm]}] ($(165:1.3 and 0.45)+(0,2.3)$) to[out=200,in=160]
+    node[left,font=\scriptsize,align=right] {cross $B$:\\ $f\to g$} ($(-165:1.3 and 0.45)$);
+  \draw[dashed,thick,accent,-{Stealth[length=2mm]}] ($(165:1.3 and 0.45)$) to[out=20,in=-20]
+    node[right,font=\scriptsize,pos=0.5] {cross $B$: $g\to f$} ($(-165:1.3 and 0.45)+(0,2.3)$);
+\end{tikzpicture}
+\end{center}
+
+\begin{remark*}[Caution]
+There are many valid choices for the branch cut. E.g.\ we could take $B=\set{z\in\R \mid z\ge0}$ with
+\[ f(re^{i\theta})=\sqrt r\,e^{i\theta/2},\qquad 0\le\theta<2\pi. \]
+\end{remark*}
+
+\begin{example*}[Logarithm]
+The logarithm has
+\[ \log(re^{i\theta})=\log r+i\theta+2\pi ik\qquad(k\in\Z). \]
+Each $k\in\Z$ gives a branch of $\log$ on $\C\setminus B$ with $B=\set{z \mid z\in\R,\ z\le0}$:
+\begin{align*}
+  f_0(re^{i\theta})&=\log r+i\theta, && -\pi<\theta\le\pi,\\
+  f_1(re^{i\theta})&=\log r+i\theta+2\pi i, && -\pi<\theta\le\pi,
+\end{align*}
+etc. Solutions of $z=e^w$ (or $w=\log z$) look like infinitely many sheets that join up above $B$ to
+form an ``infinite spiral staircase/corkscrew'': crossing $B$ on the sheet $w=f_k(z)$ takes you to the sheet
+$w=f_{k\pm1}(z)$.
+\end{example*}
+
+Going anticlockwise once around $0$ increases the argument by $2\pi$, so it takes you from the sheet $w=f_k(z)$ up to
+$w=f_{k+1}(z)$ (and clockwise takes you down to $f_{k-1}$):
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \foreach \k/\y in {0/0,1/1.9,2/3.8} {
+    \pic at (0,\y) {sheet};
+    \node[anchor=west,font=\small] at (3.0,\y) {$w=f_{\k}(z)$};
+  }
+  \node[font=\scriptsize,red!70!black,above] at (-1.9,0) {$B$};
+  \foreach \y in {0,1.9}
+    \draw[dashed,thick,accent,-{Stealth[length=2mm]}] ($(165:1.3 and 0.45)+(0,\y)$) to[out=160,in=200]
+      node[left,font=\scriptsize] {cross $B$} ($(-165:1.3 and 0.45)+(0,\y+1.9)$);
+  \node at (0.2,4.75) {$\vdots$};
+  \node at (0.2,-0.85) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}\label{n:24}\label{def:derivative}
+Let $f\colon\Omega\to\C$ with $\Omega$ open. For $z_0\in\Omega$, the \emph{derivative} of $f$ at $z_0$ is
+\[ \Big(\frac{\mathrm d}{\mathrm dz}f\Big)(z_0)=f'(z_0)=\lim_{\substack{z\to z_0\\ z\ne z_0}}\frac{f(z)-f(z_0)}{z-z_0}
+   =\lim_{\substack{h\to0\\ h\ne0}}\frac{f(z_0+h)-f(z_0)}{h}, \]
+if it exists. In this case $f$ is \emph{(complex) differentiable at $z_0$}.
+
+If $f$ is differentiable at all $z_0\in\Omega$, it is \emph{analytic} (also called \emph{holomorphic},
+\emph{complex differentiable}, \emph{regular}). An analytic function on all of $\C$ is \emph{entire}.
+\end{definition}
+
+\begin{example*}
+\begin{itemize}
+  \item $f(z)=z$ is analytic, with $f'(z)=\lim_{w\to z}\frac{w-z}{w-z}=1$.
+  \item $f(z)=\frac1z$ is analytic for $z\ne0$, with
+  \[ f'(z)=\lim_{w\to z}\frac{\frac1w-\frac1z}{w-z}=\lim_{w\to z}\frac{-1}{zw}=-\frac1{z^2}. \]
+  \item $f(z)=\conj z$ is \emph{not} analytic at any $z\in\C$!
+
+  \begin{minipage}{0.7\textwidth}
+  Indeed
+  \[ \frac{f(z+h)-f(z)}{h}=\frac{\conj z+\conj h-\conj z}{h}=\frac{\conj h}{h}. \]
+  This does not have a well-defined limit as $h\to0$ in $\C$: if $h$ is real then
+  $\conj h/h\to1$; if $h$ is imaginary then $\conj h/h\to-1$.
+  \end{minipage}\hfill
+  \begin{minipage}{0.25\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.8]
+    \draw (-1.2,0) -- (1.2,0); \draw (0,-1) -- (0,1);
+    \draw[->,thick] (1,0) -- (0.15,0);
+    \draw[->,thick] (0,0.9) -- (0,0.15);
+    \node[font=\scriptsize] at (0.7,0.25) {$h\in\R$};
+    \node[font=\scriptsize] at (-0.55,0.7) {$h\in i\R$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{itemize}
+\end{example*}
+
+\begin{lemma}\label{n:25}\label{lem:diff-implies-cts}
+$f$ differentiable at $z_0$ $\implies$ $f$ continuous at $z_0$.
+\end{lemma}
+\begin{proof}
+Clear: $f(z)-f(z_0)=\frac{f(z)-f(z_0)}{z-z_0}\cdot(z-z_0)\to f'(z_0)\cdot0=0$ as $z\to z_0$, by \cref{n:10}.
+\end{proof}
+
+\begin{lemma}\label{n:26}\label{lem:diff-rules}
+\begin{enumerate}[label=(\roman*)]
+  \item If $f(z)=c$ is constant, then $f'(z)=0$.
+  \item If $f(z)=z^n$ then $f'(z)=nz^{n-1}$, for all $n\in\N$.
+  \item $\frac{\mathrm d}{\mathrm dz}\big(f(z)+g(z)\big)=f'(z)+g'(z)$, and
+  $\frac{\mathrm d}{\mathrm dz}\big(\lambda f(z)\big)=\lambda f'(z)$ for $\lambda\in\C$.
+  \item The product rule, chain rule and l'H\^opital's rule hold.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+As in real analysis.
+\end{proof}
+
+\begin{example*}
+$z\mapsto cz+d$ ($c,d\in\C$) is analytic (by \cref{n:26}(i),(ii),(iii)), hence $z\mapsto\frac1{cz+d}$ is analytic
+(for $z\ne-d/c$), hence
+\[ z\mapsto\frac{az+b}{cz+d}=\lambda\frac{cz+d}{cz+d}+\frac{\mu}{cz+d}\qquad(\text{for suitable }\lambda,\mu) \]
+is analytic. So \emph{M\"obius maps are analytic} (away from $z=-d/c$).
+\end{example*}
+
+\begin{example*}
+Recall that the M\"obius map $f(z)=\frac{z-i}{z+i}$ maps the upper half-plane $\mathbb H$ bijectively to the
+unit disc $D$ (see \cref{sec:mobius}). Both $f(z)$ and $f^{-1}(z)$ are analytic
+(here $f^{-1}(z)=i\,\frac{1+z}{1-z}$). Thus, by the chain rule, for a function $g\colon D\to\C$,
+\[ g(z)\text{ analytic on }D\iff h(z)=g\Big(\frac{z-i}{z+i}\Big)\text{ is analytic on }\mathbb H. \]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (-1.3,0) -- (1.3,0); \draw (0,-1.3) -- (0,1.3);
+  \fill[pattern=north east lines,pattern color=black!40] (0,0) circle (1);
+  \draw[thick] (0,0) circle (1);
+  \node[bglab] at (0.55,0.55) {$D$};
+  \draw[<-,thick] (1.8,0) -- node[above] {$f$} (3.2,0);
+  \begin{scope}[xshift=5.5cm]
+    \fill[pattern=north east lines,pattern color=black!40] (-1.8,0) rectangle (1.8,1.2);
+    \draw[thick] (-1.8,0) -- (1.8,0);
+    \node at (1.4,0.85) {$\mathbb H$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example*}
+
+\begin{theorem}\label{n:27}\label{thm:zero-derivative}
+Suppose $\Omega$ is a domain, $f\colon\Omega\to\C$ analytic with $f'(z)=0$ for all $z\in\Omega$. Then $f$ is
+constant.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{If $\Omega\supseteq[0,1]$ then $f$ is constant on $[0,1]$.}
+
+  For $t\in[0,1]$ write $f(t)=u(t)+iv(t)$ with $u,v\colon[0,1]\to\R$. Then
+  \[ f'(t)=u'(t)+iv'(t) \]
+  from the definition of the derivative with $h\in\R$; here $u',v'$ are real derivatives (as in real
+  analysis). So $u'(t)=v'(t)=0$ for all $t\in[0,1]$, as $f'(z)=0$ for all $z$. Hence $u,v$ are constant
+  (by real analysis, the mean value theorem).
+
+  \item \emph{If $\Omega\supseteq[a,b]=\set{z=a(1-t)+bt \mid t\in[0,1]}$ for $a,b\in\C$, then $f$ is constant on $[a,b]$.}
+
+  Let $g\colon\C\to\C$ with $g(z)=a(1-z)+bz$, so $g\colon[0,1]\to[a,b]$. Then
+  \[ (f\circ g)'(z)=(b-a)f'(g(z))=0 \quad\text{as } f'(z)=0\ \forall z. \]
+  So $f\circ g$ is constant on $[0,1]$ by (i) $\implies$ $f$ is constant on $[a,b]$.
+  (Strictly, apply (i) to $f\circ g$ on the open set $g^{-1}(\Omega)\supseteq[0,1]$.)
+
+  \item In general, $\Omega$ connected $\implies$ we can join any $z,z'\in\Omega$ by line segments in $\Omega$.
+  By (ii), $f$ is constant on each segment $\implies$ $f(z)=f(z')$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] plot[smooth cycle,tension=0.7] coordinates {(-3,0.4) (-2,1.2) (0,0.9) (2,1.3) (3.2,0.3) (1.5,-0.7) (-0.5,-0.4) (-2.4,-0.6)};
+  \node at (3.1,1.1) {$\Omega$};
+  \draw (-2.3,0.4) -- (-1.5,-0.2) -- (-0.2,0.3) -- (0.8,-0.1) -- (2.2,0.5);
+  \foreach \p in {(-2.3,0.4),(-1.5,-0.2),(-0.2,0.3),(0.8,-0.1),(2.2,0.5)} \node[pt] at \p {};
+  \node[font=\scriptsize,above] at (-2.3,0.4) {$z$};
+  \node[font=\scriptsize,above] at (2.2,0.5) {$z'$};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,258 @@
+% ============================================================
+% Week 9, Lecture 18: Laurent's Theorem, Casorati--Weierstrass and Analytic Continuation
+% Source: handwritten_notes/Scans-Week9.pdf, pp. 11--16
+% ============================================================
+\lecture{18}{9}{Laurent's Theorem, Casorati--Weierstrass and Analytic Continuation}
+
+\begin{recall*}[Taylor's theorem, \cref{n:89}]
+If $f\colon\Omega\to\C$ is analytic and $\disc{z_0}R\subseteq\Omega$, then
+\[ f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k\quad\forall z\in\disc{z_0}R,\qquad\text{with } a_k=\frac{f^{(k)}(z_0)}{k!}. \]
+\end{recall*}
+
+Using the same method we now prove Laurent's theorem, then the Casorati--Weierstrass theorem (about essential singularities) and the
+principle of analytic continuation.
+
+\begin{theorem}[Laurent's Theorem, see \cref{n:63}]\label{n:91}\label{thm:laurent-proof}
+Let $\Omega$ be the annulus $\Omega=\set{z : a<|z-z_0|<b}$ and $f\colon\Omega\to\C$ analytic. Then there are uniquely defined
+coefficients $(a_n)_{n=-\infty}^\infty$ such that
+\[ f(z)=\sum_{n=-\infty}^\infty a_n(z-z_0)^n\qquad\forall z\in\Omega. \]
+\end{theorem}
+\begin{proof}[Proof (sketch)]
+\begin{minipage}[t]{0.55\textwidth}
+It suffices to prove this on the smaller annuli $\Omega'=\set{z : a'<|z-z_0|<b'}$ for all values $a<a'<b'<b$. Fix $z\in\Omega'$. Let 
+$\gamma_0,\gamma_1,\gamma_2$ be the anticlockwise contours shown. Cut the region between them into pieces, each lying in a 
+star domain on which $\frac{f(w)}{w-z}$ is analytic. Then by Cauchy's Integral Formula (\cref{n:57}),
+\[ \begin{aligned}
+f(z)&=\frac1{2\pi i}\oint_{\gamma_0}\frac{f(w)}{w-z}\dd w\redbox[note:laurent-zero]{+\,0}\\
+    &=\frac1{2\pi i}\oint_{\gamma_1}\frac{f(w)}{w-z}\dd w-\frac1{2\pi i}\oint_{\gamma_2}\frac{f(w)}{w-z}\dd w.
+\end{aligned} \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{-20pt}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \def\Rb{2.5} \def\Ra{0.8}
+  \coordinate (z) at (150:1.65);
+  \def\rz{0.42}
+  % radial cuts
+  \foreach \t in {30,90,210,270,330}
+    \draw[black!55] (\t:\Ra) -- (\t:\Rb);
+  \draw[black!55] (150:\Ra) -- ($(z)+(150:-\rz)$);
+  \draw[black!55] ($(z)+(150:\rz)$) -- (150:\Rb);
+  % contours
+  \draw[thick,midarrow=0.18] (0,0) circle (\Rb);
+  \draw[thick,midarrow=0.18] (0,0) circle (\Ra);
+  \draw[thick,midarrow=0.27] (z) circle (\rz);
+  \node[pt] at (z) {}; \node[font=\scriptsize,below] at (z) {$z$};
+  \node[font=\small] at (69:2.8) {$\gamma_1$};
+  \node[font=\small] at ($(z)+(92:0.66)$) {$\gamma_0$};
+  \node[font=\small] at (45:1.12) {$\gamma_2$};
+  % centre and radii
+  \node[pt] at (0,0) {}; \node[font=\scriptsize,below left] at (0,0) {$z_0$};
+  \draw[thin] (0,0) -- node[font=\scriptsize,above right,pos=0.45,inner sep=0.5pt] {$a'$} (-35:\Ra);
+  \draw[thin] (0,0) -- node[font=\scriptsize,above,pos=0.8] {$b'$} (8:\Rb);
+  % each piece is traversed anticlockwise
+  \foreach \t in {0,60,120,180,240,300}
+    \draw[black!60,-{Stealth[length=1.4mm]}] ($(\t:1.75)+(40:0.22)$) arc[start angle=40,end angle=340,radius=0.22];
+\end{tikzpicture}
+\end{minipage}
+
+\begin{mynote}[The $+\,0$ above]
+\phantomsection\label{note:laurent-zero}%
+The $0$ is the sum of $\frac1{2\pi i}\oint\frac{f(w)}{w-z}\dd w$ around all the pieces marked with an arrow, each traversed anticlockwise.
+Each piece is a closed contour in a star domain where $\frac{f(w)}{w-z}$ is analytic, so Cauchy's theorem for star domains (\cref{n:54}) says each of
+these integrals is $0$. When we add them up, every cut is traversed once in each direction and cancels, leaving
+$\oint_{\gamma_1}-\oint_{\gamma_2}-\oint_{\gamma_0}$ (the pieces go clockwise round $\gamma_2$ and $\gamma_0$). So this is $0$, which
+rearranges to the formula above.
+\end{mynote}
+
+As in the proof of Taylor's theorem (\cref{n:89}), using $\abs{\frac{z-z_0}{w-z_0}}<1$ for $w$ on $\gamma_1$,
+\[ \frac1{2\pi i}\oint_{\gamma_1}\frac{f(w)}{w-z}\dd w=\sum_{n=0}^\infty a_n(z-z_0)^n,\qquad a_n=\frac1{2\pi i}\oint_{\gamma_1}\frac{f(w)}{(w-z_0)^{n+1}}\dd w. \]
+Similarly, using $\abs{\frac{w-z_0}{z-z_0}}<1$ for $w$ on $\gamma_2$ to expand
+\[ -\frac1{w-z}=\frac1{(z-z_0)-(w-z_0)}=\frac1{z-z_0}\left(\frac1{1-\frac{w-z_0}{z-z_0}}\right)=\sum_{k=0}^\infty\frac{(w-z_0)^k}{(z-z_0)^{k+1}} \]
+as a geometric series (which again converges uniformly for $w\in\operatorname{Image}(\gamma_2)$), and integrating term by term (with $n=-k-1$),
+\[ -\frac1{2\pi i}\oint_{\gamma_2}\frac{f(w)}{w-z}\dd w=\sum_{n=-\infty}^{-1}a_n(z-z_0)^n,\qquad a_n=\frac1{2\pi i}\oint_{\gamma_2}\frac{f(w)}{(w-z_0)^{n+1}}\dd w. \]
+Adding the two gives the Laurent expansion of $f(z)$.
+\end{proof}
+
+\begin{theorem}[Casorati--Weierstrass Theorem]\label{n:92}\label{thm:casorati-weierstrass}
+Let $\Omega\subseteq\C$ be open, $z_0\in\Omega$, and $f\colon\Omega\setminus\set{z_0}\to\C$ analytic with an essential singularity at
+$z_0$. Then for any $\alpha\in\C$ there is a sequence $z_n\in\Omega\setminus\set{z_0}$ ($n=1,2,\ldots$) with
+\[ z_n\to z_0\quad\text{and}\quad f(z_n)\to\alpha. \]
+\end{theorem}
+
+\begin{example*}
+$f(z)=\sin\big(\frac1z\big)$ has an essential singularity at $z=0$; its Laurent series is
+\[ \frac1z-\frac1{3!\,z^3}+\frac1{5!\,z^5}-\cdots \]
+(infinitely many negative powers, \cref{n:66}).
+\begin{itemize}
+  \item If $z_n=\frac1{n\pi}$, then $f(z_n)=\sin(n\pi)=0\to0$ as $n\to\infty$.
+  \item If $z_n=\frac1{2n\pi+\frac\pi2}$, then $f(z_n)=\sin\big(2n\pi+\frac\pi2\big)=1\to1$ as $n\to\infty$.
+  \item Off the real axis $\sin$ is not stuck in $[-1,1]$: if $z_n=\frac in$, then $f(z_n)=\sin(-in)=-i\sinh n$, so $|f(z_n)|\to\infty$.
+\end{itemize}
+\end{example*}
+
+\begin{remark*}
+If $z_0$ is instead a pole, then $|f(z_n)|\to\infty$ for \emph{any} sequence $z_n\to z_0$. The theorem says that at an essential
+singularity $f(z)$ is very chaotic: you can find sequences $z_n\to z_0$ with $f(z_n)\to0$, $f(z_n)\to132+17i$, $f(z_n)$ not converging,
+$|f(z_n)|\to\infty$, etc.
+\end{remark*}
+
+\begin{mynote}[Quantifiers]
+The theorem says
+\[ \forall\alpha\in\C\ \ \forall\eps>0\ \ \forall\delta>0\ \ \exists z:\ 0<|z-z_0|<\delta\ \text{ and }\ |f(z)-\alpha|<\eps. \]
+It is $\forall\delta$, not $\exists\delta$: with $\exists\delta$ we could take $\delta$ huge, and it would only say $f$ gets close to $\alpha$
+\emph{somewhere}. The point is that however small the disc around $z_0$, $f$ still gets within $\eps$ of $\alpha$ inside it. Negating gives
+the first line of the proof.
+\end{mynote}
+
+\begin{proof}
+\begin{minipage}[t]{0.74\textwidth}
+Suppose not. Then there exist $\alpha\in\C$, $\eps>0$ and $\delta>0$ such that
+\[ 0<|z-z_0|<\delta\implies|f(z)-\alpha|\ge\eps. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{-4pt}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] (0,0) circle (1);
+  \node[opt] at (0,0) {}; \node[font=\scriptsize,below] at (0,0) {$z_0$};
+  \draw (0,0) -- node[font=\scriptsize,above] {$\delta$} (30:1);
+  \node[pt] at (-0.45,0.4) {}; \node[font=\scriptsize,left] at (-0.45,0.4) {$z$};
+\end{tikzpicture}
+\end{minipage}
+Let
+\[ g(z)=\frac1{f(z)-\alpha}. \]
+Then $g$ is analytic and $|g(z)|\le\frac1\eps$ for $z\in D^*_{z_0,\delta}=\set{z : 0<|z-z_0|<\delta}$.
+The removable singularity theorem (\cref{n:32}) $\implies$ there is an analytic $h\colon\disc{z_0}\delta\to\C$ such that
+\[ h(z)=g(z)=\frac1{f(z)-\alpha}\qquad\text{for } z\ne z_0. \]
+Taylor's theorem (\cref{n:89}) $\implies$ $h(z)=(z-z_0)^kq(z)$ for some $k\ge0$ ($k=\operatorname{ord}_{z_0}h$, \cref{n:81}) and $q(z)$
+analytic on $\disc{z_0}\delta$ with $q(z_0)\ne0$. Then
+\[ f(z)=\alpha+\frac1{h(z)}=\alpha+(z-z_0)^{-k}\frac1{q(z)},\qquad\text{with }\frac1{q(z)}\text{ analytic in a disc around } z_0. \]
+\begin{itemize}
+  \item If $k=0$ $\implies$ $f(z)$ has a removable singularity;
+  \item If $k>0$ $\implies$ $f(z)$ has a pole of order $k$.
+\end{itemize}
+Either way this contradicts $z_0$ being an essential singularity.
+\end{proof}
+
+\begin{theorem}[Isolated zeroes]\label{n:93}\label{thm:isolated-zeroes}
+Let $\Omega\subseteq\C$ be a domain and $f\colon\Omega\to\C$ analytic. Suppose $\omega_\infty\in\Omega$ and $\omega_n\in\Omega\setminus\set{\omega_\infty}$
+is a sequence with $\omega_n\to \omega_\infty$ as $n\to\infty$. If $f(\omega_n)=0$ for all $n>0$, then
+\[ f(z)=0\qquad\forall z\in\Omega. \]
+\end{theorem}
+
+Taking the contrapositive: if $f$ is not identically zero, then its zeroes cannot accumulate at any point of $\Omega$. So each zero sits
+alone in some small disc containing no other zero, i.e.\ the zeroes are \emph{isolated}.
+
+\begin{corollary}[Principle of Analytic Continuation, see \cref{n:34}]\label{n:94}\label{thm:analytic-continuation-proof}
+Let $\Omega\subseteq\C$ be a domain and $f,g\colon\Omega\to\C$ analytic. Suppose $f(z)=g(z)$ for $z\in S\subseteq\Omega$, where $S$ contains
+distinct points $\omega_1,\omega_2,\omega_3,\ldots$ with $\omega_n\to \omega_\infty\in S$. Then $f(z)=g(z)$ for all $z\in\Omega$.
+\end{corollary}
+\begin{proof}
+Apply \cref{n:93} to $h(z)=f(z)-g(z)$. Since $h(w_n)=0$ for all $n$, we have $h(z)=0$ everywhere.
+\end{proof}
+
+\begin{example*}
+\begin{minipage}[t]{0.72\textwidth}
+Consider $f(x)=\sqrt x$ for $x\in\R$, $x>0$. Can it be extended to an analytic function $f\colon\C\to\C$ (or $\C\setminus\set0\to\C$)?
+
+No! The function
+\[ f(z)=\text{``}\sqrt z\text{''},\qquad f(re^{i\theta})=\sqrt r\,e^{i\theta/2}\quad\text{for } -\pi<\theta<\pi, \]
+is analytic on $\C\setminus B$, where $B=\set{x\in\R : x\le0}$. \Cref{n:94} $\implies$ this is the \emph{only} analytic function on
+$\C\setminus B$ that agrees with $f$ on $x>0$. And this $f$ does not extend to a continuous function on $\C$ (or $\C\setminus\set0$)
+as it could not be continuous on $B\setminus\set0$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\textwidth}
+\vspace{-2pt}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axis] (-1.6,0) -- (1.6,0);
+  \draw[axis] (0,-1.3) -- (0,1.3);
+  \draw[line width=1.6pt,accent] (-1.6,0) -- (0,0);
+  \node[opt] at (0,0) {};
+  \node[font=\scriptsize,above] at (-0.9,0) {$B$};
+  \node[font=\small] at (1.1,1.0) {$\C$};
+\end{tikzpicture}
+\end{minipage}
+\end{example*}
+
+\begin{proof}[Proof of \cref{n:93}]
+\mbox{}\par\nobreak
+\begin{minipage}[t]{0.66\textwidth}
+Let $r>0$ be such that $\disc{\omega_\infty}r\subseteq\Omega$.
+
+\begin{claim}{1}
+$f(z)=0$ for all $z\in\disc{\omega_\infty}r$.
+\end{claim}
+
+\claimproof{1}Taylor's theorem (\cref{n:89}) $\implies$ $f(z)=\sum_{k=0}^\infty a_k(z-\omega_\infty)^k$ on $\disc{\omega_\infty}r$. Since $f$
+is not identically zero, there exists a minimal $n$ with $a_n\ne0$, so $f(z)=(z-\omega_\infty)^nh(z)$, where
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\vspace{-6pt}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick,fill=accent!6] plot[smooth cycle,tension=0.7] coordinates
+    {(-2.3,0.2) (-1.6,1.3) (-0.3,1.1) (0.6,0.4) (1.4,1.2) (2.1,0.8) (1.6,-0.3) (0.8,-1.2) (-0.4,-0.6) (-1.6,-1.1)};
+  \draw (-1.4,0.1) circle (0.6);
+  \node[pt] at (-1.4,0.1) {}; \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (-1.36,0.17) {$\omega_\infty$};
+  \foreach \i/\r in {1/0.5,2/0.4,3/0.32,4/0.25,5/0.2,6/0.16}
+    \node[circle,fill,inner sep=0.45pt] at ($(-1.4,0.1)+({100+35*\i}:\r)$) {};
+  \node[font=\scriptsize,anchor=south,inner sep=1pt] (wn) at (-1.25,0.78) {$\omega_n$};
+  \draw[black!50,very thin] (wn.south) -- (-1.7,0.47);
+  \draw[black!60] (-1.4,0.1) -- (0.2,0.0) -- (1.5,0.75);
+  \node[pt] at (1.5,0.75) {}; \node[font=\scriptsize,below] at (1.5,0.75) {$z$};
+  \node[font=\small] at (2.45,1.3) {$\Omega$};
+\end{tikzpicture}
+\end{minipage}
+\[ h(z)=\sum_{k=0}^\infty a_{k+n}(z-\omega_\infty)^k \]
+is analytic on $\disc{\omega_\infty}r$ (\cref{n:88}) with $h(\omega_\infty)=a_n\ne0$. But then $h(z)\ne0$ for all $z$ sufficiently close to $\omega_\infty$
+by continuity of $h$, so
+\[ f(z)=(z-\omega_\infty)^nh(z)\ne0\quad\text{for } z\ne \omega_\infty\text{ close to } \omega_\infty, \]
+contradicting $f(\omega_n)=0$, $\omega_n\to \omega_\infty$, $\omega_n\ne \omega_\infty$ (as eventually this sequence would land inside this small disc 
+around $\omega_{\infty}$ where $h(z)\neq0$).
+Hence no such $n$ exists, i.e.\ $a_k=0$ for all $k$, and $f(z)=0$ for all $z\in\disc{\omega_\infty}r$.\claimdone
+
+Let $U\subseteq\Omega$ be the set of points $\omega$ such that $f(z)=0$ for all $z\in\disc\omega R$, for some $R>0$. By Claim 1,
+$\omega_\infty\in U$.
+
+\begin{claim}{2}
+$U=\Omega$.
+\end{claim}
+
+\claimproof{2}$U$ is clearly open. Now first consider Claim 3.
+
+\begin{subclaim}
+\begin{minipage}[t]{0.63\linewidth}
+\begin{claim}{3}
+Suppose $z_1\in U$, $z_2\in\Omega$, and the line segment
+\[ [z_1,z_2]=\set{z_1(1-t)+z_2t : 0\le t\le1} \]
+lies in $\Omega$. Then $z_2\in U$.
+\end{claim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{2pt}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \pgfmathsetseed{2024}
+  \draw[thick,decorate,decoration={random steps,segment length=5pt,amplitude=1.2pt},fill=accent!6]
+    plot[smooth cycle,tension=0.8] coordinates {(-1.3,0.2) (-0.6,0.9) (0.5,0.8) (1.0,0.2) (0.4,-0.5) (-0.8,-0.5)};
+  \node[font=\small] at (-1.45,0.85) {$U$};
+  \draw (-0.6,0.1) -- (2.2,-0.6);
+  \node[pt] at (-0.6,0.1) {}; \node[font=\scriptsize,below] at (-0.6,0.1) {$z_1$};
+  \node[pt] at (2.2,-0.6) {}; \node[font=\scriptsize,below] at (2.2,-0.6) {$z_2$};
+  \node[pt] at (0.85,-0.26) {}; \node[font=\scriptsize,anchor=north west,inner sep=1pt] at (0.9,-0.34) {$z_3$};
+\end{tikzpicture}
+\end{minipage}
+
+\claimproof{3}If $z_2\notin U$, then the following infimum,
+\[ t_0=\inf\set{t\in[0,1] : z_1(1-t)+z_2t\notin U}\quad\text{and}\quad z_3=z_1(1-t_0)+z_2t_0 \]
+(``the first point on the boundary of $U$'') exists. Now taking a sequence $\omega_n$ along $[z_1, z_2]\subset U$ with increasing $t$, we have a sequence
+$\omega_n\rightarrow z_3$ where $f(\omega_n) = 0$ for all n. Then Claim 1 $\implies$
+$z_3\in U$, a contradiction to $t_0$ being the infimum. Hence $z_2\in U$.\claimdone
+\end{subclaim}
+
+Finally, $\Omega$ is connected, so we can connect $\omega_\infty$ to any $z\in\Omega$ by a path made of finitely many line segments in $\Omega$. 
+Applying Claim 3 to each segment in turn gives $z\in U$. So $U=\Omega$, proving Claim 2, and $f(z)=0$ for all $z\in\Omega$.
+\end{proof}

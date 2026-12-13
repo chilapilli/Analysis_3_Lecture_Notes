@@ -1,0 +1,227 @@
+% ============================================================
+% Week 2, Lecture 4: Power Series, Exponential, Logarithm and Taylor's Theorem
+% Source: handwritten_notes/Scans-Week2.pdf, pp. 5--7, 9--10
+% Source: handwritten_notes/Scans-Week2.pdf, pp. 11--16
+% ============================================================
+\lecture{4}{2}{Power Series, Exponential, Logarithm and Taylor's Theorem}
+
+\subsection{Taylor series}\label{sec:power-series}
+
+\begin{recall*}
+For $a_k\in\C$ ($k\in\N$), $\sum_{k=1}^\infty a_k$ \emph{converges} if the sequence $S_n=\sum_{k=1}^na_k$ converges
+as $n\to\infty$; we then write $\sum_{k=1}^\infty a_k=\lim_{n\to\infty}S_n$. (This is equivalent to
+$\sum\re a_k$ and $\sum\im a_k$ converging, by \cref{n:9}.)
+\end{recall*}
+
+\paragraph{Basic properties.} (see Analysis 2).
+\begin{enumerate}[label=\arabic*)]
+  \item $\sum a_k$ converges $\implies$ $a_k\to0$ as $k\to\infty$.
+  \item $\sum a_k$, $\sum b_k$ converge $\implies$ $\sum(\lambda a_k+\mu b_k)$ converges to
+  $\lambda\sum a_k+\mu\sum b_k$, for any $\lambda,\mu\in\C$.
+  \item $\sum a_k$ \emph{converges absolutely} if $\sum|a_k|$ converges. Absolute convergence implies
+  convergence, and allows interchanging the order of the terms in the sum.
+  \item If $0\le b_k\le a_k$ and $\sum a_k$ converges then $\sum b_k$ converges (\emph{comparison test}).
+  \item If $\abs{\frac{a_{k+1}}{a_k}}\to\ell$ (\emph{ratio test}) or $|a_k|^{1/k}\to\ell$ (\emph{root test}), then
+  $\sum a_k$ converges if $\ell<1$ and diverges if $\ell>1$.
+\end{enumerate}
+
+\begin{example*}
+$\sum_{k=0}^\infty z^k$ converges $\iff$ $|z|<1$ (by 5) and 1)). Its limit is
+\[ \lim_{n\to\infty}(1+z+\cdots+z^n)=\lim_{n\to\infty}\frac{z^{n+1}-1}{z-1}=\frac1{1-z}. \]
+\end{example*}
+
+\begin{definition}\label{n:28}\label{def:power-series}
+A \emph{power series} at $z_0\in\C$ is a function of the form
+\[ f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k,\qquad a_k\in\C. \]
+Its \emph{radius of convergence} is
+\[ R=\sup\Big\{r\ge0 \,\Big|\, \sum|a_k|r^k\text{ converges}\Big\}. \]
+($R$ could be $\infty$.)
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[accent!7] (0,0) circle (1.4);
+  \draw[dashed,thick] (0,0) circle (1.4);
+  \node[pt] at (0,0) {}; \node[font=\scriptsize,below] at (0,-0.05) {$z_0$};
+  \draw[semithick,-{Stealth[length=1.8mm]}] (0,0) -- (55:1.4) node[midway,left,font=\scriptsize] {$R$};
+  \node[font=\scriptsize] at (0,-0.75) {abs.\ conv.};
+  \node[font=\scriptsize] at (2.6,0.9) {divergence};
+  \node[font=\scriptsize,anchor=west] at (1.75,-1.4) {unknown on $|z-z_0|=R$};
+  \draw[->,gray] (1.85,-1.25) -- (-30:1.43);
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{n:29}\label{lem:radius-convergence}
+A power series converges absolutely for all $z$ with $|z-z_0|<R$, and diverges for all $z$ with $|z-z_0|>R$.
+\end{lemma}
+\begin{proof}
+Analysis 2 / exercise.
+\addednote{If $|z-z_0|<r<R$ with $\sum|a_k|r^k<\infty$, compare $|a_k||z-z_0|^k\le|a_k|r^k$. If $|z-z_0|>R$ and
+$\sum a_k(z-z_0)^k$ converged, then $a_k(z-z_0)^k\to0$, so $|a_k||z-z_0|^k\le M$, and then for $R<r<|z-z_0|$,
+$\sum|a_k|r^k\le M\sum(r/|z-z_0|)^k<\infty$, contradicting the definition of $R$.}
+\end{proof}
+
+\begin{theorem}\label{n:30}\label{thm:power-series-analytic}
+Suppose $f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k$ has radius of convergence $R$. Then
+\begin{enumerate}[label=(\roman*)]
+  \item $f(z)$ is analytic on $\disc{z_0}R$;
+  \item $f'(z)=\sum_{k=1}^\infty a_kk(z-z_0)^{k-1}$ on $\disc{z_0}R$, with the same radius of convergence.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Analysis 2 / later in the course.
+\end{proof}
+
+\begin{example*}[The exponential function]
+\phantomsection\label{ex:exp}%
+Consider $\exp(z)=\sum_{k=0}^\infty\frac1{k!}z^k$.
+\begin{enumerate}[label=(\roman*)]
+  \item Ratio test: $\abs{\dfrac{z^{k+1}/(k+1)!}{z^k/k!}}=\dfrac{|z|}{k+1}\to0$ as $k\to\infty$ $\implies$ $R=\infty$.
+  So $\exp(z)$ is entire (\cref{n:30}).
+  \item $\frac{\mathrm d}{\mathrm dz}\exp(z)=\exp(z)$ (\cref{n:30}).
+  \item $\exp(0)=1$.
+  \item \emph{Claim:} $\exp(w+z)=\exp(w)\exp(z)$.
+
+  Fix $\rho\in\C$. Then
+  \[ \frac{\mathrm d}{\mathrm dz}\big(\exp(\rho-z)\exp(z)\big)=-\exp(\rho-z)\exp(z)+\exp(\rho-z)\exp(z)=0, \]
+  so $\exp(\rho-z)\exp(z)=c$ is constant (\cref{n:27}). At $z=0$ we get $\exp(\rho)\cdot1=c$. Hence
+  $\exp(\rho-z)\exp(z)=\exp(\rho)$ for all $z,\rho$. Put $\rho=w+z$ $\implies$ claim.
+  \item $\exp(z)\exp(-z)=\exp(0)=1$ (by (iii), (iv)). So $\exp(z)\ne0$ for all $z$.
+  \item The power series for $\cos z$ and $\sin z$ also have $R=\infty$, and satisfy
+  \[ \cos z+i\sin z=\exp(iz). \]
+  \addednote{Compare the series term by term: $\cos z=\sum_{k\ge0}\frac{(-1)^kz^{2k}}{(2k)!}$,
+  $\sin z=\sum_{k\ge0}\frac{(-1)^kz^{2k+1}}{(2k+1)!}$, and $i^{2k}=(-1)^k$, $i^{2k+1}=i(-1)^k$.}
+  In particular,
+  \[ \exp(r+i\theta)=\exp(r)\exp(i\theta)=e^r(\cos\theta+i\sin\theta),\qquad r,\theta\in\R. \]
+\end{enumerate}
+This proves \cref{n:6}.
+\end{example*}
+
+\begin{example*}[The logarithm]
+Consider
+\[ \mathcal L(z+1)=f(z)=\sum_{k=1}^\infty\frac{(-1)^{k-1}}{k}z^k. \]
+\begin{enumerate}[label=(\roman*)]
+  \item Root test: $\sqrt[k]{|z|^k/k}=|z|/\sqrt[k]k\to|z|$, so $R=1$ $\implies$ $f(z)$ is analytic for $|z|<1$.
+  \item $f'(z)=\sum_{k=1}^\infty(-1)^{k-1}z^{k-1}=\dfrac1{1+z}$ for $|z|<1$.
+  \item So $\mathcal L(z)$ is analytic on $\disc11$ with $\mathcal L'(z)=\frac1z$.
+  \item \emph{Claim:} $\mathcal L(re^{i\theta})=\log r+i\theta$ for $z=re^{i\theta}\in\disc11$ ($-\tfrac\pi2<\theta<\tfrac\pi2$).
+
+  \begin{minipage}{0.75\textwidth}
+  Take $g(z)=z\cdot\exp(-\mathcal L(z))$, analytic on $\disc11$. Then
+  \begin{align*}
+    g'(z)&=\exp(-\mathcal L(z))-z\,\mathcal L'(z)\exp(-\mathcal L(z))\\
+         &=\exp(-\mathcal L(z))\Big(1-z\cdot\frac1z\Big)=0\implies g(z)\text{ constant}.
+  \end{align*}
+  At $z=1$, $g(1)=1\cdot\exp(-\mathcal L(1))=1\cdot\exp(0)=1$. So $g(z)=1$, and $\exp(\mathcal L(z))=z$. Hence
+  \[ \mathcal L(z)=\log r+i\theta+2\pi ik_z\qquad(-\tfrac\pi2<\theta<\tfrac\pi2) \]
+  for some $k_z\in\Z$. At $z=1$, $\mathcal L(1)=0$, so $k_z=0$ for $z=1$; and $k_z=0$ for all $z\in\disc11$ by
+  continuity (an integer-valued continuous function on a domain is constant).
+  \end{minipage}\hfill
+  \begin{minipage}{0.22\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.75]
+    \draw[axis] (-0.5,0) -- (2.4,0);
+    \draw[axis] (0,-1.3) -- (0,1.3);
+    \draw[thick] (1,0) circle (1);
+    \node[pt,label={[font=\scriptsize]below:$1$}] at (1,0) {};
+  \end{tikzpicture}
+  \end{minipage}
+
+  \item $\Log(z)=\log r+i\theta$ for $z=re^{i\theta}$ ($-\pi<\theta<\pi$) defines an analytic function on
+  $\C\setminus B$, $B=\set{z\in\R \mid z\le0}$. Indeed, for $z_0=r_0e^{i\theta_0}\in\C\setminus B$,
+  \[ \Log z-\Log z_0=\log\frac r{r_0}+i(\theta-\theta_0)=\mathcal L\Big(\frac z{z_0}\Big) \]
+  is analytic for $z\in\disc{z_0}\eps$ (some $\eps>0$) $\implies$ $\Log z$ is analytic on $\disc{z_0}\eps$, for every
+  $z_0\in\C\setminus B$. \addednote{Moreover $\Log'(z)=\frac1{z_0}\mathcal L'(z/z_0)=\frac1z$.}
+\end{enumerate}
+\end{example*}
+
+\begin{remark*}
+It follows that $\sqrt z=\exp(\tfrac12\Log(z))$ is analytic on $\C\setminus B$, and similarly for
+$z^\alpha=\exp(\alpha\Log z)$ for $\alpha\in\C$ (this is the \emph{definition} of $z^\alpha$).
+\end{remark*}
+
+\begin{theorem}[Taylor's Theorem]\label{n:31}\label{thm:taylor}
+Let $\Omega\subseteq\C$ be a domain and $f\colon\Omega\to\C$ analytic. Let $z_0\in\Omega$ and $R>0$ such that
+$\disc{z_0}R\subseteq\Omega$. Then there exist $a_0,a_1,a_2,\ldots\in\C$
+such that
+\[ f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k\qquad\forall z\in\disc{z_0}R. \]
+Moreover $f^{(n)}(z_0)=n!\,a_n$, so the $a_n$ are uniquely determined by $f$ and $z_0$.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] plot[smooth cycle,tension=0.7] coordinates {(-2,0) (-1.3,1.2) (0.5,1.0) (2.4,1.2) (3.4,0.2) (2.0,-0.8) (0,-1.1) (-1.5,-1.0)};
+  \node at (3.3,1.0) {$\Omega$};
+  \draw (-0.6,0) circle (0.9);
+  \node[pt,label={[font=\scriptsize]below:$z_0$}] at (-0.6,0) {};
+  \draw[->] (-0.6,0) -- ++(50:0.9) node[midway,left,font=\scriptsize] {$R$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Later in the course (\cref{thm:taylor-proof}).
+\end{proof}
+
+\begin{corollary}[Removable Singularity Theorem]\label{n:32}\label{cor:removable-singularity}
+Let $z_0\in\C$, $\Omega=\disc{z_0}\eps$ for some $\eps>0$. Suppose
+$f\colon\Omega\setminus\set{z_0}\to\C$ is analytic. If $f$ is bounded on $\Omega\setminus\set{z_0}$, then it extends
+uniquely to an analytic function on all of $\Omega$.
+\end{corollary}
+\begin{proof}
+Say $|f(z)|\le M$ for all $z\in\Omega\setminus\set{z_0}$. Define
+\[ h(z)=\begin{cases}(z-z_0)^2f(z) & z\ne z_0,\ z\in\Omega,\\ 0 & z=z_0.\end{cases} \]
+Then $h(z)$ is analytic for $z\ne z_0$, and
+\[ \abs{\frac{h(z)-h(z_0)}{z-z_0}}\le\abs{\frac{M(z-z_0)^2}{z-z_0}}=M|z-z_0|\to0\quad\text{as } z\to z_0
+   \implies h \text{ is differentiable at } z_0 \text{ with } h'(z_0)=0. \]
+By \cref{n:31}, $h(z)=\sum_{k=0}^\infty a_k(z-z_0)^k$ on $\Omega$, and $a_0=h(z_0)=0$, $a_1=h'(z_0)=0$. Then
+\[ g(z)=\sum_{k=2}^\infty a_k(z-z_0)^{k-2}=\sum_{k=0}^\infty a_{k+2}(z-z_0)^k \]
+is the desired extension of $f(z)$ to $\Omega$ (it is analytic by \cref{n:30}, and equals $h(z)/(z-z_0)^2=f(z)$
+for $z\ne z_0$). Uniqueness: an extension must be continuous at $z_0$, so its value there is
+$\lim_{z\to z_0}f(z)$.
+\end{proof}
+
+\begin{definition}\label{n:33}\label{def:pole}
+Let $\Omega\subseteq\C$ be open, $z_0\in\Omega$ and $f\colon\Omega\setminus\set{z_0}\to\C$ analytic. We say $f$ has a
+\emph{pole at $z_0$ of order $n$} (with $n\in\N$) if
+\begin{enumerate}[label=(\roman*)]
+  \item $z_0$ is not a removable singularity, and
+  \item $(z-z_0)^nf(z)$ has a removable singularity, and $n\in\N$ is the smallest such.
+\end{enumerate}
+A pole of order $1$ is called a \emph{simple pole}. $f$ has an \emph{essential singularity} at $z_0$ if $z_0$ is
+neither removable nor a pole.
+\end{definition}
+
+\begin{remark*}
+$f(z)$ has a pole of order $n$ at $z_0$ if and only if it has an expression of the form
+\[ f(z)=\sum_{k=-n}^\infty a_k(z-z_0)^k\qquad\text{with } a_{-n}\ne0. \]
+\end{remark*}
+
+\begin{example*}
+\begin{itemize}
+  \item $f(z)=\frac1{z^n}$ has a pole of order $n$ at $z=0$.
+  \item $f(z)=\frac{\sin z}{z}$ has a removable singularity at $z=0$.
+  \item $f(z)=e^{1/z}$ has an essential singularity at $z=0$: $z^ne^{1/z}$ is not bounded near $0$ for any $n$.
+  \addednote{E.g.\ for $z=1/x$ with $x\to+\infty$ real, $z^ne^{1/z}=e^x/x^n\to\infty$.}
+\end{itemize}
+\end{example*}
+
+\begin{theorem}[Principle of Analytic Continuation]\label{n:34}\label{thm:analytic-continuation}
+Let $\Omega\subseteq\C$ be a domain and $f,g\colon\Omega\to\C$ analytic. Suppose $f(z)=g(z)$ for $z\in S\subseteq\Omega$,
+where $S$ contains a sequence $(z_n)_{n=1}^\infty$ of distinct points with $z_n\to z_\infty\in S$ (e.g.\ $S$ an
+interval or a disc). Then $f(z)=g(z)$ for all $z\in\Omega$.
+\end{theorem}
+\begin{proof}
+Later (\cref{thm:analytic-continuation-proof}).
+\end{proof}
+
+\begin{example*}
+Consider $f\colon\R\to\R$, $f(x)=x$. Then $g\colon\C\to\C$, $g(z)=z$ is the \emph{only} analytic function that
+agrees with $f$ on $\R$.
+\end{example*}
+
+\begin{example*}
+Let $f\colon\R_{>0}\to\R$, $f(x)=\log(x)$. Then
+\[ g\colon\C\setminus B\to\C,\qquad g(re^{i\theta})=\log r+i\theta\quad(-\pi<\theta<\pi) \]
+is the \emph{only} analytic function on $\C\setminus B$ that agrees with $f$ on $\R_{>0}$. In particular, there is
+\emph{no} analytic function $h\colon\C\setminus\set0\to\C$ that agrees with $\log x$ on $\R_{>0}$.
+\addednote{Such an $h$ would equal $\Log$ on $\C\setminus B$ by \cref{n:34}, but $\Log$ has no continuous extension
+across the negative real axis.}
+\end{example*}

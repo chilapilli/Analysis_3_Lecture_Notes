@@ -1,0 +1,219 @@
+% ============================================================
+% Week 9, Lecture 17: Uniform Limits and Taylor's Theorem
+% Source: handwritten_notes/Scans-Week9.pdf, pp. 2--10
+% ============================================================
+\lecture{17}{9}{Uniform Limits and Taylor's Theorem}
+
+\paragraph{Main theory.} In a star domain $\Omega$, for $f\colon\Omega\to\C$ continuous, we have the following implications.
+
+\begin{center}
+\begin{tikzpicture}[
+    stmt/.style={font=\small,align=center},
+    imp/.style={double,double distance=2pt,-{Implies[]},thick,shorten <=3pt,shorten >=3pt},
+    lab/.style={font=\scriptsize,align=center,text=black!75}]
+  \node[stmt] (T) at (0,4) {$\displaystyle\int_\gamma f=0$ for all\\ triangular $\gamma$};
+  \node[stmt] (C) at (9,4) {$\displaystyle\int_\gamma f=0$ for all\\ closed $\gamma$};
+  \node[stmt] (A) at (0,0) {$f$ analytic};
+  \node[stmt] (F) at (9,0) {$\exists$ antiderivative $F$};
+  \node[stmt] (P) at (0,-3.3) {$\forall z_0$: $f(z)=\sum a_n(z-z_0)^n$\\ near $z_0$};
+  % closed => triangular
+  \draw[imp] (C) -- node[lab,above] {\checkmark\ (trivially)} (T);
+  % analytic <=> triangles
+  \draw[imp] ([xshift=-4pt]A.north) -- node[lab,left] {Cauchy's theorem\\ for triangles\\ (\cref{n:53})} ([xshift=-4pt]T.south);
+  \draw[imp] ([xshift=4pt]T.south) -- node[lab,right,pos=0.3] {Morera's\\ theorem\\ (\cref{n:61})} ([xshift=4pt]A.north);
+  % triangles => antiderivative
+  \draw[imp] (T.south east) -- node[lab,sloped,below,pos=0.71] {Antiderivative\\ theorem (\cref{n:52})} (F.north west);
+  % analytic => closed (grey)
+  \draw[imp,black!45] (A.north east) -- node[lab,sloped,above,pos=0.72,text=black!55] {Cauchy's theorem for\\ star domains (\cref{n:54})} (C.south west);
+  % antiderivative => closed
+  \draw[imp] (F) -- node[lab,right] {Fundamental theorem\\ of calculus (\cref{n:50}):\\ $\int_\gamma f=F(\gamma(b))-F(\gamma(a))$} (C);
+  % antiderivative => analytic
+  \draw[imp] (F) -- node[lab,below] {Cauchy's integral formula for derivatives (\cref{n:58})\\ ($F$ analytic $\implies$ $f=F'$ analytic)} (A);
+  % analytic <=> power series
+  \draw[imp] ([xshift=-4pt]A.south) -- node[lab,left] {Taylor's\\ theorem\\ (\cref{n:89})} ([xshift=-4pt]P.north);
+  \draw[imp] ([xshift=4pt]P.north) -- node[lab,right] {no name\,:(\\ \cref{n:30} and\\ \cref{n:88}} ([xshift=4pt]A.south);
+\end{tikzpicture}
+\end{center}
+\addednote{Taylor's theorem gives the expansion on every disc $\disc{z_0}R\subseteq\Omega$; this part does not need $\Omega$ to be a star domain.}
+
+\setcounter{subsection}{7}% \S8: the postponed end of Chapter 2
+\subsection{Uniform limits, Taylor and Laurent series}\label{sec:taylor-laurent}
+
+\begin{theorem}\label{n:87}\label{thm:uniform-limit-analytic}
+\begin{minipage}[t]{0.74\textwidth}
+Let $\Omega\subseteq\C$ be open and $f_n\colon\Omega\to\C$ analytic. If $f_n\to f$ uniformly on $\Omega$, then
+\begin{enumerate}[label=(\roman*)]
+  \item $f\colon\Omega\to\C$ is analytic;
+  \item for all $z\in\Omega$, $f_n'(z)\to f'(z)$ as $n\to\infty$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{-6pt}
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \draw[thick,fill=accent!8] plot[smooth cycle,tension=0.8] coordinates {(-1.4,0.9) (0.2,1.4) (1.3,0.6) (1.0,-0.5) (1.4,-1.3) (-0.2,-1.2) (-1.2,-0.6)};
+  \draw[thick,midarrow=0.2] (-0.4,-0.4) -- (0.7,-0.4) -- (0.2,0.6) -- cycle;
+  \node[font=\scriptsize] at (0.75,0.35) {$\gamma$};
+  \node[font=\scriptsize] at (-0.75,0.55) {$\Omega$};
+\end{tikzpicture}
+\end{minipage}
+\end{theorem}
+\begin{proof}
+(i) For any triangular contour $\gamma$ in $\Omega$ we have
+\[ \int_\gamma f_n(z)\dd z\longrightarrow\int_\gamma f(z)\dd z\qquad\text{(\cref{n:71})}. \]
+Cauchy's theorem for triangles (\cref{n:53}) $\implies$ $\int_\gamma f_n(z)\dd z=0$ for all $n$.
+\addednote{Strictly, \cref{n:53} needs $\gamma$ together with its interior to lie in $\Omega$; Morera's theorem only needs such
+triangles, e.g.\ those inside small discs in $\Omega$.}
+Hence $\int_\gamma f(z)\dd z=0$ for all such triangular $\gamma$. Also $f$ is continuous (\cref{n:71}(i)), so
+Morera's theorem (\cref{n:61}) $\implies$ $f$ is analytic.
+
+\begin{minipage}[t]{0.74\textwidth}
+(ii) Let $z\in\Omega$, and pick $r>0$ so that $\cdisc zr\subseteq\Omega$.
+Let $\gamma\colon[0,2\pi]\to\C$, $\gamma(t)=z+re^{it}$.
+Cauchy's integral formula for derivatives (\cref{n:58}) gives
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{-8pt}
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick,midarrow=0.1] (0,0) circle (1);
+  \node[pt] at (0,0) {}; \node[font=\scriptsize,below] at (0,0) {$z$};
+  \draw (0,0) -- node[font=\scriptsize,above] {$r$} (-25:1);
+  \node[font=\scriptsize] at (55:1.3) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\[ f'(z)=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{(w-z)^2}\dd w,\qquad f_n'(z)=\frac1{2\pi i}\oint_\gamma\frac{f_n(w)}{(w-z)^2}\dd w. \]
+Now $f_n\to f$ uniformly $\implies$
+\[ g_n(w)=\frac{f_n(w)}{(w-z)^2}\longrightarrow g(w)=\frac{f(w)}{(w-z)^2}\quad\text{uniformly on }\operatorname{Image}(\gamma)=\set{w : |w-z|=r} \]
+(``exercise''; \addednote{for $|w-z|=r$ we have $|g_n(w)-g(w)|=\frac{|f_n(w)-f(w)|}{r^2}\le\frac1{r^2}\sup_\Omega|f_n-f|\to0$}).
+So $f_n'(z)\to f'(z)$ as $n\to\infty$ by \cref{n:71}(ii).
+\end{proof}
+
+\begin{corollary}[see \cref{n:30}]\label{n:88}\label{cor:power-series-derivative}
+Let $f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k$ be a power series with radius of convergence $R$. Then $f(z)$ is analytic on
+$\disc{z_0}R$, with derivative
+\[ f'(z)=\sum_{k=1}^\infty ka_k(z-z_0)^{k-1}. \]
+\end{corollary}
+\begin{proof}
+It is enough to prove this on $\disc{z_0}r$ for all $r<R$. Set
+\[ f_n(z)=\sum_{k=0}^na_k(z-z_0)^k; \]
+$f_n$ is a polynomial, hence analytic. By \cref{n:72}, $f_n\to f$ uniformly on $\disc{z_0}r$, so \cref{n:87}(i) $\implies$
+$f$ is analytic on $\disc{z_0}r$. Moreover, $f_n'(z)=\sum_{k=1}^nka_k(z-z_0)^{k-1}$, and by \cref{n:87}(ii), $f_n'(z)\to f'(z)$. Hence
+\[ f'(z)=\sum_{k=1}^\infty ka_k(z-z_0)^{k-1}.\qedhere \]
+\end{proof}
+
+\begin{remark*}
+We won't use this, but \cref{n:87} only requires $f_n\to f$ \emph{locally uniformly}, i.e.\ for every $z\in\Omega$ there is a disc
+$D\ni z$ on which the convergence is uniform. (Both parts of the theorem are local statements.)
+\end{remark*}
+
+\begin{theorem}[Taylor's Theorem, see \cref{n:31}]\label{n:89}\label{thm:taylor-proof}
+Let $\Omega\subseteq\C$ be open and $f\colon\Omega\to\C$ analytic. Let $z_0\in\Omega$ and $R>0$ be such that
+$\disc{z_0}R\subseteq\Omega$. Then there exist $a_0,a_1,a_2,\ldots\in\C$ such that
+\[ f(z)=\sum_{k=0}^\infty a_k(z-z_0)^k\qquad\forall z\in\disc{z_0}R. \]
+Moreover, $f^{(n)}(z_0)=n!\,a_n$, and the $a_n$ are uniquely determined by $f$ and $z_0$.
+\end{theorem}
+\begin{proof}
+\begin{minipage}[t]{0.68\textwidth}
+It is enough to prove this on $\disc{z_0}r$ for all $r<R$.
+\addednote{The coefficients we find will be $a_k=f^{(k)}(z_0)/k!$, which do not depend on $r$, so the expansions for different $r$
+agree and together cover $\disc{z_0}R$.}
+By Cauchy's integral formula (\cref{n:57}), for $z\in\disc{z_0}r$,
+\[ f(z)=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{w-z}\dd w,\qquad \gamma\colon[0,2\pi]\to\C,\ \gamma(t)=z_0+re^{it}. \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\vspace{-4pt}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick,midarrow=0.15] (0,0) circle (1);
+  \node[pt] at (0,0) {}; \node[font=\scriptsize,below] at (0,0) {$z_0$};
+  \draw (0,0) -- node[font=\scriptsize,below] {$r$} (-15:1);
+  \node[pt] at (-0.35,0.4) {}; \node[font=\scriptsize,left] at (-0.35,0.4) {$z$};
+  \node[pt] at (70:1) {}; \node[font=\scriptsize,above] at (70:1) {$w$};
+  \node[font=\scriptsize] at (40:1.25) {$\gamma$};
+\end{tikzpicture}
+\end{minipage}
+
+Now
+\[ \frac{f(w)}{w-z}=\frac{f(w)}{(w-z_0)-(z-z_0)}=\frac{f(w)}{w-z_0}\left(\frac1{1-\frac{z-z_0}{w-z_0}}\right)
+   =\frac{f(w)}{w-z_0}\sum_{k=0}^\infty\Big(\frac{z-z_0}{w-z_0}\Big)^k, \]
+where $w\in\operatorname{Image}(\gamma)$, since then $\abs{\frac{z-z_0}{w-z_0}}=\frac{|z-z_0|}r<1$. So
+\begin{align*}
+f(z)=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{w-z}\dd w
+  &=\oint_\gamma\bigg(\sum_{k=0}^\infty\frac1{2\pi i}\frac{f(w)}{(w-z_0)^{k+1}}(z-z_0)^k\bigg)\dd w\\
+  &=\sum_{k=0}^\infty a_k(z-z_0)^k,\qquad a_k=\frac1{2\pi i}\oint_\gamma\frac{f(w)}{(w-z_0)^{k+1}}\dd w,
+\end{align*}
+provided we can exchange the order of $\oint_\gamma$ and $\sum_{k=0}^\infty$. This is fine (\cref{n:71}(ii)) as
+\[ S_n(w)=\sum_{k=0}^n\frac{f(w)}{w-z_0}\Big(\frac{z-z_0}{w-z_0}\Big)^k \]
+converges uniformly on $\operatorname{Image}(\gamma)$ (``exercise'').
+\addednote{$f$ is continuous on the closed bounded set $\operatorname{Image}(\gamma)$, so $|f(w)|\le M$ there. With $q=\frac{|z-z_0|}r<1$,
+the tail satisfies $\abs{\sum_{k>n}\frac{f(w)}{w-z_0}\big(\frac{z-z_0}{w-z_0}\big)^k}\le\frac Mr\sum_{k>n}q^k=\frac Mr\frac{q^{n+1}}{1-q}$,
+which tends to $0$ independently of $w$.}
+This gives the Taylor series expression!
+
+\emph{Claim about derivatives:} apply \cref{n:88} repeatedly to $\sum_{k=0}^\infty a_k(z-z_0)^k$ to deduce
+\[ f^{(n)}(z)=\sum_{k=n}^\infty k(k-1)(k-2)\cdots(k-n+1)\,a_k(z-z_0)^{k-n},\qquad\text{so } f^{(n)}(z_0)=n!\,a_n. \]
+In particular the $a_n=f^{(n)}(z_0)/n!$ are determined by $f$ and $z_0$.
+\end{proof}
+
+\begin{proposition}[Algebra of Power Series]\label{n:90}\label{prop:power-series-algebra}
+Let $f(z)=\sum_{k=0}^\infty a_kz^k$, $g(z)=\sum_{k=0}^\infty b_kz^k$ be power series with non-zero radii of convergence.
+\begin{enumerate}[label=(\roman*)]
+  \item $f(z)g(z)=\sum_{k=0}^\infty c_kz^k$ with $c_k=\sum_{r=0}^ka_rb_{k-r}$, and this has a non-zero radius of convergence. (I.e.\ it can be
+  obtained by expanding $(a_0+a_1z+a_2z^2+\cdots)(b_0+b_1z+b_2z^2+\cdots)$ and collecting terms of $z^k$.)
+  \item Suppose $g$ has no constant term, i.e.\ $g(0)=0$. Then $f\circ g(z)$ has a convergent Taylor series in a disc around $0$, which can be obtained by
+  expanding
+  \[ \sum_{k=0}^\infty a_k\left(\redboxtext{starts at $n=1$ as $b_0=0$}{\sum_{n=1}^\infty b_nz^n}\right)^k \]
+  and collecting terms of $z^k$.
+\end{enumerate}
+(To work with $\sum a_k(z-z_0)^k$, do a change of variables first.)
+\end{proposition}
+
+\begin{example*}
+We have
+\[ f(z)=\frac1{1-z}=1+z+z^2+\cdots\ (|z|<1),\qquad \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots,\qquad \cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots\ (\forall z\in\C). \]
+Since $1-\cos z$ vanishes at $z=0$, \cref{n:90}(ii) gives
+\begin{align*}
+\sec z=\frac1{\cos z}=\frac1{1-(1-\cos z)}=f\big(-(\cos z-1)\big)
+  &=\redbox[note:g0]{1+\Big(\frac{z^2}{2!}-\frac{z^4}{4!}+\cdots\Big)+\Big(\frac{z^2}{2!}-\frac{z^4}{4!}+\cdots\Big)^2+\cdots}\\
+  &=1+\frac{z^2}2+\frac5{24}z^4+\cdots
+\end{align*}
+\addednote{The $z^4$ coefficient is $-\frac1{24}+\frac14=\frac5{24}$.} Then, by \cref{n:90}(i),
+\begin{align*}
+\tan z=\sin z\cdot\sec z&=\Big(z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\Big)\Big(1+\frac{z^2}2+\frac5{24}z^4+\cdots\Big)\\
+  &=z+\frac{z^3}3+\frac2{15}z^5+\cdots
+\end{align*}
+\addednote{$z^3$: $\frac12-\frac16=\frac13$; $z^5$: $\frac5{24}-\frac1{12}+\frac1{120}=\frac{25-10+1}{120}=\frac2{15}$.}
+\end{example*}
+
+\begin{mynote}[Why we need $g(0)=0$ in \cref{n:90}(ii)]
+\phantomsection\label{note:g0}%
+With a constant term we might get $1+\big(1+\frac{z^2}{2!}+\cdots\big)+\big(1+\frac{z^2}{2!}+\cdots\big)^2+\cdots$, where every bracket adds to the
+constant term, giving an infinite sum $1+1+1+\cdots$. When $g(0)=0$, only finitely many brackets contribute to each $z^m$.
+\end{mynote}
+
+\begin{proof}[Proof of \cref{n:90}]
+By the product and chain rules, $fg$ and $f\circ g$ are analytic near $0$, so by Taylor's theorem (\cref{n:89}) they have Taylor series
+there. It remains to check that their coefficients are the ones claimed.
+
+(i) We have $c_0=f(0)g(0)=a_0b_0$ \checkmark, and
+\[ c_1=\frac{\mathrm d}{\mathrm dz}\big(f(z)g(z)\big)\Big|_{z=0}=f'(0)g(0)+f(0)g'(0)=a_1b_0+a_0b_1\ \checkmark. \]
+In general, by the Leibniz rule,
+\begin{align*}
+c_k=\frac1{k!}\frac{\mathrm d^k}{\mathrm dz^k}\big(f(z)g(z)\big)\Big|_{z=0}
+  &=\frac1{k!}\sum_{r=0}^k\underbrace{\binom kr}_{\frac{k!}{r!(k-r)!}}f^{(r)}(0)\,g^{(k-r)}(0) =\sum_{r=0}^k\underbrace{\frac{f^{(r)}(0)}{r!}}_{a_r}\,\underbrace{\frac{g^{(k-r)}(0)}{(k-r)!}}_{b_{k-r}}
+   =\sum_{r=0}^ka_rb_{k-r}\ \checkmark.
+\end{align*}
+
+(ii) Let
+\[ \sum_{k=0}^\infty p_kz^k=a_0+a_1b_1z+(a_1b_2+a_2b_1^2)z^2+\cdots \]
+be the expression obtained by \emph{formally} expanding $\sum_{k=0}^\infty a_k\big(\sum_{n=1}^\infty b_nz^n\big)^k$, so $p_k$ is a polynomial
+in $a_0,a_1,\ldots,a_k,b_1,\ldots,b_k$. (Here $p_k$ are the \textit{dodgy} coefficients obtained by expanding the entire series). Let
+\[ f\circ g(z)=\sum_{k=0}^\infty d_kz^k. \]
+Then $d_0=f\circ g(0)=f(0)=a_0$ \checkmark\ and $d_1=(f\circ g)'(0)=f'(g(0))g'(0)=a_1b_1$ \checkmark.
+In general, $d_m=\frac1{m!}(f\circ g)^{(m)}(0)$ is (by repeated use of the chain and product rules) a polynomial in
+$a_0,a_1,\ldots,a_m,b_1,\ldots,b_m$. (Here, $d_k$ are the honest coefficients obtained by taking derivatives.) We want $d_m=p_m$.
+
+Since $d_m$ and $p_m$ remain unchanged if we replace $f(z)$ by $\sum_{k=0}^ma_kz^k$ and $g(z)$ by $\sum_{k=1}^mb_kz^k$. These are now
+polynomials, for which the result holds.
+\end{proof}
